@@ -366,7 +366,7 @@ T: The Amazon logo’s arrow points from A to Z.|It also looks like a smile.|Ama
 =: Match the letters to the words|CPU ~ Central processing unit|RAM ~ Random-access memory|GUI ~ Graphical user interface|SSD ~ Solid-state drive|Say “gooey” and people will nod.|List_of_computing_and_IT_abbreviations
 `,
 desistart: `
-Grateful for 15 new hand pumps in 2011, a village in Uttar Pradesh renamed itself after a website. Which start-up got a village?|Snapdeal|Flipkart|Naukri|Quikr|Shiv Nagar became Snapdeal.com Nagar. No coupon was needed.|General knowledge
+Grateful for 15 new hand pumps in 2011, a village in Uttar Pradesh renamed itself after a website. Which start-up got a village?|Snapdeal|Flipkart|Naukri|Quikr|Shiv Nagar became Snapdeal.com Nagar. No coupon was needed.|Checked December 2026
 Its founders printed discount coupon books before anyone had heard of their website. Which shopping company came out of it?|Snapdeal|Myntra|ShopClues|Jabong|Kunal Bahl and Rohit Bansal had met at school in Delhi.|General knowledge
 A taxi driver stopped halfway to Bandipur and demanded more money. The annoyed passenger got off and took a bus. What did he go on to start?|Ola|Rapido|Zoomcar|BluSmart|Bhavish Aggarwal had been selling holiday trips until then.|General knowledge
 Its first idea was holiday packages and weekend tours. Cabs came later. Which start-up?|Ola|OYO|MakeMyTrip|Yatra|Nobody wanted the tours. Everybody wanted the taxi.|General knowledge
@@ -374,15 +374,15 @@ A new TV arrived broken and the company’s support was hopeless. Which Chennai 
 Its founder is such a Rajinikanth fan that the plan to list on Nasdaq was code-named Project SuperStar. Which company?|Freshworks|Zoho|Infosys|InMobi|It listed in September 2021.|General knowledge
 Plenty of Indians did not trust shopping websites in 2010. Which payment method did Flipkart make popular?|Cash on delivery|Credit card EMIs|Postal orders|Gift cards|It started in 2010 and won over people who did not trust websites.|General knowledge
 What did Myntra sell when it began in 2007?|Personalised gifts like mugs and T-shirts|Sarees|Sports shoes|Wedding cards|It switched to fashion a few years later.|General knowledge
-In 2015 a fashion site shut its website and told everyone to use the app. Shoppers hated it, and the website came back. Which company?|Myntra|Jabong|Nykaa|Ajio|The app-only experiment lasted roughly a year.|General knowledge
+In 2015 a fashion site shut its website and told everyone to use the app. Shoppers hated it, and the website came back. Which company?|Myntra|Jabong|Nykaa|Ajio|The app-only experiment lasted roughly a year.|Checked December 2026
 She left a top job in investment banking just before turning 50 to sell lipstick online. Who is she?|Falguni Nayar|Vineeta Singh|Ghazal Alagh|Richa Kar|Her company is Nykaa.|General knowledge
 Nykaa’s name comes from a Sanskrit word. What does it mean?|Heroine|Mirror|Colour|Queen|The word is “nayika”.|General knowledge
 A couple could not find products gentle enough for their baby’s skin, so they made their own. Which brand?|Mamaearth|FirstCry|The Moms Co|Himalaya|Varun and Ghazal Alagh started it in 2016.|General knowledge
 This audio brand with a nautical name started out selling tougher phone-charging cables. Which one?|boAt|Noise|Boult|Skullcandy|It calls its customers boAtheads.|General knowledge
 It is a unit of time: a billionth of a trillionth of a second. It is also a grocery app. What is it called?|Zepto|Nano|Jiffy|Blinkit|A zeptosecond is ten to the power of minus 21.|General knowledge
-Two 19-year-olds turned down Stanford’s computer science course during the pandemic. Which delivery company did they build instead?|Zepto|Dunzo|Swiggy|Blinkit|Their first try was called KiranaKart.|General knowledge
+Two teenagers skipped Stanford’s computer science course during the pandemic. Which delivery company did they build instead?|Zepto|Dunzo|Swiggy|Blinkit|Their first try was called KiranaKart.|Checked December 2026
 This errand service started as a WhatsApp group where one man did the chores himself. Which one?|Dunzo|Porter|Swiggy Genie|Rapido|Kabeer Biswas ran Bengaluru’s errands until he needed an app.|General knowledge
-In 2017 Google put money directly into an Indian start-up for the first time. Which one?|Dunzo|ShareChat|Meesho|Glance|The company later ran out of road.|General knowledge
+In 2017 Google put money directly into an Indian start-up for the first time. Which one?|Dunzo|ShareChat|Meesho|Glance|The company later ran out of road.|Checked December 2026
 In 2019 Facebook made its first investment in an Indian start-up. Which one?|Meesho|ShareChat|Unacademy|Dunzo|Most of its early sellers worked from home through WhatsApp.|General knowledge
 Meesho’s name is short for two words. Which?|Meri shop|Mera showroom|Mega shopping|Mee and Sho|It means “my shop”.|General knowledge
 Before food, this company’s founders ran a courier business called Bundl. Which app did they launch in 2014?|Swiggy|Zomato|Faasos|Foodpanda|The parent company kept the old name for years.|General knowledge
@@ -406,16 +406,16 @@ Zoho’s messaging app shot up the download charts in 2025. Its name, Arattai, i
 A cricketer’s fans kept posting their phone numbers to be added to a chat group. Three IIT Kanpur students noticed, and it led to ShareChat. Whose fans?|Sachin Tendulkar’s|MS Dhoni’s|Virat Kohli’s|Rahul Dravid’s|ShareChat was built after more than a dozen earlier ideas.|General knowledge
 ShareChat made its name by leaving out one language altogether at first. Which?|English|Hindi|Tamil|Punjabi|It was built for people using the internet in their own language.|General knowledge
 When TikTok was banned in June 2020, ShareChat built a replacement in a matter of days. What is it called?|Moj|Josh|Chingari|Roposo|“Moj” means fun.|General knowledge
-India’s first unicorn began in 2007 as mKhoj, a search service that worked by text message. What is it called now?|InMobi|Flipkart|Mu Sigma|Glance|It moved into mobile adverts, and reached a billion dollars in 2011.|General knowledge
+India’s first unicorn began in 2007 as mKhoj, a search service that worked by text message. What is it called now?|InMobi|Flipkart|Mu Sigma|Glance|It moved into mobile adverts, and reached a billion dollars in 2011.|Checked December 2026
 An app that gives you every news story in 60 words began as a Facebook page. Which one?|Inshorts|Dailyhunt|Pratilipi|Scroll|Its makers were students at the IITs.|General knowledge
 Which medical app came about after a founder struggled to share his father’s records with a doctor abroad?|Practo|1mg|PharmEasy|Lybrate|Shashank ND was still a student.|General knowledge
 Vineeta Singh famously turned down a job paying ₹1 crore a year at 23. Which make-up brand did she build?|SUGAR|Nykaa|Plum|Lakmé|Her first business was a background-check service.|General knowledge
 This eyewear chain’s founder worked for Microsoft in America, came home and first built a website for students. Which chain?|Lenskart|Titan Eyeplus|Coolwinks|Specsmakers|Peyush Bansal started with contact lenses.|General knowledge
-In 2022 Lenskart took control of a well-known chain of glasses shops. From which country?|Japan|Italy|Germany|South Korea|The chain is Owndays.|General knowledge
+In 2022 Lenskart took control of a well-known chain of glasses shops. From which country?|Japan|Italy|Germany|South Korea|The chain is Owndays.|Checked December 2026
 A trip to South Africa, a radio and an advert for rugby tickets gave one backpacker an idea. What did Ashish Hemrajani start?|BookMyShow|MakeMyTrip|Insider|redBus|He resigned from his job by email soon after.|General knowledge
 This drinks brand sells childhood in a pouch: aam panna, jaljeera and aamras. Which one?|Paper Boat|Raw Pressery|Frooti|Hector|Its makers had earlier sold an energy drink called Tzinga.|General knowledge
-Behrouz Biryani tells a grand tale of a Persian kingdom, a war and a lost recipe. Where does the story really come from?|The company made it up|A museum in Hyderabad|An 1850s cookbook|A family in Lucknow|It belongs to Rebel Foods, which began with wraps called Faasos.|General knowledge
-Faasos sold kebab wraps in Pune. Under a new name it became one of the world’s largest chains of kitchens without dining rooms. What name?|Rebel Foods|Curefoods|EatClub|Box8|One kitchen can cook for many brands at once.|General knowledge
+Behrouz Biryani tells a grand tale of a Persian kingdom, a war and a lost recipe. Where does the story really come from?|The company made it up|A museum in Hyderabad|An 1850s cookbook|A family in Lucknow|It belongs to Rebel Foods, which began with wraps called Faasos.|Checked December 2026
+Faasos sold kebab wraps in Pune. Under a new name it became one of the world’s largest chains of kitchens without dining rooms. What name?|Rebel Foods|Curefoods|EatClub|Box8|One kitchen can cook for many brands at once.|Checked December 2026
 Which start-up advertised an internship that paid ₹1 lakh to sleep nine hours a night for 100 nights?|Wakefit|Sleepwell|Duroflex|The Sleep Company|Lakhs of people applied, presumably after a nap.|General knowledge
 The number in the beer brand Bira 91 comes from where?|India’s phone code|The year it began|The brewer’s house number|Its alcohol strength|The logo is a monkey with a mohawk haircut.|General knowledge
 Which start-up began in 2011 by delivering food for restaurants in Gurugram, then switched to parcels?|Delhivery|Blue Dart|Shadowfax|Ecom Express|It is now one of India’s biggest couriers.|General knowledge
@@ -426,11 +426,11 @@ India’s best-known job site started in 1997 in a room above a garage, run part
 Which job site’s owner was an early investor in both Zomato and Policybazaar?|Naukri.com|Shine|Monster|Apna|The company, Info Edge, did rather well.|General knowledge
 MakeMyTrip began in 2000 by selling tickets to people outside India. Who were its first customers?|Indians living in the US|British tourists|Gulf workers|Cricket fans|Online payment was still rare at home.|General knowledge
 Which scooter start-up was founded at IIT Madras, and named its charging network Grid?|Ather Energy|Ola Electric|Simple Energy|Okinawa|Tarun Mehta and Swapnil Jain first planned to sell only batteries.|General knowledge
-A drone in the film 3 Idiots was made by a real start-up from IIT Bombay. Which one?|ideaForge|Garuda Aerospace|Asteria|Zen|It now supplies the Indian Army.|General knowledge
-This start-up flew India’s first privately built rocket in November 2022. Which one?|Skyroot Aerospace|Agnikul Cosmos|Pixxel|Bellatrix|The rocket was called Vikram-S.|General knowledge
-In 2024 a start-up from IIT Madras flew a rocket with an engine 3D-printed as one piece. Which one?|Agnikul Cosmos|Skyroot|Dhruva Space|Digantara|Its launchpad at Sriharikota was its own.|General knowledge
+A drone in the film 3 Idiots was made by a real start-up from IIT Bombay. Which one?|ideaForge|Garuda Aerospace|Asteria|Zen|It now supplies the Indian Army.|Checked December 2026
+This start-up flew India’s first privately built rocket in November 2022. Which one?|Skyroot Aerospace|Agnikul Cosmos|Pixxel|Bellatrix|The rocket was called Vikram-S.|Checked December 2026
+In 2024 a start-up from IIT Madras flew a rocket with an engine 3D-printed as one piece. Which one?|Agnikul Cosmos|Skyroot|Dhruva Space|Digantara|Its launchpad at Sriharikota was its own.|Checked December 2026
 Two BITS Pilani students entered a SpaceX contest, then started a company whose satellites see hundreds of colours we can’t. Which one?|Pixxel|GalaxEye|Skyroot|Satsure|The cameras are called hyperspectral.|General knowledge
-TeamIndus, a Bengaluru group racing for Google’s Moon prize, named its rover ECA. It stood for a film song. Which?|Ek Choti Si Asha|Ek Chand Apna|Ek Chhota Aasman|Ek Chaturnaar|The song is from Roja. The rover never flew.|General knowledge
+TeamIndus, a Bengaluru group racing for Google’s Moon prize, named its rover ECA. It stood for a film song. Which?|Ek Choti Si Asha|Ek Chand Apna|Ek Chhota Aasman|Ek Chaturnaar|The song is from Roja. The rover never flew.|Checked December 2026
 The blockchain network Polygon was started by Indians. What was it called at first?|Matic Network|Koinex|WazirX|Bitbns|It makes Ethereum faster and cheaper.|General knowledge
 Which meat seller’s founders quit their jobs in 2015 because nobody took meat brands seriously?|Licious|FreshToHome|Zappfresh|Country Delight|It became India’s first meat and fish unicorn in 2021.|General knowledge
 Which grocery company’s founders had opened one of India’s first online shops, Fabmart, in 1999?|BigBasket|Grofers|Amazon Fresh|JioMart|They tried again in 2011, when people had smartphones.|General knowledge
@@ -438,10 +438,10 @@ Physics Wallah’s founder once taught for very little money in his home city. W
 Unacademy started as something free. What?|A YouTube channel|A library|A school bus|A radio show|Gaurav Munjal posted his first lessons as a student.|General knowledge
 One founder of Unacademy had already been a doctor and an IAS officer by his early twenties. Who?|Roman Saini|Gaurav Munjal|Alakh Pandey|Byju Raveendran|He left the civil service to teach online.|General knowledge
 Byju Raveendran discovered his calling by helping friends with an exam, which he then took for fun and topped. Which exam?|CAT|UPSC|NEET|GATE|Later he taught maths to stadiums full of students.|General knowledge
-Name the rental bike firm started by a co-founder of InMobi, with small blue electric scooters all over Bengaluru.|Yulu|Bounce|Vogo|Zypp|You need no licence, only balance.|General knowledge
+Name the rental bike firm started by a co-founder of InMobi, with small blue electric scooters all over Bengaluru.|Yulu|Bounce|Vogo|Zypp|You need no licence, only balance.|Checked December 2026
 The bike taxi app Rapido grew by doing something rivals found undignified. What?|Carrying passengers on two wheels|Delivering milk|Towing cars|Walking people home|It later added autos and cabs.|General knowledge
 Namma Yatri shook up Bengaluru in 2022. What was different about this auto-rickshaw app?|It took no commission from drivers|It was free to ride|It used only electric autos|It was run by the police|“Namma” means “our” in Kannada.|General knowledge
-In 2015, in one Indian city, Uber let riders pay cash for the first time anywhere. Which city?|Hyderabad|Bengaluru|Mumbai|Chennai|It spread to much of the world.|General knowledge
+In 2015, in one Indian city, Uber let riders pay cash for the first time anywhere. Which city?|Hyderabad|Bengaluru|Mumbai|Chennai|It spread to much of the world.|Checked December 2026
 Krutrim, set up by Ola’s founder, became India’s first AI unicorn in 2024. What does its Sanskrit name mean?|Artificial|Clever|Creator|Thunder|At least it is honest.|General knowledge
 Sarvam AI builds language models for Indian languages. What does “sarvam” mean in Sanskrit?|Everything|Speech|Servant|Wisdom|Its founders came from Aadhaar and from IIT Madras’s language lab.|General knowledge
 Sarvam co-founder Pratyush Kumar also helped start a well-known language research lab at IIT Madras. What is it called?|AI4Bharat|Bhashini|Hanooman|Jugalbandi|It shares its data and models freely.|General knowledge
@@ -463,7 +463,7 @@ T: Vijay Shekhar Sharma struggled with English at college, and taught himself by
 F: Zomato began as a delivery service.|For years it only listed menus and reviews. Delivery came in 2015.|General knowledge
 T: Ola Electric’s giant scooter factory in Tamil Nadu was planned to be run entirely by women.|The company announced it in 2021.|General knowledge
 T: Nikhil Kamath of Zerodha left school without finishing.|He was selling used phones as a teenager.|General knowledge
-F: Blinkit was started by two brothers.|Albinder Dhindsa and Saurabh Kumar had met while working in the US.|General knowledge
+F: Blinkit was started by two brothers.|Albinder Dhindsa and Saurabh Kumar had met while working in the US.|Checked December 2026
 #: In which year was Flipkart founded?|2007|1998|2016|1||It sold only books at first.|General knowledge
 #: In which year did Zepto start?|2021|2010|2025|1||Lockdown made everyone want groceries quickly.|General knowledge
 #: What flat fee in rupees made Zerodha famous for each trade?|20|1|500|5|rupees|Rivals charged a percentage.|General knowledge
@@ -484,7 +484,7 @@ F: Blinkit was started by two brothers.|Albinder Dhindsa and Saurabh Kumar had m
 &: What connects these brands?|Behrouz Biryani ; Faasos ; Oven Story ; Sweet Truth|They come from the same kitchens|All are owned by Zomato|All began in Dubai|All are TV shows|Rebel Foods runs them.|General knowledge
 &: What connects these start-ups?|Ather Energy ; Agnikul ; Uniphore|They grew up at IIT Madras|They make scooters|They are in Delhi|They were sold to Tata|The campus also has deer.|General knowledge
 =: Match the founder to the start-up|Falguni Nayar ~ Nykaa|Alakh Pandey ~ Physics Wallah|Tarun Mehta ~ Ather|Bhavish Aggarwal ~ Ola|One banker, one teacher and two engineers.|General knowledge
-=: Match the old name to the new|KiranaKart ~ Zepto|Oravel ~ OYO|mKhoj ~ InMobi|Matic ~ Polygon|Naming is hard.|General knowledge
+=: Match the old name to the new|KiranaKart ~ Zepto|Oravel ~ OYO|mKhoj ~ InMobi|Matic ~ Polygon|Naming is hard.|Checked December 2026
 =: Match the start-up to what it began with|Myntra ~ Gifts|Zomato ~ Menus|boAt ~ Cables|Flipkart ~ Books|Nobody gets it right first time.|General knowledge
 =: Match the founder to an earlier life|Falguni Nayar ~ Banker|Roman Saini ~ Doctor|Byju Raveendran ~ Teacher|Peyush Bansal ~ Microsoft engineer|Career advice: change your mind.|General knowledge
 =: Match the app to its job|Zerodha ~ Shares|Practo ~ Doctors|Urban Company ~ Plumbers|Rapido ~ Bike rides|All four arrive faster than your cousin.|General knowledge
@@ -494,61 +494,61 @@ F: Blinkit was started by two brothers.|Albinder Dhindsa and Saurabh Kumar had m
 `,
 desimoney: `
 In 2014 its founders wrote to every customer to say sorry after their biggest sale crashed the site. What was the sale called?|Big Billion Day|Great Indian Festival|End of Reason Sale|Maha Bachat|Flipkart sold about $100 million of goods in ten hours anyway.|General knowledge
-Snapdeal paid about $400 million for this mobile recharge app in 2015. Two years later it went for about $60 million. Which app?|FreeCharge|MobiKwik|Paytm|PayZapp|Axis Bank got the bargain.|General knowledge
-Who bought FreeCharge from Snapdeal in 2017?|Axis Bank|HDFC Bank|Flipkart|Amazon|The price was ₹385 crore.|General knowledge
-Uber sold its Indian food delivery business in January 2020. Who bought it?|Zomato|Swiggy|Ola|Amazon|Uber took just under 10 per cent of Zomato in return.|General knowledge
-In 2021 this company made the biggest stock market debut India had seen. The shares fell 27 per cent on day one. Which company?|Paytm|Zomato|Nykaa|Policybazaar|Its founder had cried with joy at the bell that morning.|General knowledge
-Warren Buffett’s company once invested in an Indian start-up, then sold at a loss in 2023. Which one?|Paytm|Ola|Flipkart|Byju’s|He said he had nothing to do with picking it.|General knowledge
-When this company moved its legal home from Singapore to India in 2022, its investors paid nearly ₹8,000 crore in tax. Which company?|PhonePe|Razorpay|Meesho|Zepto|Most companies move the other way.|General knowledge
-PayU agreed to pay $4.7 billion for this payments company, then walked away in 2022. Which company?|BillDesk|Razorpay|Pine Labs|CCAvenue|A few conditions had not been met by the deadline, PayU said.|General knowledge
-In 1999, at the height of dotcom fever, Satyam’s internet arm paid ₹499 crore for a group of websites. One was called khel.com. What was the group?|IndiaWorld|Rediff|Indiatimes|Baazee|Rajesh Jain had started it for Indians abroad who missed the news.|General knowledge
-eBay entered India in 2004 by buying a local auction site. Which one?|Baazee.com|Bidorbuy|IndiaPlaza|Fabmart|It cost about $50 million.|General knowledge
+Snapdeal paid about $400 million for this mobile recharge app in 2015. Two years later it went for about $60 million. Which app?|FreeCharge|MobiKwik|Paytm|PayZapp|Axis Bank got the bargain.|Checked December 2026
+Who bought FreeCharge from Snapdeal in 2017?|Axis Bank|HDFC Bank|Flipkart|Amazon|The price was ₹385 crore.|Checked December 2026
+Uber sold its Indian food delivery business in January 2020. Who bought it?|Zomato|Swiggy|Ola|Amazon|Uber took just under 10 per cent of Zomato in return.|Checked December 2026
+In 2021 this company made the biggest stock market debut India had seen. The shares fell 27 per cent on day one. Which company?|Paytm|Zomato|Nykaa|Policybazaar|Its founder had cried with joy at the bell that morning.|Checked December 2026
+Warren Buffett’s company once invested in an Indian start-up, then sold at a loss in 2023. Which one?|Paytm|Ola|Flipkart|Byju’s|He said he had nothing to do with picking it.|Checked December 2026
+When this company moved its legal home from Singapore to India in 2022, its investors paid nearly ₹8,000 crore in tax. Which company?|PhonePe|Razorpay|Meesho|Zepto|Most companies move the other way.|Checked December 2026
+PayU agreed to pay $4.7 billion for this payments company, then walked away in 2022. Which company?|BillDesk|Razorpay|Pine Labs|CCAvenue|A few conditions had not been met by the deadline, PayU said.|Checked December 2026
+In 1999, at the height of dotcom fever, Satyam’s internet arm paid ₹499 crore for a group of websites. One was called khel.com. What was the group?|IndiaWorld|Rediff|Indiatimes|Baazee|Rajesh Jain had started it for Indians abroad who missed the news.|Checked December 2026
+eBay entered India in 2004 by buying a local auction site. Which one?|Baazee.com|Bidorbuy|IndiaPlaza|Fabmart|It cost about $50 million.|Checked December 2026
 Flipkart tried selling music downloads in 2012. The shop closed in just over a year. What was it called?|Flyte|Saavn|Gaana|Tarang|Indians had found other ways to get songs.|General knowledge
-Which furniture-free fashion rival did Flipkart’s Myntra buy for $70 million in 2016?|Jabong|Yepme|Koovs|Limeroad|It had been valued many times higher.|General knowledge
-OYO bought an American motel chain in 2024 for $525 million. Which one?|Motel 6|Super 8|Days Inn|Best Western|The seller was Blackstone.|General knowledge
+Which furniture-free fashion rival did Flipkart’s Myntra buy for $70 million in 2016?|Jabong|Yepme|Koovs|Limeroad|It had been valued many times higher.|Checked December 2026
+OYO bought an American motel chain in 2024 for $525 million. Which one?|Motel 6|Super 8|Days Inn|Best Western|The seller was Blackstone.|Checked December 2026
 In 2015 Zomato bought a big American restaurant guide to break into the US. Which one?|Urbanspoon|Yelp|OpenTable|Grubhub|The plan did not last.|General knowledge
-Twitter’s first Indian purchase, in 2015, was a company that did marketing through something Indians do for free. What?|Missed calls|Honking|Good morning messages|Wedding invitations|The start-up was ZipDial.|General knowledge
-In 2014 Facebook bought an Indian start-up for the first time. What did Little Eye Labs do?|Tested how apps used a phone’s battery and data|Made sunglasses|Recognised faces|Ran chat groups|The Bengaluru team moved to California.|General knowledge
-Google bought a much-loved Indian app in 2018 that tells you how late you are going to be. Which?|Where is my Train|Ola|redBus|Ixigo|It worked by phone masts, without the internet or GPS.|General knowledge
-In 2021 Tata took control of one online grocer and one online chemist. The grocer was BigBasket. Who was the chemist?|1mg|PharmEasy|Netmeds|Practo|Reliance had already bought Netmeds.|General knowledge
+Twitter’s first Indian purchase, in 2015, was a company that did marketing through something Indians do for free. What?|Missed calls|Honking|Good morning messages|Wedding invitations|The start-up was ZipDial.|Checked December 2026
+In 2014 Facebook bought an Indian start-up for the first time. What did Little Eye Labs do?|Tested how apps used a phone’s battery and data|Made sunglasses|Recognised faces|Ran chat groups|The Bengaluru team moved to California.|Checked December 2026
+Google bought a much-loved Indian app in 2018 that tells you how late you are going to be. Which?|Where is my Train|Ola|redBus|Ixigo|It worked by phone masts, without the internet or GPS.|Checked December 2026
+In 2021 Tata took control of one online grocer and one online chemist. The grocer was BigBasket. Who was the chemist?|1mg|PharmEasy|Netmeds|Practo|Reliance had already bought Netmeds.|Checked December 2026
 PharmEasy bought a chain of laboratories in 2021 for over ₹4,500 crore. Which?|Thyrocare|Dr Lal PathLabs|Metropolis|SRL|It was rare for a start-up to buy a listed company.|General knowledge
-Byju’s paid $300 million in 2020 for a company that taught children to code. Which one?|WhiteHat Jr|Toppr|Vedantu|Cuemath|Its founder, Karan Bajaj, also writes novels.|General knowledge
-WhiteHat Jr’s adverts boasted about a child who landed a giant job at Google. Later it turned out that the boy had what problem?|He didn’t exist|He was 35|He worked for Microsoft|He hated computers|“Wolf Gupta” had a different age and salary in each advert.|General knowledge
+Byju’s paid $300 million in 2020 for a company that taught children to code. Which one?|WhiteHat Jr|Toppr|Vedantu|Cuemath|Its founder, Karan Bajaj, also writes novels.|Checked December 2026
+WhiteHat Jr’s adverts boasted about a child who landed a giant job at Google. Later it turned out that the boy had what problem?|He didn’t exist|He was 35|He worked for Microsoft|He hated computers|“Wolf Gupta” had a different age and salary in each advert.|Checked December 2026
 In 2021 Byju’s paid close to $1 billion for a coaching chain founded in 1988. Which?|Aakash|Allen|FIITJEE|Resonance|It prepares students for medical and engineering exams.|General knowledge
-Which edtech company became a unicorn the very first time it raised outside money, in 2022?|Physics Wallah|Unacademy|Vedantu|upGrad|It had been profitable, which confused investors.|General knowledge
+Which edtech company became a unicorn the very first time it raised outside money, in 2022?|Physics Wallah|Unacademy|Vedantu|upGrad|It had been profitable, which confused investors.|Checked December 2026
 At its peak in 2022, Byju’s was valued at about how much?|$22 billion|$2 billion|$60 billion|$100 billion|It was India’s most valuable start-up.|General knowledge
-What was the surprise in Groupon India’s most famous deal, in September 2013, which crashed its site?|Onions at ₹9 a kilo|Free petrol|Gold at half price|A day with a film star|Onion prices in shops were about eight times that.|General knowledge
-Facebook paid $5.7 billion in April 2020 for 9.99 per cent of which Indian company?|Jio Platforms|Flipkart|Airtel|Paytm|Google followed with $4.5 billion in July.|General knowledge
+What was the surprise in Groupon India’s most famous deal, in September 2013, which crashed its site?|Onions at ₹9 a kilo|Free petrol|Gold at half price|A day with a film star|Onion prices in shops were about eight times that.|Checked December 2026
+Facebook paid $5.7 billion in April 2020 for 9.99 per cent of which Indian company?|Jio Platforms|Flipkart|Airtel|Paytm|Google followed with $4.5 billion in July.|Checked December 2026
 Why did so many investors buy into Jio during one lockdown summer?|Reliance wanted to clear its debt|It was going bankrupt|The government ordered it|It was moving to Dubai|It raised over ₹1.5 lakh crore in about three months.|General knowledge
-In December 2024 one company became the first of India’s new-age start-ups to join the Sensex. Which?|Zomato|Paytm|Nykaa|Delhivery|It took the place of JSW Steel.|General knowledge
+In December 2024 one company became the first of India’s new-age start-ups to join the Sensex. Which?|Zomato|Paytm|Nykaa|Delhivery|It took the place of JSW Steel.|Checked December 2026
 Zomato agreed to buy Paytm’s film and event ticket business in 2024. What did it name its new going-out app?|District|Insider|Outing|Zomaland|The deal was worth ₹2,048 crore.|General knowledge
-In January 2024 the Reserve Bank ordered one company’s payments bank to stop taking deposits. Whose?|Paytm|Airtel|Jio|PhonePe|Its share price roughly halved within days.|General knowledge
-Which crypto exchange lost about $230 million to hackers in July 2024, almost half of its customers’ money?|WazirX|CoinDCX|ZebPay|CoinSwitch|The US and others later blamed North Korea.|General knowledge
+In January 2024 the Reserve Bank told one company’s payments bank to stop taking deposits. In April 2026 it cancelled the licence. Whose bank was it?|Paytm|Airtel|Jio|PhonePe|The app itself carried on, working with other banks.|Checked December 2026
+Which crypto exchange lost about $230 million to hackers in July 2024, almost half of its customers’ money?|WazirX|CoinDCX|ZebPay|CoinSwitch|It reopened in October 2025 after its customers voted for a repayment plan.|Checked December 2026
 Which exchange became India’s first crypto unicorn, in 2021?|CoinDCX|WazirX|Koinex|Unocoin|It had its own hack in 2025.|General knowledge
-In 2025 the electric taxi firm BluSmart stopped taking rides. Regulators had accused a linked company’s promoters of misusing loans. Among the alleged purchases?|A luxury flat|A cricket team|An island|A film studio|The linked company was Gensol Engineering.|General knowledge
-In January 2023 a co-founder of this car repair start-up admitted to errors in its accounts. Which one?|GoMechanic|Cars24|Spinny|Pitstop|It laid off most of its staff at once.|General knowledge
-Which Indian-born founder was suspended from the Singapore fashion start-up Zilingo in 2022?|Ankiti Bose|Falguni Nayar|Richa Kar|Upasana Taku|She denied wrongdoing. The company was later wound up.|General knowledge
-Ashneer Grover left this company after a public fight in 2022. Which company?|BharatPe|CRED|Grofers|PhonePe|His memoir is called Doglapan, after his favourite insult on TV.|General knowledge
+In 2025 the electric taxi firm BluSmart stopped taking rides. Regulators had accused a linked company’s promoters of misusing loans. Among the alleged purchases?|A luxury flat|A cricket team|An island|A film studio|The linked company was Gensol Engineering.|Checked December 2026
+In January 2023 a co-founder of this car repair start-up admitted to errors in its accounts. Which one?|GoMechanic|Cars24|Spinny|Pitstop|It cut about 70 per cent of its staff.|Checked December 2026
+Which Indian-born founder was suspended, then fired, by her own Singapore fashion start-up, Zilingo, in 2022?|Ankiti Bose|Falguni Nayar|Richa Kar|Upasana Taku|She denied any wrongdoing. The company went into liquidation in 2023.|Checked December 2026
+Ashneer Grover left this company after a public fight in 2022. Which company?|BharatPe|CRED|Grofers|PhonePe|The two sides settled their court cases in 2024. His memoir is called Doglapan.|Checked December 2026
 BharatPe’s first trick was one QR code that could do what?|Take payments from any UPI app|Order tea|Pay salaries|Open the shutters|Shopkeepers had been sticking up five.|General knowledge
-In 2016 a ₹251 smartphone attracted millions of hopeful buyers. What was it called?|Freedom 251|Aakash|Bharat Phone|Swadesh 4G|The company was called Ringing Bells. Alarm bells followed.|General knowledge
+In 2016 a ₹251 smartphone attracted millions of hopeful buyers. What was it called?|Freedom 251|Aakash|Bharat Phone|Swadesh 4G|The company was called Ringing Bells. Alarm bells followed.|Checked December 2026
 Which hyperlocal start-up, backed by both Google and Reliance, ran out of money and went dark by 2025?|Dunzo|Swiggy Genie|Porter|Pidge|Reliance wrote off its investment.|General knowledge
-In 2019 the young founder of one start-up borrowed about $2 billion to buy more of its shares. Which company?|OYO|Byju’s|Ola|Paytm|Ritesh Agarwal was 25. Most people that age borrow from their parents.|General knowledge
+In 2019 a 25-year-old founder spent about $2 billion, mostly borrowed, on more of his own company’s shares. Which company?|OYO|Byju’s|Ola|Paytm|Most people that age borrow from their parents.|Checked December 2026
 Reliance and which foreign rival fought in court for two years over the shops of the Future Group?|Amazon|Walmart|IKEA|Alibaba|In 2022 Reliance simply took over many of the store leases.|General knowledge
-Titan paid over ₹4,600 crore in 2023 for the last big slice of which online jeweller?|CaratLane|BlueStone|Melorra|Candere|Its founder, Mithun Sacheti, made a very shiny exit.|General knowledge
-Who founded Media.net and sold it for about $900 million in 2016?|Divyank Turakhia|Bhavin Aggarwal|Kunal Bahl|Naveen Tewari|He and his brother Bhavin had started their first firm as teenagers with ₹25,000.|General knowledge
-Cisco bought Jyoti Bansal’s company for $3.7 billion in 2017, with unusual timing. When?|Days before its stock market debut|On New Year’s Eve|The day it launched|During a lawsuit|The company was AppDynamics.|General knowledge
-In January 2026 Deepinder Goyal handed the top job at Zomato’s parent company to the man who ran Blinkit. Who?|Albinder Dhindsa|Aadit Palicha|Sriharsha Majety|Pankaj Chaddah|Goyal wanted to try riskier ideas outside a listed company.|General knowledge
-What did slice, a credit start-up, do in 2023–24 that fintechs dream about?|Merged with a bank|Bought Visa|Printed currency|Left India|The partner was North East Small Finance Bank.|General knowledge
+Titan paid over ₹4,600 crore in 2023 for the last big slice of which online jeweller?|CaratLane|BlueStone|Melorra|Candere|Its founder, Mithun Sacheti, made a very shiny exit.|Checked December 2026
+Who founded Media.net and sold it for about $900 million in 2016?|Divyank Turakhia|Bhavin Aggarwal|Kunal Bahl|Naveen Tewari|He and his brother Bhavin had started their first firm as teenagers with ₹25,000.|Checked December 2026
+Cisco bought Jyoti Bansal’s company for $3.7 billion in 2017, with unusual timing. When?|Days before its stock market debut|On New Year’s Eve|The day it launched|During a lawsuit|The company was AppDynamics.|Checked December 2026
+In January 2026 Deepinder Goyal handed the top job at Zomato’s parent company to the man who ran Blinkit. Who?|Albinder Dhindsa|Aadit Palicha|Sriharsha Majety|Pankaj Chaddah|Goyal wanted to try riskier ideas outside a listed company.|Checked December 2026
+What did slice, a credit start-up, do in 2023–24 that fintechs dream about?|Merged with a bank|Bought Visa|Printed currency|Left India|The partner was North East Small Finance Bank.|Checked December 2026
 Which of these listed on Nasdaq in 2021, making hundreds of its staff rupee millionaires many times over?|Freshworks|Zoho|Flipkart|Postman|About 500 employees became crorepatis.|General knowledge
-Who bought the search service JustDial in 2021?|Reliance|Tata|Google|Airtel|Its number was mostly eights.|General knowledge
-The company that owns Dailyhunt also launched a short-video app after the TikTok ban. Which?|Josh|Moj|Mitron|Chingari|“Josh” means spirit or zeal.|General knowledge
-Amazon bought the free streaming app MX Player in 2024. What had MX Player been at first?|An app for playing video files|A music shop|A cricket game|A TV channel|It could play almost any file you had “borrowed”.|General knowledge
+Who bought the search service JustDial in 2021?|Reliance|Tata|Google|Airtel|Its number was mostly eights.|Checked December 2026
+The company that owns Dailyhunt also launched a short-video app after the TikTok ban. Which?|Josh|Moj|Mitron|Chingari|“Josh” means spirit or zeal.|Checked December 2026
+Amazon bought the free streaming app MX Player in 2024. What had MX Player been at first?|An app for playing video files|A music shop|A cricket game|A TV channel|It could play almost any file you had “borrowed”.|Checked December 2026
 In 2017 SoftBank pushed two shopping rivals to merge. The smaller said no and went its own way. Which?|Snapdeal|Myntra|ShopClues|Paytm Mall|It called the new plan Snapdeal 2.0.|General knowledge
-Ola bought this taxi rival for $200 million in 2015, then shut it the next year. Which?|TaxiForSure|Meru|Easy Cabs|Savaari|One of its founders later started Koo.|General knowledge
+Ola bought this taxi rival for $200 million in 2015, then shut it the next year. Which?|TaxiForSure|Meru|Easy Cabs|Savaari|One of its founders later started Koo.|Checked December 2026
 Ola Electric bought a small scooter company in 2020 and based its first scooter on the design. From which country?|The Netherlands|Taiwan|Italy|China|The company was Etergo.|General knowledge
 What did Ola close in Britain, Australia and New Zealand in 2024?|Its taxi service|Its scooter shops|Its bank|Its AI lab|It said it would focus on India.|General knowledge
-T: The eyewear chain Lenskart listed on India’s stock markets in 2025.|The valuation started nearly as many arguments as the price of the glasses.|General knowledge
-T: Infosys once bought the Israeli automation firm Panaya, and the deal caused a boardroom row.|An anonymous whistleblower questioned the price. Infosys’s inquiry found no wrongdoing.|General knowledge
+T: The eyewear chain Lenskart listed on India’s stock markets in 2025.|The valuation started nearly as many arguments as the price of the glasses.|Checked December 2026
+T: Infosys once bought the Israeli automation firm Panaya, and the deal caused a boardroom row.|An anonymous whistleblower questioned the price. Infosys’s inquiry found no wrongdoing.|Checked December 2026
 F: Walmart bought all of Flipkart in 2018.|It took about 77 per cent. Founder Binny Bansal kept a small share.|General knowledge
 T: eBay once owned a stake in Flipkart.|It sold it to Walmart for about $1.1 billion.|General knowledge
 F: Zerodha listed on the stock market in 2021.|It helps you buy other companies. You can’t buy it.|General knowledge
@@ -559,13 +559,13 @@ T: Virat Kohli and Anushka Sharma invested in an insurance start-up before it li
 T: Byju’s once sponsored the football World Cup.|That was Qatar in 2022, months before its troubles became public.|General knowledge
 #: In which year did Walmart take control of Flipkart?|2018|2008|2024|1||The deal was worth about $16 billion.|General knowledge
 #: In which year did Paytm list on the stock market?|2021|2012|2025|0||Zomato, Nykaa and Policybazaar listed in the same year.|General knowledge
-#: What was Paytm’s share price, in rupees, at its 2021 debut sale?|2150|100|5000|250|rupees|It closed the first day near ₹1,560.|General knowledge
-#: What percentage of Jio Platforms did Facebook buy in 2020?|10|1|50|2|per cent|It was 9.99, to be exact.|General knowledge
+#: What was Paytm’s share price, in rupees, at its 2021 debut sale?|2150|100|5000|250|rupees|It closed the first day near ₹1,560.|Checked December 2026
+#: What percentage of Jio Platforms did Facebook buy in 2020?|10|1|50|2|per cent|It was 9.99, to be exact.|Checked December 2026
 #: In which year did India get its first unicorn, InMobi?|2011|2000|2020|1||The word “unicorn” was not used for start-ups until 2013.|General knowledge
 #: About how many Indian start-ups became unicorns in the boom year of 2021?|44|5|200|8||The next year had about half that.|General knowledge
 ?: Which Japanese investor’s Vision Fund poured money into OYO, Paytm and Ola?|SoftBank/Soft Bank|Masayoshi Son runs it.|General knowledge
-?: Which company’s Payments Bank did the Reserve Bank order to wind down in 2024?|Paytm|Its app survived by working with other banks.|General knowledge
-?: Which Bengaluru edtech, named after its founder, went from $22 billion to insolvency court?|Byjus/Byju’s/Byju's|The founder has denied wrongdoing.|General knowledge
+?: Which company’s payments bank lost its licence in April 2026?|Paytm|It was the first payments bank in India to have its licence cancelled.|Checked December 2026
+?: Which Bengaluru edtech, named after its founder, went from $22 billion to insolvency court?|Byjus/Byju’s/Byju's|The founder has denied wrongdoing.|Checked December 2026
 ?: Which industrialist, who died in 2024, privately backed Ola, Snapdeal, Lenskart and Urban Ladder?|Ratan Tata/Tata|He often put in small sums and lots of confidence.|General knowledge
 &: What connects these apps?|Uber Eats India ; Blinkit ; Urbanspoon ; Paytm Insider|All bought by Zomato|All shut by Google|All owned by Tata|All began in Kerala|Only some of them stayed on the menu.|General knowledge
 &: What connects these companies?|Aakash ; WhiteHat Jr ; Great Learning ; Epic|Bought by Byju’s|Rivals of Infosys|Owned by Reliance|Started by Alakh Pandey|They were all bought in 2020 and 2021.|General knowledge
@@ -579,19 +579,19 @@ T: Byju’s once sponsored the football World Cup.|That was Qatar in 2022, month
 >: Put these deals in order, oldest first|eBay buys Baazee|Flipkart buys Myntra|Walmart buys Flipkart|Zomato buys Blinkit|2004, 2014, 2018 and 2022.|General knowledge
 >: Put these stock market debuts in order, oldest first|Info Edge, owner of Naukri|MakeMyTrip on Nasdaq|Zomato|Swiggy|2006, 2010, 2021 and 2024.|General knowledge
 >: Put these prices in order, smallest first|FreeCharge to Axis Bank|Motel 6 to OYO|Aakash to Byju’s|Flipkart to Walmart|About $60 million, $525 million, $1 billion and $16 billion.|General knowledge
-PhonePe was about to list on the stock market in 2026. What did it do that March?|Put the plan on hold|Merge with Paytm|Move to Singapore|Close its app|It blamed market conditions, then started getting ready again.|General knowledge
+PhonePe was about to list on the stock market in 2026. What did it do that March?|Put the plan on hold|Merge with Paytm|Move to Singapore|Close its app|It blamed market conditions, then started getting ready again.|Checked December 2026
 `,
 desinet: `
 The boss in this 2006 advert had his name spelt out over the phone: H for Hitler, A for arrogant, R for rascal, I for idiot. Who was he?|Hari Sadu|Hari Shankar|Harish Bhai|Hariharan|The advert was for Naukri.com. Real Haris complained.|General knowledge
 Rahul Dravid smashing a car mirror in traffic was the last thing anyone expected in 2021. What did he say he was?|The goonda of Indiranagar|The king of Koramangala|The wall of Whitefield|The don of Jayanagar|The advert was for CRED.|General knowledge
 Which company’s adverts dressed up small children as office-going adults with moustaches?|Flipkart|Snapdeal|Amazon|Quikr|The message was that shopping online was child’s play.|General knowledge
-Vodafone’s ZooZoos became stars during the 2009 IPL. What were they?|Actors in white suits|Computer animation|Clay models|Puppets|They were filmed in South Africa, often by slim ballet dancers.|General knowledge
+Vodafone’s ZooZoos became stars during the 2009 IPL. What were they?|Actors in white suits|Computer animation|Clay models|Puppets|They were made to look like cartoons, and fooled nearly everyone.|Checked December 2026
 Which breed of dog followed a boy everywhere in Hutch’s phone adverts?|A pug|A beagle|A labrador|A dachshund|The network became Vodafone in 2007, and pugs became very expensive.|General knowledge
 Whose tune for Airtel, written in 2002, became one of the most downloaded ringtones in the world?|A. R. Rahman|Shankar Mahadevan|Pritam|Ilaiyaraaja|You are humming it now.|General knowledge
 “What an idea, sirji!” Who starred in those Idea phone adverts?|Abhishek Bachchan|Amitabh Bachchan|Shah Rukh Khan|Aamir Khan|In one of them, a village swaps names for phone numbers.|General knowledge
 Hold the old Jio logo up to a mirror. What word does it seem to spell?|OIL|JOY|OK|TEN|Oil is where the parent company’s money came from.|General knowledge
 A Delhi software developer bought a web address in 2023, guessing that two streaming giants would merge. Which address?|jiohotstar.com|netflixprime.in|zeesony.com|tatareliance.com|He asked for help with his Cambridge fees. The real merger came later.|General knowledge
-TikTok’s 2020 Indian rival Mitron was a huge hit, until people found where its code had been bought. Where?|Pakistan|China|Russia|The US|The template reportedly cost about $34.|General knowledge
+TikTok’s 2020 Indian rival Mitron was a huge hit, until people found where its code had been bought. Where?|Pakistan|China|Russia|The US|The template reportedly cost about $34.|Checked December 2026
 An app called Remove China Apps topped the Indian charts in 2020. Who removed it?|Google|The government|Its maker|China|Play Store rules forbid pushing people to delete other apps.|General knowledge
 After PUBG Mobile was banned in 2020, Akshay Kumar announced an Indian action game. What was it called?|FAU-G|BGMI|Raji|Garena|It launched on Republic Day in 2021.|General knowledge
 Under what name did PUBG return to India in 2021?|Battlegrounds Mobile India|Bharat Royale|FAU-G|Free Fire India|It was taken down for ten months in 2022, then came back again.|General knowledge
@@ -600,7 +600,7 @@ This old board game, made into an app by one small Navi Mumbai studio, took over
 The video game Raji follows a circus girl fighting demons to find her brother. What inspired its world?|Ancient India|Ancient Egypt|Mars|The Mughal army|It was made by a small studio in Pune.|General knowledge
 In which 2015 web series does an engineer climb on a desk and compare himself to beer?|TVF Pitchers|Kota Factory|Permanent Roommates|Panchayat|“Tu beer hai.” Start-up resignation letters have never recovered.|General knowledge
 How many friends start the company in TVF Pitchers?|Four|Two|Three|Seven|Naveen, Jitu, Yogi and Mandal.|General knowledge
-Swiggy ran a contest in 2019 asking people to shape the sound wave of an Instagram voice note like food. What did it win?|Awards at Cannes Lions|An Oscar|A Grammy|A world record for noise|A kebab was one of the easier shapes.|General knowledge
+Swiggy ran a contest in 2019 asking people to shape the sound wave of an Instagram voice note like food. What did it win?|Awards at Cannes Lions|An Oscar|A Grammy|A world record for noise|A kebab was one of the easier shapes.|Checked December 2026
 In March 2024 Zomato launched riders in green for vegetarian food. What happened to the green uniform?|It was dropped within a day|It won a design prize|All riders had to wear it|It was sold online|People feared riders would be singled out at housing societies.|General knowledge
 Deepinder Goyal worked as a delivery rider for a day in 2024. What did a Gurugram mall make him do?|Use the stairs|Pay an entry fee|Remove his helmet|Wait outside all day|The main lift was not for delivery workers.|General knowledge
 In 2024 Zomato’s boss advertised for a chief of staff with no pay in the first year. What was the other catch?|You had to pay ₹20 lakh|You had to move to Mars|You had to be vegetarian|You had to cook|He later said it was a filter and nobody would pay.|General knowledge
@@ -613,15 +613,15 @@ The morning after notes were banned in November 2016, one company’s full-page 
 In 2016 India’s telecom regulator blocked Facebook’s free but limited internet. What was it called?|Free Basics|Facebook Zero|Open Web|Internet Saathi|Campaigners had sent more than a million emails for net neutrality.|General knowledge
 Which comedy group’s 2015 video got Indians to email the telecom regulator about net neutrality?|AIB|TVF|EIC|Jaby Koay|It made a dull consultation paper go viral.|General knowledge
 A yellow bird said goodbye in 2024. Which app had it belonged to?|Koo|Moj|Hike|Chingari|The founders signed off as the little yellow bird.|General knowledge
-Which African country’s government joined Koo after it blocked Twitter in 2021?|Nigeria|Kenya|Ghana|Egypt|Koo hired Nigerian language speakers soon after.|General knowledge
+Which African country’s government joined Koo after it blocked Twitter in 2021?|Nigeria|Kenya|Ghana|Egypt|Koo hired Nigerian language speakers soon after.|Checked December 2026
 This messaging app was loved for its Hinglish stickers, and shut in January 2021. Which app?|Hike|Nimbuzz|Viber|Telegram|Kavin Bharti Mittal, son of Airtel’s founder, had started it.|General knowledge
-Which phone app do Indians rely on to unmask spam callers, though it comes from Sweden?|Truecaller|Viber|Spotify|Skype|India is its largest market by far.|General knowledge
+Which phone app do Indians rely on to unmask spam callers, though it comes from Sweden?|Truecaller|Viber|Spotify|Skype|India is its largest market by far.|Checked December 2026
 The search service JustDial was known for a phone number made almost entirely of one digit. Which?|8|7|9|1|It was 88888 88888.|General knowledge
 Who was the voice and face of JustDial’s adverts?|Amitabh Bachchan|Salman Khan|Sachin Tendulkar|Kapil Dev|He also took shares in the company.|General knowledge
 “Bech de!” Which website told India to sell its old things?|OLX|Quikr|eBay|Snapdeal|Somewhere, a treadmill is still waiting.|General knowledge
 In 2015 an actor’s remark about leaving India led angry users to uninstall an app he advertised. Which app?|Snapdeal|Amazon|Ola|Flipkart|The actor was Aamir Khan, and the app had nothing to do with it.|General knowledge
 In 2012 the Tamil actor Dhanush gave India its first video with 100 million YouTube views. Which song?|Why This Kolaveri Di|Rowdy Baby|Vaathi Coming|Lungi Dance|It was written in “Tanglish” in minutes.|General knowledge
-In 2019 an Indian music label overtook PewDiePie to become the biggest YouTube channel. Which?|T-Series|Zee Music|Saregama|Tips|Its founder Gulshan Kumar had once sold fruit juice in Delhi.|General knowledge
+In 2019 an Indian music label overtook PewDiePie to become the biggest YouTube channel. Which?|T-Series|Zee Music|Saregama|Tips|Its founder Gulshan Kumar had once sold fruit juice in Delhi.|Checked December 2026
 Which YouTuber’s roast of TikTok in May 2020 became one of India’s most liked videos before YouTube took it down?|CarryMinati|Bhuvan Bam|Ashish Chanchlani|Technical Guruji|TikTok’s Play Store rating crashed days later.|General knowledge
 “Namaskar doston!” Which tech YouTuber reviews phones in Hindi?|Technical Guruji|Geeky Ranjit|Trakin Tech|Tech Burner|Gaurav Chaudhary lives in Dubai.|General knowledge
 A one-word comment on YouTube turned into a national joke in 2020. Which name filled every comment box?|Binod|Ramesh|Pintu|Chintu|Even Paytm changed its Twitter name to it.|General knowledge
@@ -630,8 +630,8 @@ MBA Chai Wala’s founder never finished his MBA, so what did he say MBA stood f
 In July 2025 Airtel gave its customers a year of a paid AI service. Which one?|Perplexity Pro|ChatGPT Plus|Gemini|Grok|Its founder grew up in Chennai.|General knowledge
 In late 2025 OpenAI gave Indians a year of which cheaper plan for free?|ChatGPT Go|ChatGPT Mini|ChatGPT Lite|ChatGPT Bharat|It had cost ₹399 a month.|General knowledge
 In 2025 India changed the law and real-money online games stopped almost overnight. Which app lost its place on the cricket team’s shirts?|Dream11|MPL|My11Circle|WinZO|A tyre company took over the jersey.|General knowledge
-Who replaced Dream11 on the Indian cricket team’s jersey in 2025?|Apollo Tyres|MRF|Byju’s|Oppo|The last few jersey sponsors had all run into trouble.|General knowledge
-Which company’s name was on the IPL in 2020 after Vivo stepped aside?|Dream11|Paytm|Tata|Unacademy|It paid ₹222 crore for one season.|General knowledge
+Who replaced Dream11 on the Indian cricket team’s jersey in 2025?|Apollo Tyres|MRF|Byju’s|Oppo|The last few jersey sponsors had all run into trouble.|Checked December 2026
+Which company’s name was on the IPL in 2020 after Vivo stepped aside?|Dream11|Paytm|Tata|Unacademy|It paid ₹222 crore for one season.|Checked December 2026
 Dream11’s founders Harsh Jain and Bhavit Sheth first met where?|At school|In an office|On a cricket field|On a train|Fantasy cricket took years to catch on.|General knowledge
 In 2023 the cricket World Cup final broke a streaming record on Hotstar, with how many people watching at the same time?|59 million|5 million|15 million|300 million|It did not change the result.|General knowledge
 Google once put free Wi-Fi in over 400 places across India. What kind of places?|Railway stations|Temples|Cinemas|Hospitals|The first was Mumbai Central, in 2016.|General knowledge
@@ -690,13 +690,13 @@ F: Google’s free station Wi-Fi project in India still runs under Google.|Googl
 `,
 desiminds: `
 The T in ChatGPT comes from a 2017 paper called Attention Is All You Need. Its first-named author studied at BIT Mesra. Who is he?|Ashish Vaswani|Aravind Srinivas|Arvind Neelakantan|Pratyush Kumar|Another author, Niki Parmar, studied in Pune.|General knowledge
-In 1971 a young IIT Kanpur graduate at MIT wrote the first rules for FTP, which computers still use to swap files. Who was he?|Abhay Bhushan|Ajay Bhatt|Raj Reddy|Vinod Dham|He had been in the very first class at IIT Kanpur.|General knowledge
+In 1971 a young IIT Kanpur graduate at MIT wrote the first rules for FTP, which computers still use to swap files. Who was he?|Abhay Bhushan|Ajay Bhatt|Raj Reddy|Vinod Dham|He had been in the very first class at IIT Kanpur.|Checked December 2026
 Thomas Kurian runs Google Cloud. Which company does his identical twin, George, run?|NetApp|Oracle|Cisco|Dell|They went to Princeton together.|General knowledge
 On 11 September 2001 a Google engineer struggled to follow the news across many sites, so he built Google News. Who?|Krishna Bharat|Amit Singhal|Sundar Pichai|Anurag Acharya|It began as a tool to group similar stories.|General knowledge
 “Stand on the shoulders of giants.” Which Google service did IIT Kharagpur’s Anurag Acharya help to create?|Google Scholar|Google Maps|Gmail|Google Books|The motto is on its front page.|General knowledge
 This computer scientist was the first Asian to win the Turing Award, in 1994. Who?|Raj Reddy|Narendra Karmarkar|C. V. Raman|Manindra Agrawal|He pioneered machines that understand speech.|General knowledge
 In 2002 a professor at IIT Kanpur and two students, fresh from their degrees, solved a puzzle open for centuries. What can their method do quickly and for certain?|Tell if a number is prime|Break any password|Win at chess|Predict the weather|The trio’s initials name it: the AKS test.|General knowledge
-In 1984 a Bell Labs researcher from Gwalior found a much faster way to plan things like airline routes. What is named after him?|Karmarkar’s algorithm|The Reddy engine|Bhatt’s bus|The Patel method|AT&T even patented it.|General knowledge
+In 1984 a Bell Labs researcher from Gwalior found a much faster way to plan things like airline routes. What is named after him?|Karmarkar’s algorithm|The Reddy engine|Bhatt’s bus|The Patel method|AT&T even patented it.|Checked December 2026
 Who is called the father of fibre optics for bending light through glass in the 1950s?|Narinder Singh Kapany|Homi Bhabha|Satyendra Nath Bose|Har Gobind Khorana|A teacher had told him that light only travels in straight lines.|General knowledge
 In 1895 in Calcutta an Indian scientist used invisible waves to ring a bell and set off gunpowder in another room. Who?|Jagadish Chandra Bose|C. V. Raman|Meghnad Saha|Srinivasa Ramanujan|He disliked patents and let others profit.|General knowledge
 Your Wi-Fi and 4G use many antennas at once. Which engineer, once in the Indian Navy, invented the idea behind MIMO?|Arogyaswami Paulraj|Vinod Dham|Amar Bose|Sam Pitroda|He had built a sonar for Indian warships.|General knowledge
@@ -720,10 +720,10 @@ Who runs Arista Networks, and became one of America’s richest self-made women?
 Which former Motorola and Cisco technology chief later ran the US arm of the electric carmaker Nio?|Padmasree Warrior|Jayshree Ullal|Aruna Sundararajan|Ruchi Sanghvi|She grew up in Vijayawada.|General knowledge
 Satya Nadella names one sport as his first teacher of leadership. Which?|Cricket|Kabaddi|Hockey|Chess|He bowled off-spin for his school in Hyderabad.|General knowledge
 Which book did Satya Nadella publish in 2017?|Hit Refresh|Only the Paranoid Survive|Control Alt Delete|Soft Landing|It is named after a browser button.|General knowledge
-Satya Nadella, Shantanu Narayen and the World Bank’s Ajay Banga all went to the same school. Where is it?|Hyderabad|Delhi|Mumbai|Shimla|Hyderabad Public School, Begumpet, has quite an alumni wall.|General knowledge
+Satya Nadella, Shantanu Narayen and the World Bank’s Ajay Banga all went to the same school. Where is it?|Hyderabad|Delhi|Mumbai|Shimla|Hyderabad Public School, Begumpet, has quite an alumni wall.|Checked December 2026
 Growing up in Chennai, Sundar Pichai’s family waited five years for what?|A telephone|A car|A computer|A passport|It had a rotary dial, and he could remember every number.|General knowledge
 What did Sundar Pichai lead at Google before he ran the company?|Chrome|Gmail|Maps|YouTube|His bosses had doubted that the world needed another browser.|General knowledge
-Shantanu Narayen was good at more than software. In which sport did he represent India at an Asian event?|Sailing|Chess|Badminton|Archery|He ran Adobe from 2007 to 2026.|General knowledge
+Shantanu Narayen was good at more than software. In which sport did he represent India at an Asian event?|Sailing|Chess|Badminton|Archery|He ran Adobe from 2007 to 2026.|Checked December 2026
 Which Indian-born man led the team that designed the Pentium at Intel?|Vinod Dham|Ajay Bhatt|Sanjay Mehrotra|Suhas Patil|He landed in America with about eight dollars.|General knowledge
 What did USB’s co-inventor Ajay Bhatt earn personally from the invention?|Nothing|A dollar per plug|Ten million dollars|A lifetime of cables|Intel owned it and gave it away free.|General knowledge
 What was the joke in Intel’s 2009 advert about Ajay Bhatt?|An actor played him like a rock star|He sang badly|He couldn’t plug in a USB|He was a Bollywood dancer|“Our rock stars aren’t like your rock stars.”|General knowledge
@@ -732,7 +732,7 @@ Who was running ISRO when Chandrayaan-1 flew to the Moon in 2008?|G. Madhavan Na
 Aryabhata, Brahmagupta and friends gave computing its favourite digit. Who set out the rules for using zero in sums in the year 628?|Brahmagupta|Ramanujan|Bhaskara II|Panini|Dividing by it still causes trouble.|General knowledge
 Computer scientists admire a grammar written about 2,400 years ago for working like a programming language. Who wrote it?|Panini|Kalidasa|Chanakya|Tulsidas|He described Sanskrit in about 4,000 short rules. He is not the sandwich.|General knowledge
 Pingala, an ancient scholar of poetry, described patterns of short and long syllables. What do they resemble?|Binary numbers|Chess moves|Roman numerals|Tetris|Leibniz arrived nearly two thousand years later.|General knowledge
-“Human computer” Shakuntala Devi beat a machine in 1977. What did she work out in 50 seconds?|The 23rd root of a 201-digit number|The date of every Diwali|Pi to a million places|A train timetable|The Univac took about 12 seconds longer.|General knowledge
+“Human computer” Shakuntala Devi beat a machine in 1977. What did she work out in 50 seconds?|The 23rd root of a 201-digit number|The date of every Diwali|Pi to a million places|A train timetable|The Univac took about 12 seconds longer.|Checked December 2026
 Which Indian-born scientist co-wrote the main textbook called Compilers, known as the Dragon Book?|Ravi Sethi|Raj Reddy|Rajeev Motwani|C. Mohan|Aho, Sethi and Ullman haunt every computer science graduate.|General knowledge
 Sanjay Ghemawat is half of Google’s most famous pair of programmers. Who is the other half?|Jeff Dean|Larry Page|Ken Thompson|Guido van Rossum|They often worked at one keyboard.|General knowledge
 Harvard wrote a case study about a Mumbai network that runs with almost no technology and hardly any mistakes. What does it deliver?|Lunch boxes|Newspapers|Milk|Laundry|About 5,000 dabbawalas use painted codes on the lids.|General knowledge
@@ -757,14 +757,14 @@ F: Sundar Pichai was born in the United States.|He was born in Madurai and grew 
 T: Parag Agrawal joined Twitter as an engineer ten years before he ran it.|He arrived in 2011 and became chief executive in 2021.|General knowledge
 #: In which year did Satya Nadella become Microsoft’s CEO?|2014|2004|2022|1||He was only the third person to hold the job.|General knowledge
 #: In which year did Sundar Pichai become Google’s CEO?|2015|2005|2022|1||Alphabet was created at the same time.|General knowledge
-#: How many digits were in the number Shakuntala Devi took the 23rd root of?|201|20|500|30|digits|She needed 50 seconds.|General knowledge
+#: How many digits were in the number Shakuntala Devi took the 23rd root of?|201|20|500|30|digits|She needed 50 seconds.|Checked December 2026
 ?: Which IIT did Google’s Sundar Pichai attend? Type the town.|Kharagpur|It was the first IIT, opened in 1951 in a former detention camp.|General knowledge
 ?: What is the surname shared by physicist Satyendra Nath, botanist-inventor Jagadish Chandra and speaker-maker Amar?|Bose|None of them were closely related.|General knowledge
 ?: Which memory stick company did Sanjay Mehrotra co-found?|SanDisk|It was first spelt SunDisk.|General knowledge
 ?: Which company did Vinod Khosla co-found that later gave us Java?|Sun/Sun Microsystems|Oracle bought it in 2010.|General knowledge
 &: What connects these people?|Parag Agrawal ; Bhavish Aggarwal ; Nandan Nilekani ; Manohar Parrikar|Studied at IIT Bombay|Ran Twitter|Born in Goa|Founded airlines|One ran Goa instead.|General knowledge
 &: What connects these people?|Vinod Khosla ; Sachin Bansal ; Raghuram Rajan ; Deepinder Goyal|Studied at IIT Delhi|Ran the Reserve Bank|Founded shops|From Chennai|The canteen must be good.|General knowledge
-&: What connects these people?|Satya Nadella ; Ajay Banga ; Shantanu Narayen|Went to Hyderabad Public School|Ran Microsoft|Played for Deccan Chargers|Won the Bharat Ratna|Very long reunion speeches.|General knowledge
+&: What connects these people?|Satya Nadella ; Ajay Banga ; Shantanu Narayen|Went to Hyderabad Public School|Ran Microsoft|Played for Deccan Chargers|Won the Bharat Ratna|Very long reunion speeches.|Checked December 2026
 &: What connects these people?|Ashish Vaswani ; Niki Parmar ; Noam Shazeer ; Llion Jones|Wrote the Transformer paper|Founded Infosys|Built UPI|Won the Nobel Prize|Eight authors, and all of them later left Google.|General knowledge
 &: What connects these?|Google News ; Google Scholar ; FTP ; The Pentium|Indian-born engineers led or began them|All began in Bengaluru|All were sold to Yahoo|All closed in 2010|Bharat, Acharya, Bhushan and Dham.|General knowledge
 =: Match the person to the company|Nikesh Arora ~ Palo Alto Networks|Jayshree Ullal ~ Arista|Sanjay Mehrotra ~ Micron|Neal Mohan ~ YouTube|Four dinner tables in California.|General knowledge
@@ -776,13 +776,13 @@ T: Parag Agrawal joined Twitter as an engineer ten years before he ran it.|He ar
 `,
 india: `
 Nehru gave India’s first home-built computer its name in 1962. What was it called?|TIFRAC|PARAM|SHAKTI|SIDDHI|It is short for Tata Institute of Fundamental Research Automatic Calculator.|General knowledge
-India’s first digital computer, the British-made HEC-2M, arrived in crates in 1955. Which institute unpacked it?|Indian Statistical Institute, Kolkata|IIT Kanpur|TIFR, Mumbai|IISc, Bengaluru|P. C. Mahalanobis wanted it for the national plan.|General knowledge
+India’s first digital computer, the British-made HEC-2M, started work in 1956. Which institute had it?|Indian Statistical Institute, Kolkata|IIT Kanpur|TIFR, Mumbai|IISc, Bengaluru|P. C. Mahalanobis wanted it for the national plan.|Checked December 2026
 In 1978 this computer giant left India rather than give up control of its local business. Which one?|IBM|HP|Honeywell|Burroughs|Coca-Cola had gone for a similar reason. Both came back in the 1990s.|General knowledge
-When Texas Instruments opened its Bangalore centre in 1985, its satellite equipment made the last part of the journey how?|By bullock cart|By elephant|By helicopter|By bicycle|It was the first big foreign chip firm to set up there.|General knowledge
+When Texas Instruments opened its Bangalore centre in 1985, its satellite equipment made the last part of the journey how?|By bullock cart|By elephant|By helicopter|By bicycle|It was the first big foreign chip firm to set up there.|Checked December 2026
 Who is known as the father of India’s IT industry, and was the first head of TCS?|F. C. Kohli|J. R. D. Tata|Azim Premji|Shiv Nadar|He had come from the Tata electricity company.|General knowledge
 Shiv Nadar and friends started this company in 1976 in a rooftop room in Delhi. Which company?|HCL|Wipro|NIIT|CMC|They sold calculators first, to pay for building computers.|General knowledge
-HCL’s founders raised their first money by selling which gadget?|Pocket calculators|Radios|Watches|Typewriters|The company was called Microcomp.|General knowledge
-Before Infosys, N. R. Narayana Murthy started another software firm, which failed. What was it called?|Softronics|Datamatics|Infotech|Compusoft|He gave it about a year and a half.|General knowledge
+HCL’s founders raised their first money by selling which gadget?|Pocket calculators|Radios|Watches|Typewriters|The company was called Microcomp.|Checked December 2026
+Before Infosys, N. R. Narayana Murthy started another software firm, which failed. What was it called?|Softronics|Datamatics|Infotech|Compusoft|He gave it about a year and a half.|Checked December 2026
 The founders of Infosys all walked out of the same Pune employer in 1981. Which?|Patni Computer Systems|TCS|Wipro|Mastek|Decades later, iGate and then Capgemini bought it.|General knowledge
 Wipro began in Amalner, Maharashtra. What did the W stand for?|Western|World|Wheat|Wadia|Western India Products was the start. It sold vegetable oil.|General knowledge
 Which soap is made by the company that also gave the world Wipro IT services?|Santoor|Medimix|Cinthol|Margo|Wipro has sold soap since the 1980s.|General knowledge
@@ -790,7 +790,7 @@ Its chairman’s 2009 confession said it was like riding a tiger, not knowing ho
 Read the family construction company “Maytas” backwards and what do you get?|Satyam|A mantra|Maruti|Nothing|Satyam’s attempt to buy it helped uncover the fraud.|General knowledge
 “Satyam” was an unlucky name for a company with fake accounts. What does it mean?|Truth|Trust|Tiger|Success|Tech Mahindra bought what was left.|General knowledge
 In which state was an electronic voting machine first used, in 1982?|Kerala|Gujarat|Punjab|West Bengal|It was in Paravur. The result was cancelled in court and voted again on paper.|General knowledge
-Who made the first mobile phone call in India, in July 1995?|Jyoti Basu|Rajiv Gandhi|Ratan Tata|Sam Pitroda|West Bengal’s chief minister rang the telecom minister, Sukh Ram.|General knowledge
+Who made the first mobile phone call in India, in July 1995?|Jyoti Basu|Rajiv Gandhi|Ratan Tata|Sam Pitroda|West Bengal’s chief minister rang the telecom minister, Sukh Ram.|Checked December 2026
 When mobile phones began in India, what surprised people about their bills?|You paid to receive calls too|Calls were free at night|You paid per word|Bills came weekly|Incoming calls became free in 2003.|General knowledge
 On which day in 1995 did the public internet begin in India?|Independence Day|Republic Day|Diwali|Gandhi Jayanti|VSNL’s lines were jammed and its boss later admitted he had goofed.|General knowledge
 Yellow signs saying STD, ISD and PCO once stood on every Indian street. What did PCO stand for?|Public Call Office|Private Call Operator|Phone Charge Outlet|Post and Cable Office|Sam Pitroda’s push for rural phones made them possible.|General knowledge
@@ -833,7 +833,7 @@ In January 2025 ISRO became the fourth space agency to do what?|Dock two spacecr
 NISAR, launched from India in 2025, scans the Earth by radar. Who was ISRO’s partner?|NASA|Japan’s JAXA|Europe’s ESA|Russia|It can spot the ground moving by a centimetre.|General knowledge
 What is NavIC?|India’s own satellite navigation|A naval computer|A taxi app|An operating system|India had been refused GPS data during the Kargil war, the story goes.|General knowledge
 Why are ISRO’s rockets launched from Sriharikota on the east coast?|They gain speed from the Earth’s spin|It never rains|It is close to Delhi|It is the highest place|They also fly out over the sea.|General knowledge
-The weather satellite METSAT was renamed in 2003 in memory of whom?|Kalpana Chawla|Vikram Sarabhai|Homi Bhabha|Satish Dhawan|It became Kalpana-1.|General knowledge
+The weather satellite METSAT was renamed in 2003 in memory of whom?|Kalpana Chawla|Vikram Sarabhai|Homi Bhabha|Satish Dhawan|It became Kalpana-1.|Checked December 2026
 Who gives his name to the launch centre at Sriharikota?|Satish Dhawan|Homi Bhabha|A. P. J. Abdul Kalam|C. V. Raman|He took the blame for a failed launch in 1979, and gave Kalam the stage for the success.|General knowledge
 India’s PARAM supercomputers came from which organisation?|C-DAC|ISRO|TIFR|BARC|It was set up in Pune in 1988 to build them.|General knowledge
 Which low-cost tablet did India launch for students in 2011?|Aakash|Simputer|Vidya|Udaan|It was made by DataWind for under $50.|General knowledge
@@ -867,7 +867,7 @@ T: ISRO’s church at Thumba was given up by the villagers after their bishop as
 T: Parts of India’s first rocket were carried on a bicycle.|The photo is as famous as the bullock cart one.|General knowledge
 F: India has never had a private rocket launch.|Skyroot flew one in 2022.|General knowledge
 T: India’s UPI passed 10 billion payments in a single month in August 2023.|Two years later it passed 20 billion.|General knowledge
-F: The Simputer sold more than a million units.|It sold only a few thousand.|General knowledge
+F: The Simputer sold more than a million units.|It sold only a few thousand.|Checked December 2026
 T: C-DAC and C-DOT both start with the word Centre.|The government likes a pattern.|General knowledge
 #: How many satellites did one PSLV put into orbit in February 2017?|104|10|250|12|satellites|All but three were foreign.|General knowledge
 #: In which year did the Satyam scandal break?|2009|1999|2019|1||The confession came in January.|General knowledge
