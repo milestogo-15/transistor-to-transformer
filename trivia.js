@@ -7,7 +7,9 @@
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
   const $ = selector => root.querySelector(selector);
   const LIVES = 3, RIGHT = 5, WRONG = -1;
-  const SECONDS = {choice:20,binary:15,number:30,type:35,order:45,match:50};
+  const SECONDS = {choice:20,binary:15,number:30,type:35,order:45,match:50,connect:30};
+  // Longer questions get extra reading time.
+  const timeFor = question => SECONDS[question.kind]+Math.max(0,Math.round((question.prompt.split(/\s+/).length-12)*.45));
   const SURPRISE = {id:'surprise',icon:'🎲',name:'Surprise me',tagline:'A bit of everything'};
 
   // Pixel characters: # main colour, + outline, o face.
@@ -61,7 +63,7 @@
   }
   // Questions written as lines in trivia-bank.js.
   function parseLine(line, genre) {
-    const type = /^([TF#?>=]): /.exec(line)?.[1];
+    const type = /^([TF#?>=&]): /.exec(line)?.[1];
     const parts = (type ? line.slice(3) : line).split('|').map(part => part.trim());
     const last = parts.pop();
     const source = last.startsWith('@') ? last.slice(1) : `w:${last}`;
@@ -80,6 +82,7 @@
       const pairs = parts.slice(1).map(pair => pair.split(' ~ '));
       return finish({...base,kind:'match',pairs,options:scramble(pairs.map(pair => pair[1])),correct:pairs.map(pair => pair.join(' – ')).join(', ')});
     }
+    if (type === '&') return finish({...base,kind:'connect',clues:parts[1].split(' ; '),correct:parts[2],options:shuffle(parts.slice(2))});
     return finish({...base,kind:'choice',correct:parts[1],options:shuffle(parts.slice(1))});
   }
   // These records are dated by a paper or disclosure that came after the system itself.
@@ -215,7 +218,7 @@
     const player = current();
     return `<ol class="game-track" aria-label="Your progress">${stages.map(([name],i) => `<li class="${i < player.stage ? 'done' : i === player.stage ? 'now' : ''}"${i === player.stage ? ' aria-current="step"' : ''} title="${name}"><span class="sr-only">${name}</span></li>`).join('')}</ol>`;
   }
-  const KINDS = {choice:'Pick one',binary:'Pick one',number:'Slide to guess',type:'Type the answer',order:'Tap in order',match:'Match the pairs'};
+  const KINDS = {choice:'Pick one',binary:'Pick one',number:'Slide to guess',type:'Type the answer',order:'Tap in order',match:'Match the pairs',connect:'Find the connection'};
   const step = question => { const span = question.max-question.min; return span > 20000 ? 500 : span > 2000 ? 24 : 1; };
   const showNumber = (question,value) => `${question.min >= 1900 && !question.unit ? value : Number(value).toLocaleString('en-US')}${question.unit ? ` ${question.unit}` : ''}`;
   function answerArea(question) {
@@ -226,7 +229,8 @@
     if (question.kind === 'type') return `<form class="game-type" id="game-type"><input id="game-typed" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Type your answer" aria-label="Your answer"><button type="submit" class="button primary">Check</button></form>`;
     if (question.kind === 'order') return `<div class="game-options stack">${question.options.map((option,i) => `<button type="button" class="game-option" data-pick="${i}" aria-label="${esc(option)}"><b class="game-place" aria-hidden="true"></b><span>${esc(option)}</span></button>`).join('')}</div><div class="game-check"><button type="button" class="button primary" data-check disabled>Check order</button></div>`;
     if (question.kind === 'match') return `<div class="game-match"><div>${question.pairs.map(([left],i) => `<button type="button" class="game-option" data-left="${i}"><span>${esc(left)}</span></button>`).join('')}</div><div>${question.options.map((right,i) => `<button type="button" class="game-option" data-right="${i}"><span>${esc(right)}</span></button>`).join('')}</div></div><div class="game-check"><button type="button" class="button primary" data-check disabled>Check pairs</button></div>`;
-    return `<div class="game-options${question.kind === 'binary' ? ' two' : ''}">${question.options.map((option,i) => `<button type="button" class="game-option" data-answer="${i}">${question.swipe ? `<b aria-hidden="true">${i ? '👍' : '👎'}</b>` : `<kbd aria-hidden="true">${i+1}</kbd>`}<span>${esc(option)}</span></button>`).join('')}</div>`;
+    const clues = question.kind === 'connect' ? `<ul class="game-clues">${question.clues.map(clue => `<li>${esc(clue)}</li>`).join('')}</ul>` : '';
+    return `${clues}<div class="game-options${question.kind === 'binary' ? ' two' : ''}">${question.options.map((option,i) => `<button type="button" class="game-option" data-answer="${i}">${question.swipe ? `<b aria-hidden="true">${i ? '👍' : '👎'}</b>` : `<kbd aria-hidden="true">${i+1}</kbd>`}<span>${esc(option)}</span></button>`).join('')}</div>`;
   }
   function hintFor(question) {
     if (question.kind === 'number') return question.margin ? `Get within ${showNumber({...question,min:0},question.margin)}${question.unit ? '' : question.margin === 1 ? ' year' : ' years'}.` : 'This one has to be exact.';
@@ -239,15 +243,15 @@
     if (!game.deck.length) game.deck = buildDeck(game.genre);
     const question = game.question = game.deck.shift();
     const player = current();
-    Object.assign(game,{left:SECONDS[question.kind],total:SECONDS[question.kind],open:true,picked:[],pairs:[],active:null});
+    Object.assign(game,{left:timeFor(question),total:timeFor(question),open:true,picked:[],pairs:[],active:null});
     const hint = hintFor(question);
     root.innerHTML = `<div class="game-board"><div class="game-top"><span>${question.genre.icon} ${esc(question.genre.name)}</span><button type="button" class="text-btn" data-menu>Quit</button></div>
       <div id="game-hud">${hud()}</div><div id="game-track">${track()}</div>
       <div class="game-stage${question.swipe ? ' swipe' : ''}"><div id="game-hero" class="game-hero">${sprite(player.stage,'px-live')}<span>${stages[player.stage][0]}</span></div>
-        <div><span class="game-kind">${question.swipe ? 'True or false' : KINDS[question.kind]}</span><h3 id="game-question" tabindex="-1">${question.emoji ? `<span class="game-emoji">${question.emoji}</span>` : ''}${esc(question.prompt)}</h3>${hint ? `<p class="game-hint">${hint}</p>` : ''}</div></div>
+        <div><span class="game-kind">${question.swipe ? 'True or false' : KINDS[question.kind]}</span><h3 id="game-question" tabindex="-1"${question.prompt.length > 90 ? ' class="long"' : ''}>${question.emoji ? `<span class="game-emoji">${question.emoji}</span>` : ''}${esc(question.prompt)}</h3>${hint ? `<p class="game-hint">${hint}</p>` : ''}</div></div>
       ${settings.timer ? '<div class="game-timer" aria-hidden="true"><span id="game-time"></span></div>' : ''}
       ${answerArea(question)}
-      <div class="game-lifelines"><button type="button" class="node" data-help${player.help && question.kind !== 'binary' ? '' : ' disabled'}>${question.kind === 'choice' ? '50:50' : 'Hint'}</button><button type="button" class="node" data-skip${player.skip ? '' : ' disabled'}>Skip</button></div><p id="game-clue" class="game-hint" aria-live="polite"></p></div>`;
+      <div class="game-lifelines"><button type="button" class="node" data-help${player.help && question.kind !== 'binary' ? '' : ' disabled'}>${['choice','connect'].includes(question.kind) ? '50:50' : 'Hint'}</button><button type="button" class="node" data-skip${player.skip ? '' : ' disabled'}>Skip</button></div><p id="game-clue" class="game-hint" aria-live="polite"></p></div>`;
     if (question.swipe) enableSwipe($('.game-stage'));
     tick();
   }
@@ -400,7 +404,7 @@
       <p class="popup-quip result-roast">${esc(roast(top,won,tied))}</p>
       ${players.map(player => `<p class="game-score">${players.length > 1 ? `<strong>${player.name}</strong> · ${stages[player.stage][0]} · ` : ''}${plural(player.points,'point')} · ${player.log.filter(Boolean).length} of ${player.log.length} right</p>`).join('')}
       <div class="game-actions"><button type="button" class="button primary" data-genre="${retry ? genre.id : suggestion.id}">${retry ? 'Try again' : `Play ${esc(suggestion.name)}`}</button><button type="button" class="button outlined" data-menu>All genres</button><button type="button" class="button outlined" data-share>Share result</button></div><p id="game-share" class="game-hint" aria-live="polite"></p>
-      ${missed.length ? `<details class="game-missed"><summary>Review what was missed (${missed.length})</summary><ul>${missed.map(question => `<li><strong>${question.emoji ? `${question.emoji} ` : ''}${esc(question.prompt)}</strong>${question.choice && !['order','match'].includes(question.kind) ? `<span class="missed-yours">You said: ${esc(question.choice)}</span>` : ''}<span>Right answer: ${esc(question.correct)}. ${esc(question.why)}</span></li>`).join('')}</ul></details>` : ''}
+      ${missed.length ? `<details class="game-missed"><summary>Review what was missed (${missed.length})</summary><ul>${missed.map(question => `<li><strong>${question.emoji ? `${question.emoji} ` : ''}${esc(question.prompt)}${question.clues ? ` ${esc(question.clues.join(', '))}` : ''}</strong>${question.choice && !['order','match'].includes(question.kind) ? `<span class="missed-yours">You said: ${esc(question.choice)}</span>` : ''}<span>Right answer: ${esc(question.correct)}. ${esc(question.why)}</span></li>`).join('')}</ul></details>` : ''}
       ${genre.reddit ? `<p class="game-hint">More on this topic: <a class="source-link" href="https://www.reddit.com/r/${genre.reddit}/" target="_blank" rel="noopener noreferrer">r/${genre.reddit} on Reddit</a></p>` : ''}</div>`;
     root.querySelector('h3').focus({preventScroll:true});
     toView();
@@ -463,7 +467,7 @@
   }
   function help() {
     const {question} = game, clue = $('#game-clue');
-    if (question.kind === 'choice') {
+    if (['choice','connect'].includes(question.kind)) {
       const wrong = [...root.querySelectorAll('[data-answer]')].filter((_,i) => question.options[i] !== question.correct);
       shuffle(wrong).slice(0,2).forEach(item => { item.disabled = true; item.classList.add('gone'); });
     } else if (question.kind === 'number') {

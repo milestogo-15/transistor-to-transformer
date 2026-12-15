@@ -41,13 +41,11 @@ window.AbTrivia = [
   ]},
   {id:'ai',icon:'🤖',name:'AI',tagline:'From ELIZA to GPT',reddit:'MachineLearning',questions:[
     ['transformer','Which task did the original 2017 Transformer paper focus on?',['Machine translation','Image generation','Playing chess','Speech recognition'],'Chatbots came later. The paper reported results on translating between languages.'],
-    ['eliza','ELIZA’s famous 1966 script imitated which kind of person?',['A psychotherapist','A travel agent','A chess coach','A librarian'],'It turned your sentence into a question. You can try a version in the Lab.'],
     ['alexnet','In 2012, AlexNet cut errors sharply on which benchmark?',['ImageNet','MNIST','The Turing test','SQuAD'],'It showed what a deep network, lots of data and GPUs could do together.'],
     ['bert','How did BERT learn from text?',['By predicting hidden words','By copying human ratings','By playing against itself','By reading images'],'It was fill-in-the-blanks at enormous scale.'],
     ['lora','What does LoRA do to the original model while fine-tuning?',['Keeps its weights frozen','Deletes half its layers','Retrains every weight','Translates it to C'],'It trains small add-on updates instead, so there is far less to tune.'],
     ['retrieval-augmented-generation','What does the “R” in RAG add to a language model?',['It looks up relevant records first','It repeats the question','It ranks other models','It makes the model smaller'],'Retrieval turns it into an open-book exam.'],
     ['gpt-3','What does the P in GPT stand for?',['Pre-trained','Python','Predictive','Parallel'],'Generative Pre-trained Transformer. Your ladder ends on that last word.'],
-    ['w:Deep_Blue_(chess_computer)','Which chess champion lost a match to IBM’s Deep Blue in 1997?',['Garry Kasparov','Magnus Carlsen','Bobby Fischer','Viswanathan Anand'],'Kasparov had won their first match a year earlier.'],
     ['w:AlphaGo','DeepMind’s AlphaGo beat Lee Sedol at which game in 2016?',['Go','Chess','Poker','StarCraft'],'Go has far more possible positions than chess, so brute force was never going to work.'],
     ['whisper','What is OpenAI’s Whisper model for?',['Turning speech into text','Making images','Writing code','Searching the web'],'It transcribes many languages, and its code and models were released publicly.']
   ]},
@@ -67,35 +65,21 @@ window.AbTrivia = [
     ['w:Software_bug','In 1947, what did engineers find stuck in the Harvard Mark II?',['A moth','A coin','A mouse','A sandwich'],'They taped it into the logbook as the “first actual case of bug being found”. The word was already in use.'],
     ['w:Year_2000_problem','What caused the Y2K scare?',['Years stored as two digits','A solar storm','A computer virus','A shortage of chips'],'To many programs, “00” could mean 1900.'],
     ['w:Morris_worm','Who released the Morris worm in 1988?',['A graduate student','A rival company','A government agency','A bored teenager'],'Robert Tappan Morris was at Cornell. The worm slowed thousands of machines.'],
-    ['w:ILOVEYOU','The 2000 ILOVEYOU worm spread by pretending to be what?',['A love letter','A lottery win','A bank alert','A pop song'],'Opening the email attachment sent it on to everyone in your address book.'],
-    ['w:Stuxnet','What did the Stuxnet worm damage?',['Uranium centrifuges','Cash machines','Traffic lights','Mobile phones'],'It targeted industrial controllers in Iran’s nuclear programme.'],
     ['w:Heartbleed','Heartbleed was a flaw in which widely used software?',['OpenSSL','Microsoft Word','Photoshop','Bluetooth'],'It let attackers read bits of a server’s memory, which could include passwords and keys.'],
-    ['w:Mars_Climate_Orbiter','Why did NASA lose the Mars Climate Orbiter in 1999?',['Metric and imperial units were mixed up','It ran out of fuel','It hit a satellite','Someone forgot to charge it'],'One piece of software gave results in pound-force seconds. Another expected newton-seconds.'],
-    ['w:WannaCry_ransomware_attack','How did a researcher slow down WannaCry in 2017?',['He registered a web address','He paid the ransom','He switched off the internet','He guessed the password'],'The malware checked an unregistered address. Once it existed, the malware stopped.'],
     ['w:2024_CrowdStrike-related_IT_outages','Why did millions of Windows PCs show a blue screen in July 2024?',['A faulty security update','A cyberattack','A power cut','A leap-year bug'],'CrowdStrike’s update hit airlines, banks and hospitals around the world.'],
     ['w:Ariane_flight_V88','What went wrong on the first Ariane 5 rocket flight in 1996?',['A number was too big for its space','The countdown was skipped','The computer was unplugged','The map was upside down'],'Code from Ariane 4 tried to squeeze a 64-bit number into 16 bits. The rocket was lost within a minute.']
   ]},
   {id:'names',icon:'🏷️',name:'Name origins',tagline:'Why is it called that?',reddit:'etymology',questions:[
-    ['w:Bluetooth','Who is Bluetooth named after?',['A Scandinavian king','An IBM engineer','A blue whale','A dentist'],'Harald “Bluetooth” Gormsson united Danish tribes. Its logo combines his initials in runes.'],
-    ['w:Google','Google is a play on a word for what?',['A huge number','A pair of glasses','A type of fish','A Greek god'],'A googol is 1 followed by 100 zeros.'],
     ['w:Java_(programming_language)','What was Java first called?',['Oak','Mocha','Espresso','Pine'],'James Gosling named it after a tree outside his office. The coffee came later.'],
     ['w:Wi-Fi','What does Wi-Fi stand for?',['Nothing, it’s a brand name','Wireless Fidelity','Wide Field','Wired Finder'],'A branding agency coined it. It only sounds like hi-fi.'],
     ['c-plus-plus','Where does the ++ in C++ come from?',['C’s “add one” operator','Its two inventors','A grade of A++','Two plus signs on a logo'],'In C, x++ raises x by one. So C++ is one step up from C.'],
-    ['amazon-store','What did Jeff Bezos first call Amazon?',['Cadabra','Bookworm','Everest','MegaStore'],'It was short for abracadabra, but a lawyer misheard it as “cadaver”.'],
     ['yahoo','What was Yahoo first called?',['Jerry and David’s Guide to the World Wide Web','The Big List','WebCrawler 1','Start Here'],'Jerry Yang and David Filo began it as students at Stanford.'],
-    ['w:Robot','The word “robot” comes from a Czech word for what?',['Forced labour','Metal man','Clever toy','Lightning'],'Karel Čapek’s 1920 play R.U.R. introduced it to the world.'],
-    ['w:Wiki','“Wiki” comes from which language?',['Hawaiian','Latin','Swahili','Finnish'],'It means quick. Ward Cunningham remembered the Wiki Wiki airport bus in Honolulu.'],
     ['w:Email_spam','Junk email is called spam because of what?',['A Monty Python sketch','A filing error','A street in Boston','A surname'],'In the sketch, the word “spam” drowns out every other conversation.']
   ]},
   {id:'india',icon:'🇮🇳',name:'India tech',tagline:'From PARAM to UPI',reddit:'developersIndia',questions:[
     ['w:Unified_Payments_Interface','Which organisation runs UPI?',['NPCI','SEBI','ISRO','TRAI'],'The National Payments Corporation of India launched it in 2016.'],
     ['w:Aadhaar','How many digits are in an Aadhaar number?',['12','10','16','8'],'UIDAI issues them.'],
-    ['w:PARAM','What is PARAM, first delivered by C-DAC in 1991?',['A supercomputer','A satellite','A programming language','A mobile network'],'India built its own after struggling to buy one from the US.'],
-    ['w:Wipro','What did Wipro sell before computers?',['Vegetable oil','Bicycles','Textiles','Tea'],'The name began as Western India Vegetable Products.'],
-    ['w:Infosys','In which city was Infosys founded in 1981?',['Pune','Bengaluru','Hyderabad','Chennai'],'Seven engineers started it there. It moved to Bengaluru in 1983.'],
-    ['w:Flipkart','What did Flipkart sell when it started?',['Books','Phones','Shoes','Groceries'],'Sachin and Binny Bansal launched it in 2007.'],
     ['w:Ajay_Bhatt','Ajay Bhatt is best known for helping to create what?',['USB','Bluetooth','The mouse','Email'],'He worked on it at Intel with a wider team.'],
-    ['w:Sabeer_Bhatia','Which email service did Sabeer Bhatia co-found?',['Hotmail','Gmail','Rediffmail','Yahoo Mail'],'He and Jack Smith launched it in 1996. Microsoft bought it the next year.'],
     ['w:Sundar_Pichai','Where did Sundar Pichai study engineering?',['IIT Kharagpur','IIT Bombay','IISc Bengaluru','BITS Pilani'],'His subject was metallurgical engineering, not computer science.'],
     ['w:Chandrayaan-3','Where on the Moon did Chandrayaan-3 land in 2023?',['Near the south pole','Near the north pole','On the far side','On the equator'],'India became the first country to land in that region.']
   ]},
@@ -106,7 +90,6 @@ window.AbTrivia = [
     ['w:Rubber_duck_debugging','What do you do in rubber duck debugging?',['Explain your code to a duck','Squeeze a duck when it fails','Name every bug “duck”','Test code in the bath'],'Saying each line aloud is often enough to spot the mistake.'],
     ['w:User_error','A support ticket says “PEBKAC”. Where is the problem?',['Between keyboard and chair','In the power cable','On the server','In the printer'],'Problem Exists Between Keyboard And Chair. In other words, you.'],
     ['w:HTTPS','Which port does HTTPS use by default?',['443','80','22','8080'],'Port 80 is for plain HTTP and 22 is for SSH.'],
-    ['w:Control-Alt-Delete','Which shortcut did IBM engineer David Bradley create?',['Ctrl + Alt + Delete','Ctrl + C','Alt + F4','Ctrl + Z'],'He joked: “I may have invented it, but Bill made it famous.”'],
     ['w:Sudo','What does “sudo” let you do on Linux?',['Run a command with admin rights','Undo your last command','Speed up the computer','Play Sudoku'],'With great power comes a password prompt.'],
     ['w:Google_Public_DNS','Who runs the DNS server at 8.8.8.8?',['Google','Microsoft','Cloudflare','Apple'],'Cloudflare’s is 1.1.1.1.'],
     ['w:CAPTCHA','Whose name is the T in CAPTCHA?',['Turing','Tesla','Torvalds','Thompson'],'It is a test to tell computers and humans apart, named for Alan Turing.']
@@ -135,5 +118,8 @@ window.AbTrivia = [
     ['w:Private_browsing','Incognito mode hides your browsing from your office network.',['False','True'],'It mainly stops your own browser from keeping the history.'],
     ['lovelace-s-note-g','Someone published a method for a computer before a computer was ever built.',['True','False'],'Ada Lovelace’s 1843 notes described one for Babbage’s unbuilt Analytical Engine.']
   ]},
+  {id:'exits',icon:'💰',name:'Big exits',tagline:'Deals, listings and the ones that got away',reddit:'startups',questions:[]},
+  {id:'fired',icon:'📦',name:'Hired & fired',tagline:'Sackings, comebacks and successions',reddit:'business',questions:[]},
+  {id:'events',icon:'🗞️',name:'Tech headlines',tagline:'What made the news, 1990 to 2026',reddit:'technology',questions:[]},
   {id:'time',icon:'⏳',name:'Time machine',tagline:'Guess the year, or what came first',reddit:'retrobattlestations',generated:true}
 ];
