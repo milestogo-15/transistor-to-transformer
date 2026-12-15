@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-era="early">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Are you a tech nerd? Find out with a trivia game of more than 900 questions on tech news, video games, famous exits and old machines.">
+  <meta name="theme-color" content="#111520">
+  <title>Are you a tech nerd? · From Transistors to Transformers</title>
+  <link rel="stylesheet" href="style.css?v=nerd">
+  <script>try { if (localStorage.getItem('computing-atlas-theme') === 'light') document.documentElement.dataset.mode = 'light'; } catch {}</script>
+  <script defer src="catalog.js"></script>
+  <script defer src="trivia-questions.js?v=nerd"></script>
+  <script defer src="trivia-bank.js?v=nerd"></script>
+  <script defer src="trivia-banter.js?v=nerd"></script>
+  <script defer src="trivia.js?v=nerd"></script>
+</head>
+<body class="run-page">
+  <header class="run-header">
+    <a class="run-back" href="index.html">← Back to the atlas</a>
+    <button class="node" type="button" id="trivia-theme">Light mode</button>
+  </header>
+  <main class="run-main" id="trivia">
+    <div class="run-page-intro"><div><h1>Are you a tech nerd?</h1><p>Let’s find out. Pick a topic and try to reach the top.</p></div></div>
+    <div id="trivia-content" class="lab-board"></div>
+  </main>
+</body>
+</html>

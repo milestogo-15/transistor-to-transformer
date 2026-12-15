@@ -345,6 +345,7 @@
     avoidRestore = false;
   });
   function followHash() {
+    if (location.hash === '#trivia') { location.replace('trivia.html'); return; }
     if (location.hash.startsWith('#entry/')) showDossier(location.hash.slice(7),true);
     else if (dossier.open) dossier.close();
     const atlasSections = ['', '#top', '#geography', '#timeline'];

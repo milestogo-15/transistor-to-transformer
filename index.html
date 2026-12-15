@@ -7,16 +7,12 @@
   <meta name="theme-color" content="#09110f">
   <title>From Transistors to Transformers.</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23132119'/%3E%3Cpath d='M20 6 34 20 20 34 6 20Z M20 13 27 20 20 27 13 20Z' fill='none' stroke='%23d1ee8d'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=trivia-quizzer">
+  <link rel="stylesheet" href="style.css?v=nerd">
   <script defer src="catalog.js"></script>
   <script defer src="origins.js"></script>
   <script defer src="land.js"></script>
   <script defer src="globe.js?v=all-mapped"></script>
-  <script defer src="atlas.js?v=click-journey"></script>
-  <script defer src="trivia-questions.js?v=drama"></script>
-  <script defer src="trivia-bank.js?v=drama"></script>
-  <script defer src="trivia-banter.js?v=drama"></script>
-  <script defer src="trivia.js?v=drama"></script>
+  <script defer src="atlas.js?v=nerd"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -24,7 +20,7 @@
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="From Transistors to Transformers. Home"><span class="logo-mark" aria-hidden="true"></span>From Transistors to Transformers<span class="brand-period">.</span></a>
       <nav aria-label="Main navigation">
-        <a class="nav-current" href="#geography">Explore</a><a href="#archive">Archive</a><a href="#anatomy">Website anatomy</a><a href="#lab">Lab</a><a href="#trivia">Trivia</a>
+        <a class="nav-current" href="#geography">Explore</a><a href="#archive">Archive</a><a href="#anatomy">Website anatomy</a><a href="#lab">Lab</a>
       </nav>
       <div class="header-actions"><button class="search-trigger" id="open-search" aria-label="Search atlas"><span aria-hidden="true" class="magnifier"></span><span>Search atlas</span><kbd>/</kbd></button><button class="icon-btn" id="theme-switch" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button></div>
     </div>
@@ -36,7 +32,7 @@
           <div><h1 id="hero-title">From Transistors<br>to Transformers<span>.</span></h1></div>
           <div>
             <p>Explore computing history from 1400 to 2025 through the people and places behind it.</p>
-            <span class="intro-links"><a class="intro-flow-link" href="request-run.html">Follow a click <span aria-hidden="true">→</span></a><a class="intro-flow-link" href="#trivia">Play the trivia game <span aria-hidden="true">→</span></a></span>
+            <span class="intro-links"><a class="intro-flow-link" href="request-run.html">Follow a click <span aria-hidden="true">→</span></a></span>
           </div>
         </div>
         <div id="geography" class="atlas-workbench" aria-label="Computing atlas">
@@ -151,13 +147,6 @@
       </div>
     </section>
 
-    <section id="trivia" class="section-edge content-section" aria-labelledby="trivia-title">
-      <div class="wrap">
-        <p class="eyebrow"><span class="signal"></span> THE TRIVIA GAME</p><h2 id="trivia-title">Evolve or crash</h2>
-        <div id="trivia-content" class="lab-board"></div>
-      </div>
-    </section>
-
     <section id="trails" class="section-edge content-section" aria-labelledby="trails-title">
       <div class="wrap">
         <p class="eyebrow"><span class="signal"></span> FOLLOW AN IDEA</p><h2 id="trails-title">Historical trails</h2>
@@ -166,6 +155,7 @@
     </section>
   </main>
   <footer class="section-edge"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="logo-mark" aria-hidden="true"></span>From Transistors to Transformers<span class="brand-period">.</span></a><p>Selected milestones, 1400–2025</p><button class="text-btn" id="open-method">Sources &amp; methodology</button></div></footer>
+  <a class="nerd-cta" href="trivia.html"><span aria-hidden="true">🤓</span><span>Are you a tech nerd?<b>Let’s find out</b></span></a>
 
   <dialog id="dossier-dialog" aria-labelledby="dossier-title"><div class="dialog-shell"><button class="close-btn icon-btn" data-close="dossier-dialog" aria-label="Close dossier">×</button><div id="dossier-content"></div></div></dialog>
   <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-shell"><button class="close-btn icon-btn" data-close="search-dialog" aria-label="Close search">×</button><h2 id="search-title">Search the atlas</h2><label class="search-box"><span class="magnifier" aria-hidden="true"></span><span class="sr-only">Search all entries</span><input id="global-search" type="search" placeholder="Try Unix, 1995 or relational databases"></label><p class="search-count" id="search-count" aria-live="polite"></p><div id="search-results"></div></div></dialog>

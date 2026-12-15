@@ -130,10 +130,6 @@
     const opening = genre.id === 'time' ? [...own.slice(0,8),...timeQuestions(genre)] : own.slice(0,24);
     return [...mix(shuffle(opening)),...own.slice(genre.id === 'time' ? 8 : 24)];
   }
-  const sourceButton = question => question.source.startsWith('w:')
-    ? `<a class="source-link" href="https://en.wikipedia.org/wiki/${esc(question.source.slice(2))}" target="_blank" rel="noopener noreferrer">Read more on Wikipedia</a>`
-    : `<button type="button" class="text-btn" data-entry="${question.source}">Read more in the atlas</button>`;
-
   // ---------- banter ----------
   const banter = window.AbTriviaBanter ?? {};
   const unsaid = new Map();
@@ -198,7 +194,7 @@
         <p>You start as a transistor. Each right answer evolves you one step. Get seven right before you lose three lives, and you become a Transformer. <b>+${RIGHT} for a right answer, −1 for a wrong one.</b></p></div>
       <div class="game-settings">${toggle('players','Players',[['1','1'],['2','2']])}${toggle('timer','Timer',[['true','On'],['false','Off']])}${toggle('sound','Sound',[['true','On'],['false','Off']])}</div>
       <h3 class="game-heading" tabindex="-1">Choose a genre <small>${won} of ${genres.length} won</small></h3>
-      <div class="genre-grid">${genres.map(card).join('')}${card(SURPRISE)}</div>`;
+      <div class="genre-grid">${card(SURPRISE)}${genres.map(card).join('')}</div>`;
   }
 
   // ---------- play ----------
@@ -336,8 +332,9 @@
     $('#game-hud').innerHTML = hud();
     $('#game-track').innerHTML = track();
     $('.game-board').classList.add(right ? 'cheer' : 'shake');
-    $('#game-hero').innerHTML = `${sprite(player.stage,right ? 'px-evolve' : 'px-hurt')}<span>${stages[player.stage][0]}</span><b class="game-float" aria-hidden="true">${right ? '+' : ''}${signed(gained)}</b>`;
-    openPopup(right,choice,player,gained);
+    $('#game-hero').innerHTML = `${sprite(player.stage,right ? 'px-evolve' : 'px-hurt')}<span>${stages[player.stage][0]}</span><b class="game-float ${right ? 'good' : 'bad'}" aria-hidden="true">${right ? '+' : ''}${signed(gained)}</b>`;
+    const finished = player.stage === last || game.players.every(item => !item.lives);
+    (right ? openToast : openPopup)(choice,player,gained,finished);
   }
 
   // ---------- the message after each answer ----------
@@ -345,25 +342,38 @@
   popup.id = 'game-popup';
   popup.setAttribute('aria-labelledby','game-verdict');
   document.body.append(popup);
-  function closePopup() { if (popup.open) popup.close(); }
-  function openPopup(right, choice, player, gained) {
+  function closePopup() { hideToast(); if (popup.open) popup.close(); }
+  function openPopup(choice, player, gained, finished) {
     const {question} = game;
-    const finished = player.stage === last || game.players.every(item => !item.lives);
     const others = game.players.filter(item => item !== player && item.lives);
     const label = finished ? 'See result' : others.length ? `Pass to ${others[0].name}` : 'Next question';
     const long = ['order','match'].includes(question.kind);
     const list = items => `<ol class="game-answer-list">${items.map(item => `<li>${esc(item)}</li>`).join('')}</ol>`;
     const answer = question.kind === 'order' ? list(question.items) : question.kind === 'match' ? list(question.pairs.map(pair => pair.join(' – '))) : `<strong>${esc(question.correct)}</strong>`;
-    const quip = remark(right,player,choice === null);
-    popup.className = right ? 'good' : 'bad';
-    popup.innerHTML = `<div class="popup-head"><div class="popup-hero">${sprite(player.stage,right ? 'px-evolve' : 'px-hurt')}${right ? burst() : ''}</div><div><h3 id="game-verdict" tabindex="-1">${right ? 'Correct!' : choice === null ? 'Time’s up!' : 'Wrong answer!'}</h3><span class="popup-score">${right ? '+' : ''}${plural(gained,'point')}</span></div></div>
+    const quip = remark(false,player,choice === null);
+    popup.innerHTML = `<div class="popup-head"><div class="popup-hero">${sprite(player.stage,'px-hurt')}</div><div><h3 id="game-verdict" tabindex="-1">${choice === null ? 'Time’s up!' : 'Wrong answer!'}</h3><span class="popup-score">${plural(gained,'point')}</span></div></div>
       ${quip ? `<p class="popup-quip">${esc(quip)}</p>` : ''}
-      ${right ? `<p class="popup-note">You evolved into a <strong>${stages[player.stage][0]}</strong>.</p>` : `<dl class="popup-answer">${choice && !long ? `<div class="yours"><dt>You said</dt><dd>${esc(choice)}</dd></div>` : ''}<div class="correct"><dt>${question.kind === 'order' ? 'Right order' : question.kind === 'match' ? 'Right pairs' : 'Right answer'}</dt><dd>${answer}</dd></div></dl>`}
-      <p class="popup-why">${right && question.kind === 'number' ? `It’s ${esc(question.correct)}. ` : ''}${esc(question.why)}</p>
-      <div class="game-actions"><button type="button" class="button primary" data-next="${finished ? 'end' : ''}">${label}</button>${sourceButton(question)}</div>
-      ${right || finished ? '' : `<p class="popup-note">${player.lives} ${player.lives === 1 ? 'life' : 'lives'} left</p>`}`;
+      <dl class="popup-answer">${choice && !long ? `<div class="yours"><dt>You said</dt><dd>${esc(choice)}</dd></div>` : ''}<div class="correct"><dt>${question.kind === 'order' ? 'Right order' : question.kind === 'match' ? 'Right pairs' : 'Right answer'}</dt><dd>${answer}</dd></div></dl>
+      <p class="popup-why">${esc(question.why)}</p>
+      <div class="game-actions"><button type="button" class="button primary" data-next="${finished ? 'end' : ''}">${label}</button>${finished ? '' : `<span class="popup-lives">${player.lives} ${player.lives === 1 ? 'life' : 'lives'} left</span>`}</div>`;
     popup.showModal();
     popup.querySelector('[data-next]').focus({preventScroll:true});
+  }
+  // A right answer shows a green bar, then moves on by itself. Tapping the bar moves on sooner.
+  const toast = document.createElement('div');
+  toast.id = 'game-toast';
+  toast.setAttribute('role','status');
+  document.body.append(toast);
+  let moveOn = null;
+  function hideToast() { clearTimeout(moveOn); moveOn = null; toast.innerHTML = ''; }
+  function openToast(choice, player, gained, finished) {
+    const {question} = game, quip = remark(true,player,false).replace(/^(Correct|Right)[.!] /,'');
+    const exact = question.kind === 'number' && choice !== question.correct ? ` It’s ${question.correct}.` : '';
+    const text = `${quip}${exact}`;
+    const next = () => { hideToast(); if (finished) renderResult(); else advance(); };
+    toast.innerHTML = `<button type="button"><span class="toast-head"><b>✓ Correct!</b><i>+${plural(gained,'point')}</i></span><span>${esc(text)}</span></button>`;
+    toast.firstChild.onclick = next;
+    moveOn = setTimeout(next,1100+text.split(/\s+/).length*130);
   }
   popup.addEventListener('cancel',event => { event.preventDefault(); popup.querySelector('[data-next]')?.click(); });
   popup.addEventListener('click',event => {
@@ -410,7 +420,7 @@
     toView();
   }
   async function share() {
-    const url = location.protocol.startsWith('http') ? `${location.origin}${location.pathname}#trivia` : '';
+    const url = location.protocol.startsWith('http') ? `${location.origin}${location.pathname}` : '';
     const text = `${game.share}${url ? `\n${url}` : ''}`;
     if (navigator.share) {
       try { await navigator.share({text}); return; } catch (error) { if (error.name === 'AbortError') return; }
@@ -523,5 +533,15 @@
   root.addEventListener('keydown',event => {
     if (game?.open && event.target.tagName !== 'INPUT' && /^[1-4]$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey) root.querySelectorAll('.game-option')[event.key-1]?.click();
   });
+  // The light and dark switch on the trivia page.
+  const theme = document.getElementById('trivia-theme');
+  const isLight = () => document.documentElement.dataset.mode === 'light';
+  const nameTheme = () => { theme.textContent = isLight() ? 'Dark mode' : 'Light mode'; };
+  theme?.addEventListener('click',() => {
+    document.documentElement.dataset.mode = isLight() ? 'dark' : 'light';
+    try { localStorage.setItem('computing-atlas-theme',isLight() ? 'light' : 'dark'); } catch {}
+    nameTheme();
+  });
+  if (theme) nameTheme();
   renderMenu();
 })();

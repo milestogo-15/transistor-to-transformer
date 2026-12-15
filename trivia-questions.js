@@ -3,52 +3,19 @@
 // source is a dossier id from catalog.js, or "w:Article_name" for a Wikipedia article.
 // Use ['True','False'] or ['False','True'] for true-or-false questions (correct one first).
 window.AbTrivia = [
-  {id:'machines',icon:'🖲️',name:'Old machines',tagline:'Gears, relays and valves',reddit:'vintagecomputing',questions:[
-    ['pascaline','What could Blaise Pascal’s 1642 calculator do by itself?',['Carry a digit to the next column','Print its answer on paper','Follow a stored program','Find square roots'],'Interlocking gears passed the carry along, so adding 1 to 999 rolled the wheels over.'],
-    ['hollerith-tabulator','Which big job did Herman Hollerith’s punched-card machine do in 1890?',['Counting the US census','Breaking military codes','Routing telephone calls','Predicting tides'],'Electrical contacts read holes in the cards, then counted the census records.'],
-    ['z3','Konrad Zuse’s Z3 ran in Berlin in 1941. What did it compute with?',['Electromechanical relays','Transistors','Integrated circuits','Steam-driven gears'],'It was automatic, programmable and binary, all with clicking relays.'],
-    ['colossus','What was Colossus built to do at Bletchley Park?',['Help break encrypted messages','Design aircraft wings','Forecast the weather','Manage payroll'],'Tommy Flowers and his team built it with electronic valves for one codebreaking job.'],
-    ['the-transistor','What was the first transistor made with, at Bell Labs in 1947?',['Germanium','Silicon','Copper','Graphene'],'Bardeen and Brattain’s device used germanium. Silicon took over later.'],
-    ['ibm-ramac','IBM’s room-sized disk unit from 1956 stored about how much?',['5 million characters','5 thousand characters','5 billion characters','500 million characters'],'That is roughly one phone photo, in a machine the size of a room.'],
-    ['intel-4004','The Intel 4004 began as a chip for which product?',['A calculator','A game console','A digital watch','A missile'],'Busicom wanted calculator chips. The project produced a programmable CPU on one chip.'],
-    ['ibm-system-360','What was the big idea behind IBM’s System/360 in 1964?',['Different models could run the same software','It fitted on a desk','It had a colour screen','It needed no electricity'],'Customers could move up to a bigger machine without rewriting everything.'],
-    ['edsac','How did researchers feed programs into EDSAC in 1949?',['On punched tape','On floppy disks','With a mouse','By voice'],'Maurice Wilkes and his Cambridge team ran it as a service for researchers.'],
-    ['ibm-pc','Why was the 1981 IBM PC so easy for rivals to copy?',['It used off-the-shelf parts','IBM gave it away free','It had no software','Its design was leaked'],'Standard parts and a documented design led to a wave of compatible machines.']
+  {id:'emoji',icon:'🧩',name:'Emoji decoder',tagline:'Name the tech from the emoji',reddit:'ProgrammerHumor',questions:[
+    ['w:Bluetooth',['🔵🦷','Which tech is this?'],['Bluetooth','Blu-ray','Deep Blue','BlueStacks'],'Blue plus tooth.'],
+    ['firefox',['🔥🦊','Which browser is this?'],['Firefox','Chrome','Opera','Safari'],'Its name is also a nickname for the red panda.'],
+    ['w:Firewall_(computing)',['🔥🧱','What keeps your network safe?'],['Firewall','Backup','Router','Antivirus'],'In buildings, a firewall stops flames. On networks, it stops unwanted traffic.'],
+    ['docker',['🐳📦','Which tool is this?'],['Docker','Git','MySQL','Jenkins'],'The whale carries containers.'],
+    ['w:Phishing',['🎣📧','What kind of scam is this?'],['Phishing','Spyware','Catfishing','Brute force'],'The email is the bait and your password is the catch.'],
+    ['w:Trojan_horse_(computing)',['🐴🏛️','Which kind of malware is this?'],['Trojan horse','Worm','Ransomware','Rootkit'],'It looks like a gift and hides an attack.'],
+    ['w:Bug_bounty_program',['🐛💰','How do hackers get paid legally?'],['Bug bounty','Bitcoin mining','Pen pals','Open source'],'Companies pay people who find flaws and report them responsibly.'],
+    ['w:HTTP_cookie',['🍪👀','What is following you around the web?'],['Tracking cookies','Pop-ups','Web crawlers','Chatbots'],'Cookies also do useful jobs, such as keeping you signed in.'],
+    ['w:Raspberry_Pi',['🫐🥧','Which tiny computer is nearly this?'],['Raspberry Pi','Apple Pie','Arduino','BlackBerry'],'There’s no raspberry emoji, so a blueberry is standing in.'],
+    ['w:Dark_web',['🌑🕸️','Where are we?'],['The dark web','Night mode','The cloud','Moon OS'],'It needs special software such as Tor to reach.']
   ]},
-  {id:'code',icon:'⌨️',name:'Code & software',tagline:'Languages and the people behind them',reddit:'computerscience',questions:[
-    ['sql','What was SQL first called?',['SEQUEL','QUEL','ASK','TABLETALK'],'It was named at IBM in the 1970s. QUEL was the rival language used by Ingres.'],
-    ['git','Who started both Linux and Git?',['Linus Torvalds','Ken Thompson','Richard Stallman','Guido van Rossum'],'The first Linux kernel arrived in 1991 and Git followed in 2005.'],
-    ['basic','Which college created BASIC so beginners could write programs?',['Dartmouth','Stanford','Cambridge','Harvard'],'John Kemeny and Thomas Kurtz got it running in 1964.'],
-    ['rust','Which language uses ownership and borrowing to catch memory errors early?',['Rust','C','PHP','Ruby'],'The compiler checks who owns each piece of memory before the program runs.'],
-    ['visicalc','VisiCalc, the 1979 spreadsheet, first sold for which computer?',['Apple II','IBM PC','Macintosh','Commodore 64'],'The other three did not exist yet.'],
-    ['fortran','What was FORTRAN designed to make easier?',['Scientific formulas','Business letters','Video games','Web pages'],'The name comes from “formula translation”.'],
-    ['c','Which operating system was rewritten in C, making it easier to move between machines?',['Unix','MS-DOS','Windows','iOS'],'Dennis Ritchie created C at Bell Labs, where Unix was born.'],
-    ['javascript','Roughly how long did Brendan Eich take to write the first version of JavaScript?',['10 days','10 months','3 years','One afternoon'],'Netscape was in a hurry in 1995, and the web has lived with the result ever since.'],
-    ['sqlite','What makes SQLite different from most databases?',['It needs no separate server','It stores only numbers','It works only online','It cannot run SQL'],'The whole engine sits inside the app that uses it.'],
-    ['typescript','What does TypeScript add to JavaScript?',['Types checked before the code runs','A built-in database','Faster Wi-Fi','Its own web browser'],'The types disappear afterwards, and ordinary JavaScript is what runs.']
-  ]},
-  {id:'network',icon:'🌐',name:'Internet & web',tagline:'How everything got connected',reddit:'sysadmin',questions:[
-    ['worldwideweb-browser','The first web browser was called WorldWideWeb. What was it renamed?',['Nexus','Mosaic','Navigator','Mozilla'],'The new name stopped people mixing up the program with the Web itself.'],
-    ['dns','What does DNS do when you type a web address?',['Finds the network address for a name','Encrypts the page','Compresses the images','Blocks unsafe sites'],'Think of it as the internet’s contacts list.'],
-    ['tcp-ip','In which year did ARPANET switch to TCP/IP?',['1983','1969','1991','1975'],'IP moves packets between networks. TCP turns them into a reliable stream.'],
-    ['tls','TLS replaced which older security protocol?',['SSL','HTML','FTP','USB'],'TLS arrived in 1999, but many people still say “SSL certificate”.'],
-    ['http-3','HTTP/3 runs on top of which protocol?',['QUIC','TCP','FTP','SMTP'],'With QUIC, one lost packet need not hold up everything else.'],
-    ['arpanet','The first ARPANET message went from UCLA to where?',['SRI','MIT','CERN','Bell Labs'],'It travelled between two Californian sites on 29 October 1969.'],
-    ['websocket','Why would a chat app use WebSocket?',['It keeps a two-way connection open','It stores messages offline','It translates messages','It hides your address'],'Either side can send at any time, with no need to keep asking for updates.'],
-    ['css','What does the C in CSS stand for?',['Cascading','Coded','Colour','Central'],'Styles cascade: several rules can apply, and the browser works out which one wins.'],
-    ['the-first-website','Where did the first website live?',['CERN, near Geneva','NASA, in Houston','Microsoft, near Seattle','MIT, near Boston'],'Tim Berners-Lee built the Web to help physicists share documents.'],
-    ['oauth-2-0','“Let this app see your calendar?” Which standard is usually behind that screen?',['OAuth','CSS','DNS','Ethernet'],'It gives an app limited access without handing over your password.']
-  ]},
-  {id:'ai',icon:'🤖',name:'AI',tagline:'From ELIZA to GPT',reddit:'MachineLearning',questions:[
-    ['transformer','Which task did the original 2017 Transformer paper focus on?',['Machine translation','Image generation','Playing chess','Speech recognition'],'Chatbots came later. The paper reported results on translating between languages.'],
-    ['alexnet','In 2012, AlexNet cut errors sharply on which benchmark?',['ImageNet','MNIST','The Turing test','SQuAD'],'It showed what a deep network, lots of data and GPUs could do together.'],
-    ['bert','How did BERT learn from text?',['By predicting hidden words','By copying human ratings','By playing against itself','By reading images'],'It was fill-in-the-blanks at enormous scale.'],
-    ['lora','What does LoRA do to the original model while fine-tuning?',['Keeps its weights frozen','Deletes half its layers','Retrains every weight','Translates it to C'],'It trains small add-on updates instead, so there is far less to tune.'],
-    ['retrieval-augmented-generation','What does the “R” in RAG add to a language model?',['It looks up relevant records first','It repeats the question','It ranks other models','It makes the model smaller'],'Retrieval turns it into an open-book exam.'],
-    ['gpt-3','What does the P in GPT stand for?',['Pre-trained','Python','Predictive','Parallel'],'Generative Pre-trained Transformer. Your ladder ends on that last word.'],
-    ['w:AlphaGo','DeepMind’s AlphaGo beat Lee Sedol at which game in 2016?',['Go','Chess','Poker','StarCraft'],'Go has far more possible positions than chess, so brute force was never going to work.'],
-    ['whisper','What is OpenAI’s Whisper model for?',['Turning speech into text','Making images','Writing code','Searching the web'],'It transcribes many languages, and its code and models were released publicly.']
-  ]},
+  {id:'news',icon:'📰',name:'What’s in the news',tagline:'The stories everyone was talking about',reddit:'technology',questions:[]},
   {id:'games',icon:'🕹️',name:'Video games',tagline:'Arcades, cartridges and cheat codes',reddit:'retrogaming',questions:[
     ['w:Pac-Man','What was Pac-Man first called in Japan?',['Puck Man','Pizza Man','Maze Man','Ghost Eater'],'It was changed abroad, partly over fears that vandals would alter the P on the cabinets.'],
     ['w:Tetris','In which city did Alexey Pajitnov create Tetris?',['Moscow','Tokyo','London','Helsinki'],'He was working at a Soviet research centre in the 1980s.'],
@@ -61,13 +28,18 @@ window.AbTrivia = [
     ['w:Minecraft','Who first created Minecraft?',['Markus “Notch” Persson','Shigeru Miyamoto','John Carmack','Gabe Newell'],'The Swedish programmer began it as a side project in 2009.'],
     ['w:Nokia_6110','Which phone brand made Snake a pocket hit in the late 1990s?',['Nokia','Motorola','BlackBerry','Sony Ericsson'],'It came with the Nokia 6110 in 1997.']
   ]},
-  {id:'bugs',icon:'🐛',name:'Bugs & hacks',tagline:'When it all went wrong',reddit:'cybersecurity',questions:[
-    ['w:Software_bug','In 1947, what did engineers find stuck in the Harvard Mark II?',['A moth','A coin','A mouse','A sandwich'],'They taped it into the logbook as the “first actual case of bug being found”. The word was already in use.'],
-    ['w:Year_2000_problem','What caused the Y2K scare?',['Years stored as two digits','A solar storm','A computer virus','A shortage of chips'],'To many programs, “00” could mean 1900.'],
-    ['w:Morris_worm','Who released the Morris worm in 1988?',['A graduate student','A rival company','A government agency','A bored teenager'],'Robert Tappan Morris was at Cornell. The worm slowed thousands of machines.'],
-    ['w:Heartbleed','Heartbleed was a flaw in which widely used software?',['OpenSSL','Microsoft Word','Photoshop','Bluetooth'],'It let attackers read bits of a server’s memory, which could include passwords and keys.'],
-    ['w:2024_CrowdStrike-related_IT_outages','Why did millions of Windows PCs show a blue screen in July 2024?',['A faulty security update','A cyberattack','A power cut','A leap-year bug'],'CrowdStrike’s update hit airlines, banks and hospitals around the world.'],
-    ['w:Ariane_flight_V88','What went wrong on the first Ariane 5 rocket flight in 1996?',['A number was too big for its space','The countdown was skipped','The computer was unplugged','The map was upside down'],'Code from Ariane 4 tried to squeeze a 64-bit number into 16 bits. The rocket was lost within a minute.']
+  {id:'fired',icon:'📦',name:'CEO exits',tagline:'Fired, resigned, replaced or brought back',reddit:'business',questions:[]},
+  {id:'myths',icon:'🤔',name:'True or false',tagline:'Tech myths, tested',reddit:'todayilearned',questions:[
+    ['python','Python was named after the snake.',['False','True'],'Guido van Rossum was reading scripts from Monty Python’s Flying Circus.'],
+    ['arpanet','The first message sent over ARPANET was cut short to “LO”.',['True','False'],'UCLA was typing LOGIN. The other computer stopped responding after two letters.'],
+    ['the-on-line-system-demo','An early computer mouse had a wooden case.',['True','False'],'Douglas Engelbart’s prototype wrapped two wheels in a wooden shell.'],
+    ['unix','A space game helped lead to Unix.',['True','False'],'Moving the game Space Travel to a PDP-7 was part of how Unix began.'],
+    ['eniac','ENIAC’s early programmers were a team of women.',['True','False'],'The mathematicians set up problems with switches and plugboard wiring.'],
+    ['netflix','Netflix began as a streaming service.',['False','True'],'It started in 1997 with DVD rentals. Streaming came later.'],
+    ['the-first-website','The internet and the World Wide Web are the same thing.',['False','True'],'The Web, announced in 1991, is one service that runs on the older internet.'],
+    ['w:Nintendo','Nintendo started out making playing cards.',['True','False'],'It was founded in 1889, long before video games.'],
+    ['w:Private_browsing','Incognito mode hides your browsing from your office network.',['False','True'],'It mainly stops your own browser from keeping the history.'],
+    ['lovelace-s-note-g','Someone published a method for a computer before a computer was ever built.',['True','False'],'Ada Lovelace’s 1843 notes described one for Babbage’s unbuilt Analytical Engine.']
   ]},
   {id:'names',icon:'🏷️',name:'Name origins',tagline:'Why is it called that?',reddit:'etymology',questions:[
     ['w:Java_(programming_language)','What was Java first called?',['Oak','Mocha','Espresso','Pine'],'James Gosling named it after a tree outside his office. The coffee came later.'],
@@ -76,6 +48,8 @@ window.AbTrivia = [
     ['yahoo','What was Yahoo first called?',['Jerry and David’s Guide to the World Wide Web','The Big List','WebCrawler 1','Start Here'],'Jerry Yang and David Filo began it as students at Stanford.'],
     ['w:Email_spam','Junk email is called spam because of what?',['A Monty Python sketch','A filing error','A street in Boston','A surname'],'In the sketch, the word “spam” drowns out every other conversation.']
   ]},
+  {id:'exits',icon:'💰',name:'Big exits',tagline:'Deals, listings and the ones that got away',reddit:'startups',questions:[]},
+  {id:'events',icon:'🚀',name:'Big moments',tagline:'Tech milestones, 1990 to 2026',reddit:'technology',questions:[]},
   {id:'india',icon:'🇮🇳',name:'India tech',tagline:'From PARAM to UPI',reddit:'developersIndia',questions:[
     ['w:Unified_Payments_Interface','Which organisation runs UPI?',['NPCI','SEBI','ISRO','TRAI'],'The National Payments Corporation of India launched it in 2016.'],
     ['w:Aadhaar','How many digits are in an Aadhaar number?',['12','10','16','8'],'UIDAI issues them.'],
@@ -94,33 +68,59 @@ window.AbTrivia = [
     ['w:Google_Public_DNS','Who runs the DNS server at 8.8.8.8?',['Google','Microsoft','Cloudflare','Apple'],'Cloudflare’s is 1.1.1.1.'],
     ['w:CAPTCHA','Whose name is the T in CAPTCHA?',['Turing','Tesla','Torvalds','Thompson'],'It is a test to tell computers and humans apart, named for Alan Turing.']
   ]},
-  {id:'emoji',icon:'🧩',name:'Emoji decoder',tagline:'Name the tech from the emoji',reddit:'ProgrammerHumor',questions:[
-    ['w:Bluetooth',['🔵🦷','Which tech is this?'],['Bluetooth','Blu-ray','Deep Blue','BlueStacks'],'Blue plus tooth.'],
-    ['firefox',['🔥🦊','Which browser is this?'],['Firefox','Chrome','Opera','Safari'],'Its name is also a nickname for the red panda.'],
-    ['w:Firewall_(computing)',['🔥🧱','What keeps your network safe?'],['Firewall','Backup','Router','Antivirus'],'In buildings, a firewall stops flames. On networks, it stops unwanted traffic.'],
-    ['docker',['🐳📦','Which tool is this?'],['Docker','Git','MySQL','Jenkins'],'The whale carries containers.'],
-    ['w:Phishing',['🎣📧','What kind of scam is this?'],['Phishing','Spyware','Catfishing','Brute force'],'The email is the bait and your password is the catch.'],
-    ['w:Trojan_horse_(computing)',['🐴🏛️','Which kind of malware is this?'],['Trojan horse','Worm','Ransomware','Rootkit'],'It looks like a gift and hides an attack.'],
-    ['w:Bug_bounty_program',['🐛💰','How do hackers get paid legally?'],['Bug bounty','Bitcoin mining','Pen pals','Open source'],'Companies pay people who find flaws and report them responsibly.'],
-    ['w:HTTP_cookie',['🍪👀','What is following you around the web?'],['Tracking cookies','Pop-ups','Web crawlers','Chatbots'],'Cookies also do useful jobs, such as keeping you signed in.'],
-    ['w:Raspberry_Pi',['🫐🥧','Which tiny computer is nearly this?'],['Raspberry Pi','Apple Pie','Arduino','BlackBerry'],'There’s no raspberry emoji, so a blueberry is standing in.'],
-    ['w:Dark_web',['🌑🕸️','Where are we?'],['The dark web','Night mode','The cloud','Moon OS'],'It needs special software such as Tor to reach.']
+  {id:'time',icon:'⏳',name:'Time machine',tagline:'Guess the year, or what came first',reddit:'retrobattlestations',generated:true},
+  {id:'bugs',icon:'🐛',name:'Bugs & hacks',tagline:'When it all went wrong',reddit:'cybersecurity',questions:[
+    ['w:Software_bug','In 1947, what did engineers find stuck in the Harvard Mark II?',['A moth','A coin','A mouse','A sandwich'],'They taped it into the logbook as the “first actual case of bug being found”. The word was already in use.'],
+    ['w:Year_2000_problem','What caused the Y2K scare?',['Years stored as two digits','A solar storm','A computer virus','A shortage of chips'],'To many programs, “00” could mean 1900.'],
+    ['w:Morris_worm','Who released the Morris worm in 1988?',['A graduate student','A rival company','A government agency','A bored teenager'],'Robert Tappan Morris was at Cornell. The worm slowed thousands of machines.'],
+    ['w:Heartbleed','Heartbleed was a flaw in which widely used software?',['OpenSSL','Microsoft Word','Photoshop','Bluetooth'],'It let attackers read bits of a server’s memory, which could include passwords and keys.'],
+    ['w:2024_CrowdStrike-related_IT_outages','Why did millions of Windows PCs show a blue screen in July 2024?',['A faulty security update','A cyberattack','A power cut','A leap-year bug'],'CrowdStrike’s update hit airlines, banks and hospitals around the world.'],
+    ['w:Ariane_flight_V88','What went wrong on the first Ariane 5 rocket flight in 1996?',['A number was too big for its space','The countdown was skipped','The computer was unplugged','The map was upside down'],'Code from Ariane 4 tried to squeeze a 64-bit number into 16 bits. The rocket was lost within a minute.']
   ]},
-  {id:'myths',icon:'🤔',name:'True or false',tagline:'Tech myths, tested',reddit:'todayilearned',questions:[
-    ['python','Python was named after the snake.',['False','True'],'Guido van Rossum was reading scripts from Monty Python’s Flying Circus.'],
-    ['arpanet','The first message sent over ARPANET was cut short to “LO”.',['True','False'],'UCLA was typing LOGIN. The other computer stopped responding after two letters.'],
-    ['the-on-line-system-demo','An early computer mouse had a wooden case.',['True','False'],'Douglas Engelbart’s prototype wrapped two wheels in a wooden shell.'],
-    ['unix','A space game helped lead to Unix.',['True','False'],'Moving the game Space Travel to a PDP-7 was part of how Unix began.'],
-    ['eniac','ENIAC’s early programmers were a team of women.',['True','False'],'The mathematicians set up problems with switches and plugboard wiring.'],
-    ['netflix','Netflix began as a streaming service.',['False','True'],'It started in 1997 with DVD rentals. Streaming came later.'],
-    ['the-first-website','The internet and the World Wide Web are the same thing.',['False','True'],'The Web, announced in 1991, is one service that runs on the older internet.'],
-    ['w:Nintendo','Nintendo started out making playing cards.',['True','False'],'It was founded in 1889, long before video games.'],
-    ['w:Private_browsing','Incognito mode hides your browsing from your office network.',['False','True'],'It mainly stops your own browser from keeping the history.'],
-    ['lovelace-s-note-g','Someone published a method for a computer before a computer was ever built.',['True','False'],'Ada Lovelace’s 1843 notes described one for Babbage’s unbuilt Analytical Engine.']
+  {id:'ai',icon:'🤖',name:'AI',tagline:'From ELIZA to GPT',reddit:'MachineLearning',questions:[
+    ['transformer','Which task did the original 2017 Transformer paper focus on?',['Machine translation','Image generation','Playing chess','Speech recognition'],'Chatbots came later. The paper reported results on translating between languages.'],
+    ['alexnet','In 2012, AlexNet cut errors sharply on which benchmark?',['ImageNet','MNIST','The Turing test','SQuAD'],'It showed what a deep network, lots of data and GPUs could do together.'],
+    ['bert','How did BERT learn from text?',['By predicting hidden words','By copying human ratings','By playing against itself','By reading images'],'It was fill-in-the-blanks at enormous scale.'],
+    ['lora','What does LoRA do to the original model while fine-tuning?',['Keeps its weights frozen','Deletes half its layers','Retrains every weight','Translates it to C'],'It trains small add-on updates instead, so there is far less to tune.'],
+    ['retrieval-augmented-generation','What does the “R” in RAG add to a language model?',['It looks up relevant records first','It repeats the question','It ranks other models','It makes the model smaller'],'Retrieval turns it into an open-book exam.'],
+    ['gpt-3','What does the P in GPT stand for?',['Pre-trained','Python','Predictive','Parallel'],'Generative Pre-trained Transformer. Your ladder ends on that last word.'],
+    ['w:AlphaGo','DeepMind’s AlphaGo beat Lee Sedol at which game in 2016?',['Go','Chess','Poker','StarCraft'],'Go has far more possible positions than chess, so brute force was never going to work.'],
+    ['whisper','What is OpenAI’s Whisper model for?',['Turning speech into text','Making images','Writing code','Searching the web'],'It transcribes many languages, and its code and models were released publicly.']
   ]},
-  {id:'exits',icon:'💰',name:'Big exits',tagline:'Deals, listings and the ones that got away',reddit:'startups',questions:[]},
-  {id:'fired',icon:'📦',name:'CEO exits',tagline:'Fired, resigned, replaced or brought back',reddit:'business',questions:[]},
-  {id:'news',icon:'📰',name:'What’s in the news',tagline:'The stories everyone was talking about',reddit:'technology',questions:[]},
-  {id:'events',icon:'🚀',name:'Big moments',tagline:'Tech milestones, 1990 to 2026',reddit:'technology',questions:[]},
-  {id:'time',icon:'⏳',name:'Time machine',tagline:'Guess the year, or what came first',reddit:'retrobattlestations',generated:true}
+  {id:'network',icon:'🌐',name:'Internet & web',tagline:'How everything got connected',reddit:'sysadmin',questions:[
+    ['worldwideweb-browser','The first web browser was called WorldWideWeb. What was it renamed?',['Nexus','Mosaic','Navigator','Mozilla'],'The new name stopped people mixing up the program with the Web itself.'],
+    ['dns','What does DNS do when you type a web address?',['Finds the network address for a name','Encrypts the page','Compresses the images','Blocks unsafe sites'],'Think of it as the internet’s contacts list.'],
+    ['tcp-ip','In which year did ARPANET switch to TCP/IP?',['1983','1969','1991','1975'],'IP moves packets between networks. TCP turns them into a reliable stream.'],
+    ['tls','TLS replaced which older security protocol?',['SSL','HTML','FTP','USB'],'TLS arrived in 1999, but many people still say “SSL certificate”.'],
+    ['http-3','HTTP/3 runs on top of which protocol?',['QUIC','TCP','FTP','SMTP'],'With QUIC, one lost packet need not hold up everything else.'],
+    ['arpanet','The first ARPANET message went from UCLA to where?',['SRI','MIT','CERN','Bell Labs'],'It travelled between two Californian sites on 29 October 1969.'],
+    ['websocket','Why would a chat app use WebSocket?',['It keeps a two-way connection open','It stores messages offline','It translates messages','It hides your address'],'Either side can send at any time, with no need to keep asking for updates.'],
+    ['css','What does the C in CSS stand for?',['Cascading','Coded','Colour','Central'],'Styles cascade: several rules can apply, and the browser works out which one wins.'],
+    ['the-first-website','Where did the first website live?',['CERN, near Geneva','NASA, in Houston','Microsoft, near Seattle','MIT, near Boston'],'Tim Berners-Lee built the Web to help physicists share documents.'],
+    ['oauth-2-0','“Let this app see your calendar?” Which standard is usually behind that screen?',['OAuth','CSS','DNS','Ethernet'],'It gives an app limited access without handing over your password.']
+  ]},
+  {id:'code',icon:'⌨️',name:'Code & software',tagline:'Languages and the people behind them',reddit:'computerscience',questions:[
+    ['sql','What was SQL first called?',['SEQUEL','QUEL','ASK','TABLETALK'],'It was named at IBM in the 1970s. QUEL was the rival language used by Ingres.'],
+    ['git','Who started both Linux and Git?',['Linus Torvalds','Ken Thompson','Richard Stallman','Guido van Rossum'],'The first Linux kernel arrived in 1991 and Git followed in 2005.'],
+    ['basic','Which college created BASIC so beginners could write programs?',['Dartmouth','Stanford','Cambridge','Harvard'],'John Kemeny and Thomas Kurtz got it running in 1964.'],
+    ['rust','Which language uses ownership and borrowing to catch memory errors early?',['Rust','C','PHP','Ruby'],'The compiler checks who owns each piece of memory before the program runs.'],
+    ['visicalc','VisiCalc, the 1979 spreadsheet, first sold for which computer?',['Apple II','IBM PC','Macintosh','Commodore 64'],'The other three did not exist yet.'],
+    ['fortran','What was FORTRAN designed to make easier?',['Scientific formulas','Business letters','Video games','Web pages'],'The name comes from “formula translation”.'],
+    ['c','Which operating system was rewritten in C, making it easier to move between machines?',['Unix','MS-DOS','Windows','iOS'],'Dennis Ritchie created C at Bell Labs, where Unix was born.'],
+    ['javascript','Roughly how long did Brendan Eich take to write the first version of JavaScript?',['10 days','10 months','3 years','One afternoon'],'Netscape was in a hurry in 1995, and the web has lived with the result ever since.'],
+    ['sqlite','What makes SQLite different from most databases?',['It needs no separate server','It stores only numbers','It works only online','It cannot run SQL'],'The whole engine sits inside the app that uses it.'],
+    ['typescript','What does TypeScript add to JavaScript?',['Types checked before the code runs','A built-in database','Faster Wi-Fi','Its own web browser'],'The types disappear afterwards, and ordinary JavaScript is what runs.']
+  ]},
+  {id:'machines',icon:'🖲️',name:'Old machines',tagline:'Gears, relays and valves',reddit:'vintagecomputing',questions:[
+    ['pascaline','What could Blaise Pascal’s 1642 calculator do by itself?',['Carry a digit to the next column','Print its answer on paper','Follow a stored program','Find square roots'],'Interlocking gears passed the carry along, so adding 1 to 999 rolled the wheels over.'],
+    ['hollerith-tabulator','Which big job did Herman Hollerith’s punched-card machine do in 1890?',['Counting the US census','Breaking military codes','Routing telephone calls','Predicting tides'],'Electrical contacts read holes in the cards, then counted the census records.'],
+    ['z3','Konrad Zuse’s Z3 ran in Berlin in 1941. What did it compute with?',['Electromechanical relays','Transistors','Integrated circuits','Steam-driven gears'],'It was automatic, programmable and binary, all with clicking relays.'],
+    ['colossus','What was Colossus built to do at Bletchley Park?',['Help break encrypted messages','Design aircraft wings','Forecast the weather','Manage payroll'],'Tommy Flowers and his team built it with electronic valves for one codebreaking job.'],
+    ['the-transistor','What was the first transistor made with, at Bell Labs in 1947?',['Germanium','Silicon','Copper','Graphene'],'Bardeen and Brattain’s device used germanium. Silicon took over later.'],
+    ['ibm-ramac','IBM’s room-sized disk unit from 1956 stored about how much?',['5 million characters','5 thousand characters','5 billion characters','500 million characters'],'That is roughly one phone photo, in a machine the size of a room.'],
+    ['intel-4004','The Intel 4004 began as a chip for which product?',['A calculator','A game console','A digital watch','A missile'],'Busicom wanted calculator chips. The project produced a programmable CPU on one chip.'],
+    ['ibm-system-360','What was the big idea behind IBM’s System/360 in 1964?',['Different models could run the same software','It fitted on a desk','It had a colour screen','It needed no electricity'],'Customers could move up to a bigger machine without rewriting everything.'],
+    ['edsac','How did researchers feed programs into EDSAC in 1949?',['On punched tape','On floppy disks','With a mouse','By voice'],'Maurice Wilkes and his Cambridge team ran it as a service for researchers.'],
+    ['ibm-pc','Why was the 1981 IBM PC so easy for rivals to copy?',['It used off-the-shelf parts','IBM gave it away free','It had no software','Its design was leaked'],'Standard parts and a documented design led to a wave of compatible machines.']
+  ]}
 ];
