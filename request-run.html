@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-era="early">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Play an illustrated course through what happens after a click, from the browser to a tiny cell and back.">
+  <meta name="theme-color" content="#111520">
+  <title>The Request Run · From Transistors to Transformers</title>
+  <link rel="stylesheet" href="style.css?v=request-run">
+  <script defer src="request-run.js?v=request-run"></script>
+</head>
+<body class="run-page">
+  <header class="run-header">
+    <a class="run-back" href="index.html#anatomy">← Back to the atlas</a>
+    <button class="node" type="button" id="run-theme" aria-label="Switch to light mode">Light mode</button>
+  </header>
+  <main class="run-main">
+    <div class="run-page-intro">
+      <div>
+        <h1>The Request Run</h1>
+        <p>Carry a click through the internet, down to a tiny cell, and back to your screen.</p>
+      </div>
+      <div class="filter-bar" id="run-scenarios" role="group" aria-label="Choose what to do">
+        <button type="button" data-scenario="Retail checkout" aria-pressed="true">Check an order</button>
+        <button type="button" data-scenario="Video streaming" aria-pressed="false">Play a video</button>
+        <button type="button" data-scenario="AI assistant" aria-pressed="false">Ask an AI</button>
+      </div>
+    </div>
+    <div class="request-run" id="request-run">
+      <div class="run-world">
+        <canvas id="run-canvas" width="1000" height="480" aria-hidden="true"></canvas>
+        <div class="run-world-label"><span id="run-chapter"></span><strong id="run-place"></strong></div>
+        <div class="run-carry" id="run-carry"></div>
+        <div class="run-picture" id="run-picture" aria-hidden="true"></div>
+        <div class="run-hotspots" id="run-hotspots"></div>
+      </div>
+      <div class="run-console">
+        <div class="run-story" id="run-story" aria-live="polite">
+          <h2 id="run-title" tabindex="-1"></h2>
+          <p id="run-description"></p>
+        </div>
+        <div class="run-actions" id="run-actions" role="group" aria-label="Your moves"></div>
+      </div>
+      <div class="run-route" id="run-route" aria-label="Course checkpoints"></div>
+    </div>
+    <p class="run-page-foot">A simulated journey. <a href="index.html#anatomy">Read the technical walkthrough</a>.</p>
+  </main>
+</body>
+</html>
