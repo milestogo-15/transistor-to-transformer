@@ -1,6 +1,6 @@
 # From Transistors to Transformers.
 
-An interactive atlas of computing history from 1400 to 2025. Explore the globe or the flat map, follow a historical trail, browse 314 milestones, try seven experiments, and play a trivia game with 15 genres.
+An interactive atlas of computing history from 1400 to 2025. Explore the globe or the flat map, follow a historical trail, browse 314 milestones, try seven experiments, and play a trivia game with 16 genres.
 
 ## Run locally
 

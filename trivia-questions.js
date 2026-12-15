@@ -119,7 +119,8 @@ window.AbTrivia = [
     ['lovelace-s-note-g','Someone published a method for a computer before a computer was ever built.',['True','False'],'Ada Lovelace’s 1843 notes described one for Babbage’s unbuilt Analytical Engine.']
   ]},
   {id:'exits',icon:'💰',name:'Big exits',tagline:'Deals, listings and the ones that got away',reddit:'startups',questions:[]},
-  {id:'fired',icon:'📦',name:'Hired & fired',tagline:'Sackings, comebacks and successions',reddit:'business',questions:[]},
-  {id:'events',icon:'🗞️',name:'Tech headlines',tagline:'What made the news, 1990 to 2026',reddit:'technology',questions:[]},
+  {id:'fired',icon:'📦',name:'CEO exits',tagline:'Fired, resigned, replaced or brought back',reddit:'business',questions:[]},
+  {id:'news',icon:'📰',name:'What’s in the news',tagline:'The stories everyone was talking about',reddit:'technology',questions:[]},
+  {id:'events',icon:'🚀',name:'Big moments',tagline:'Tech milestones, 1990 to 2026',reddit:'technology',questions:[]},
   {id:'time',icon:'⏳',name:'Time machine',tagline:'Guess the year, or what came first',reddit:'retrobattlestations',generated:true}
 ];

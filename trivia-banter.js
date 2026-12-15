@@ -139,6 +139,7 @@ window.AbTriviaBanter = {
     myths: {right:['Correct. Either wisdom or a coin toss. I’m not judging.','Right! You’re banned from forwarding rumours now.'],wrong:['A 50% chance, and you found the other 50%.','A coin would have done that for free.']},
     exits: {right:['Correct. Your advice is worth billions. Your bank balance disagrees.','Right! You’d have bought Netflix for $50 million. Easy to say now.'],wrong:['Blockbuster called. They want to hire you.','You’d have sold Google for a sandwich.']},
     fired: {right:['Correct. You know too much. HR would like a word.','Right! You may keep your desk. For now.'],wrong:['We’re letting you go. It’s not us, it’s definitely you.','Please hand in your badge. And that answer.']},
+    news: {right:['Correct. You love gossip and you’re not even hiding it.','Right! Your lawyer advises you to stop knowing things.'],wrong:['That answer needs a public apology.','Wrong. Issue a statement and blame the intern.']},
     events: {right:['Correct. So you do read past the headline.','Right! You were paying attention, for once.'],wrong:['Fake news. You made that up.','Breaking: local player knows nothing. More at ten.']},
     time: {right:['Correct. Nice try blending in, time traveller.','Right! So you did listen in history class.'],wrong:['Your time machine needs recalibrating.','Wrong era. Please return the DeLorean.']}
   }
