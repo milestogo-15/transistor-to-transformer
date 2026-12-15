@@ -191,10 +191,9 @@
     event.preventDefault();
     chooseTimelineYear(year + steps[event.key]);
   });
-  $('year-form').addEventListener('submit', event => {
-    event.preventDefault();
-    chooseTimelineYear(Number(yearJump.value));
-  });
+  const jumpToYear = () => { if (yearJump.value) chooseTimelineYear(Number(yearJump.value)); };
+  $('year-go').onclick = jumpToYear;
+  yearJump.addEventListener('keydown',event => { if (event.key === 'Enter') { event.preventDefault(); jumpToYear(); } });
   function applyTheme(mode) {
     document.documentElement.dataset.mode = mode;
     const button = $('theme-switch');

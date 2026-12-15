@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#ffffff">
   <title>Abstractions: From Transistors to Transformers</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%230b5a3c'/%3E%3Cpath d='M20 6 34 20 20 34 6 20Z M20 13 27 20 20 27 13 20Z' fill='none' stroke='%23ffb3d1'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=green">
+  <link rel="stylesheet" href="style.css?v=typing">
   <script defer src="catalog.js"></script>
   <script defer src="origins.js"></script>
   <script defer src="land.js"></script>
-  <script defer src="globe.js?v=green"></script>
-  <script defer src="atlas.js?v=green"></script>
+  <script defer src="globe.js?v=typing"></script>
+  <script defer src="atlas.js?v=typing"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -73,7 +73,7 @@
                 <div class="year-float" id="year-float" aria-hidden="true">1455</div><div id="rail-ticks" class="rail-ticks" aria-hidden="true"></div><div id="event-ticks" class="event-ticks" aria-hidden="true"></div>
                 <label class="sr-only" for="year-range">Timeline year</label><input id="year-range" type="range" min="1400" max="2025" step="1" value="1455"><div class="rail-labels" id="rail-labels" aria-hidden="true"></div>
               </div>
-              <form id="year-form"><label for="year-jump">Go to year</label><input id="year-jump" type="number" min="1400" max="2025" required value="1455"><button type="submit" class="text-btn" aria-label="Go to year">Go</button></form>
+              <div id="year-form"><label for="year-jump">Go to year</label><input id="year-jump" type="number" enterkeyhint="go" min="1400" max="2025" required value="1455"><button type="button" class="text-btn" id="year-go" aria-label="Go to year">Go</button></div>
             </div>
           </div>
         </div>

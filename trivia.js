@@ -222,7 +222,7 @@
       const middle = question.min+Math.round((question.max-question.min)/2/step(question))*step(question);
       return `<div class="game-year"><output id="game-year-out" for="game-year">${esc(showNumber(question,middle))}</output><input id="game-year" type="range" min="${question.min}" max="${question.max}" step="${step(question)}" value="${middle}" aria-label="Your guess"><div><span id="game-low">${esc(showNumber(question,question.min))}</span><span id="game-high">${esc(showNumber(question,question.max))}</span></div><button type="button" class="button primary" data-lock>Lock it in</button></div>`;
     }
-    if (question.kind === 'type') return `<form class="game-type" id="game-type"><input id="game-typed" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Type your answer" aria-label="Your answer"><button type="submit" class="button primary">Check</button></form>`;
+    if (question.kind === 'type') return `<div class="game-type"><input id="game-typed" type="text" enterkeyhint="done" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Type your answer" aria-label="Your answer"><button type="button" data-typed class="button primary">Check</button></div>`;
     if (question.kind === 'order') return `<div class="game-options stack">${question.options.map((option,i) => `<button type="button" class="game-option" data-pick="${i}" aria-label="${esc(option)}"><b class="game-place" aria-hidden="true"></b><span>${esc(option)}</span></button>`).join('')}</div><div class="game-check"><button type="button" class="button primary" data-check disabled>Check order</button></div>`;
     if (question.kind === 'match') return `<div class="game-match"><div>${question.pairs.map(([left],i) => `<button type="button" class="game-option" data-left="${i}"><span>${esc(left)}</span></button>`).join('')}</div><div>${question.options.map((right,i) => `<button type="button" class="game-option" data-right="${i}"><span>${esc(right)}</span></button>`).join('')}</div></div><div class="game-check"><button type="button" class="button primary" data-check disabled>Check pairs</button></div>`;
     const clues = question.kind === 'connect' ? `<ul class="game-clues">${question.clues.map(clue => `<li>${esc(clue)}</li>`).join('')}</ul>` : '';
@@ -503,6 +503,7 @@
       root.querySelectorAll(`[data-setting=${data.setting}]`).forEach(item => item.setAttribute('aria-pressed',String(item === button)));
       if (data.setting === 'sound') play([523,784]);
     } else if ('menu' in data) { renderMenu(); $('.game-heading').focus({preventScroll:true}); toView(); }
+    else if ('typed' in data) checkTyped();
     else if ('share' in data) share();
     else if (data.answer !== undefined) settle(game.question.options[data.answer] === game.question.correct,game.question.options[data.answer]);
     else if ('lock' in data) {
@@ -520,17 +521,19 @@
       help();
     } else if ('skip' in data) { current().skip = false; nextQuestion(); focusQuestion(); }
   });
-  root.addEventListener('submit',event => {
-    event.preventDefault();
+  // Not a form, because pages shown inside a preview window can block forms.
+  function checkTyped() {
+    if (!game?.open) return;
     const typed = $('#game-typed').value.trim();
     if (!typed) { $('#game-typed').focus(); return; }
     settle(game.question.answers.some(answer => sameAnswer(typed,answer)),typed);
-  });
+  }
   root.addEventListener('input',event => {
     if (event.target.id !== 'game-year') return;
     $('#game-year-out').textContent = showNumber(game.question,event.target.value);
   });
   root.addEventListener('keydown',event => {
+    if (event.target.id === 'game-typed' && event.key === 'Enter' && !event.isComposing) { event.preventDefault(); checkTyped(); return; }
     if (game?.open && event.target.tagName !== 'INPUT' && /^[1-4]$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey) root.querySelectorAll('.game-option')[event.key-1]?.click();
   });
   // The light and dark switch on the trivia page.
