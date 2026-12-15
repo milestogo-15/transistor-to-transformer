@@ -113,11 +113,12 @@
       const surface = rgb(style.getPropertyValue('--surface'));
       const light = document.documentElement.dataset.mode === 'light';
       renderPalette = {
-        water:light ? mix(surface,[108,149,157],.43) : mix(surface,accent,.055),
-        land:light ? mix(surface,accent,.16) : mix(surface,accent,.26),
-        coast:mix(surface,accent,light ? .63 : .60),
-        lines:mix(surface,accent,light ? .32 : .29),
-        glow:mix(surface,accent,.72),accent,light
+        water:light ? mix(surface,[110,152,188],.29) : mix(surface,accent,.055),
+        land:light ? mix(surface,[170,184,201],.13) : mix(surface,accent,.26),
+        coast:light ? mix(surface,[88,110,137],.58) : mix(surface,accent,.60),
+        lines:light ? mix(surface,[128,148,170],.32) : mix(surface,accent,.29),
+        glow:light ? mix(surface,[88,110,137],.65) : mix(surface,accent,.72),
+        accent,light
       };
     }
     function filterPoints() {
