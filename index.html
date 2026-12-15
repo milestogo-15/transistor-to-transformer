@@ -4,23 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore the history of computing from mechanical calculators to the Transformer in a searchable interactive atlas.">
-  <meta name="theme-color" content="#09110f">
-  <title>From Transistors to Transformers.</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%23132119'/%3E%3Cpath d='M20 6 34 20 20 34 6 20Z M20 13 27 20 20 27 13 20Z' fill='none' stroke='%23d1ee8d'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=nerd">
+  <meta name="theme-color" content="#2525c8">
+  <title>Abstractions: From Transistors to Transformers</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%232525c8'/%3E%3Cpath d='M20 6 34 20 20 34 6 20Z M20 13 27 20 20 27 13 20Z' fill='none' stroke='%23ffe14a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=abstractions">
   <script defer src="catalog.js"></script>
   <script defer src="origins.js"></script>
   <script defer src="land.js"></script>
-  <script defer src="globe.js?v=all-mapped"></script>
-  <script defer src="atlas.js?v=nerd"></script>
+  <script defer src="globe.js?v=abstractions"></script>
+  <script defer src="atlas.js?v=abstractions"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="#top" aria-label="From Transistors to Transformers. Home"><span class="logo-mark" aria-hidden="true"></span>From Transistors to Transformers<span class="brand-period">.</span></a>
+      <a class="brand" href="#top" aria-label="Abstractions: From Transistors to Transformers. Home"><span class="logo-mark" aria-hidden="true"></span>Abstractions<span class="brand-rest">: From Transistors to Transformers</span></a>
       <nav aria-label="Main navigation">
-        <a class="nav-current" href="#geography">Explore</a><a href="#archive">Archive</a><a href="#anatomy">Website anatomy</a><a href="#lab">Lab</a>
+        <a class="nav-current" href="#geography">Explore</a><a href="#archive">Archive</a><a href="#regions">Regions</a><a class="phone-only" href="trivia.html">Trivia</a>
       </nav>
       <div class="header-actions"><button class="search-trigger" id="open-search" aria-label="Search atlas"><span aria-hidden="true" class="magnifier"></span><span>Search atlas</span><kbd>/</kbd></button><button class="icon-btn" id="theme-switch" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button></div>
     </div>
@@ -29,7 +29,7 @@
     <section id="top" class="timeline" aria-labelledby="hero-title">
       <div class="wrap">
         <div class="atlas-intro">
-          <div><h1 id="hero-title">From Transistors<br>to Transformers<span>.</span></h1></div>
+          <div><h1 id="hero-title">Abstractions<span>:</span> <small>From Transistors to Transformers</small></h1></div>
           <div>
             <p>Explore computing history from 1400 to 2025 through the people and places behind it.</p>
             <span class="intro-links"><a class="intro-flow-link" href="request-run.html">Follow a click <span aria-hidden="true">→</span></a></span>
@@ -37,6 +37,7 @@
         </div>
         <div id="geography" class="atlas-workbench" aria-label="Computing atlas">
           <div class="globe-module">
+            <div class="region-bar" data-areas role="group" aria-label="Show a region on the map"></div>
             <div class="map-command">
               <div class="map-selection"><label for="globe-place" class="globe-label">Find a place</label><select id="globe-place"></select></div>
               <div class="atlas-lens"><label for="globe-scope">Dates</label><select id="globe-scope"><option value="through">Through this year</option><option value="year">This year only</option><option value="all" selected>All recorded years</option></select></div>
@@ -99,51 +100,13 @@
       </div>
     </section>
 
-    <section id="regional-index" class="section-edge content-section" aria-labelledby="regional-title">
+    <section id="regions" class="section-edge content-section" aria-labelledby="regional-title">
       <div class="wrap">
         <p class="eyebrow"><span class="signal"></span> PLACES OF ORIGIN</p><h2 id="regional-title">Browse by region</h2>
-        <p class="section-intro">Explore the same collection as a list of places. Dossiers describe where a machine was made, an idea was developed or an organization started.</p>
+        <p class="section-intro">Pick a region to filter the map, the archive and the places below.</p>
+        <div class="region-bar" data-areas role="group" aria-label="Filter by region"></div>
         <div id="geography-grid" class="trails-grid"></div>
         <p class="geography-note">This is the geography of the selected records. It reflects the collection’s coverage.</p>
-      </div>
-    </section>
-
-    <section id="anatomy" class="section-edge content-section" aria-labelledby="anatomy-title">
-      <div class="wrap">
-        <p class="eyebrow"><span class="signal"></span> ANATOMY OF SOFTWARE</p><h2 id="anatomy-title">What happens after you click?</h2>
-        <p class="section-intro">Follow a request from the screen to the hardware and back. Pick a scenario to inspect each stage.</p>
-        <a class="run-launcher" href="request-run.html">
-          <span class="run-launcher-icon" aria-hidden="true"></span>
-          <span><strong>Follow a click</strong><span>Follow the arrows from your click down to a tiny cell and back.</span></span>
-          <span class="run-launcher-arrow" aria-hidden="true">→</span>
-        </a>
-        <div class="anatomy-board">
-          <div class="board-toolbar"><div class="filter-bar" id="scenario-tabs" role="group" aria-label="Request scenario"></div><span class="evidence illustrative">Simulated journey</span></div>
-          <p id="journey-summary" class="journey-summary"></p>
-          <div class="journey-layout">
-            <nav id="request-path" class="request-path" aria-label="Request journey stages"></nav>
-            <div class="journey-panel">
-              <div class="journey-panel-bar">
-                <p id="journey-position" role="status"></p>
-                <div class="journey-pager">
-                  <button type="button" class="node" id="journey-choose">↑ Stages</button>
-                  <button type="button" class="node" id="journey-prev">← Previous</button>
-                  <button type="button" class="node" id="journey-next">Next →</button>
-                </div>
-              </div>
-              <div id="stage-detail" class="journey-detail" aria-labelledby="journey-stage-title" role="region"></div>
-            </div>
-          </div>
-        </div>
-        <h3 class="subheading">Explore the infrastructure layers</h3><div id="infra-list" class="infra-list"></div>
-      </div>
-    </section>
-
-    <section id="lab" class="section-edge content-section" aria-labelledby="lab-title">
-      <div class="wrap">
-        <p class="eyebrow"><span class="signal"></span> ENGINEERING LABORATORY</p><h2 id="lab-title">Try the ideas yourself</h2>
-        <p class="section-intro">Change an input, run a command or see what happens when traffic spikes. Each experiment is a simplified model.</p>
-        <div class="lab-board"><div id="lab-tabs" class="filter-bar" aria-label="Experiments"></div><div id="lab-content"></div></div>
       </div>
     </section>
 
@@ -154,7 +117,7 @@
       </div>
     </section>
   </main>
-  <footer class="section-edge"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="logo-mark" aria-hidden="true"></span>From Transistors to Transformers<span class="brand-period">.</span></a><p>Selected milestones, 1400–2025</p><button class="text-btn" id="open-method">Sources &amp; methodology</button></div></footer>
+  <footer class="section-edge"><div class="wrap footer-inner"><a class="brand" href="#top"><span class="logo-mark" aria-hidden="true"></span>Abstractions<span class="brand-rest">: From Transistors to Transformers</span></a><p>Selected milestones, 1400–2025</p><button class="text-btn" id="open-method">Sources &amp; methodology</button></div></footer>
   <a class="nerd-cta" href="trivia.html"><span aria-hidden="true">🤓</span><span>Are you a tech nerd?<b>Let’s find out</b></span></a>
 
   <dialog id="dossier-dialog" aria-labelledby="dossier-title"><div class="dialog-shell"><button class="close-btn icon-btn" data-close="dossier-dialog" aria-label="Close dossier">×</button><div id="dossier-content"></div></div></dialog>

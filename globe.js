@@ -105,6 +105,7 @@
     let renderPalette;
     let width = 1, height = 1, viewWidth = 1, viewHeight = 1;
     let floatingStory = false;
+    let inArea = null;
     const gestures = new Map();
 
     function refreshPalette() {
@@ -113,10 +114,10 @@
       const surface = rgb(style.getPropertyValue('--surface'));
       const light = document.documentElement.dataset.mode === 'light';
       renderPalette = {
-        water:light ? mix(surface,[108,149,157],.43) : mix(surface,accent,.055),
-        land:light ? mix(surface,accent,.16) : mix(surface,accent,.26),
-        coast:mix(surface,accent,light ? .63 : .60),
-        lines:mix(surface,accent,light ? .32 : .29),
+        water:rgb(style.getPropertyValue('--water')),
+        land:rgb(style.getPropertyValue('--land')),
+        coast:rgb(style.getPropertyValue('--coast')),
+        lines:mix(rgb(style.getPropertyValue('--water')),[255,255,255],.25),
         glow:mix(surface,accent,.72),accent,light
       };
     }
@@ -153,7 +154,7 @@
       schedule();
     }
     function matches(entry) {
-      return entry.type !== 'Updates' && (type.value === 'all' || entry.type === type.value)
+      return entry.type !== 'Updates' && (!inArea || inArea(entry)) && (type.value === 'all' || entry.type === type.value)
         && (scope.value === 'all' || (scope.value === 'year' ? entry.year === activeYear : entry.year <= activeYear));
     }
     function nearbyEntries(point) {
@@ -171,7 +172,7 @@
         ? `<h3>${point.name}</h3><div class="map-exhibit"><time class="card-meta">${lead.year}</time><strong>${escape(lead.title)}</strong><p class="map-maker">${escape(lead.maker)}</p><p>${escape(lead.detail)}</p><button class="text-btn" type="button" data-discovery="${escape(lead.id)}">Read the discovery below</button></div>${nearby.length > 1 ? `<details class="nearby-discoveries"><summary>${nearby.length-1} more from this place</summary><ul>${nearby.slice(1).map(entry => `<li><time>${entry.year}</time><button type="button" class="text-btn" data-discovery="${escape(entry.id)}">${escape(entry.title)}</button></li>`).join('')}</ul></details>` : ''}`
         : `${allMapped ? '<h3>All mapped places</h3>' : ''}<p class="source-info">${currentPoints.length
           ? 'Select a pin or choose a place to open its historical dossiers.'
-          : 'There are no mapped milestones for these filters. Try a different year or category.'}</p>`;
+          : 'There are no mapped milestones for these filters. Try a different region, year or category.'}</p>`;
     }
     function refreshPins() {
       for (const point of currentPoints) {
@@ -487,6 +488,13 @@
         }
       },
       refreshTheme() { refreshPalette(); schedule(); },
+      setArea(test,center) {
+        if (!test && !inArea) return;
+        inArea = test;
+        customPlace = false;
+        filterPoints();
+        if (center) flyTo(center); else if (!test) flyTo(home);
+      },
       focusTimeline() {
         const preferred = currentPoints.find(place => place.results.some(entry => entry.id === featuredId && entry.year === activeYear));
         if (preferred) {

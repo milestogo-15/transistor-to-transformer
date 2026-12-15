@@ -257,7 +257,7 @@
     const label = theme === 'light' ? 'Dark mode' : 'Light mode';
     themeSwitch.textContent = label;
     themeSwitch.setAttribute('aria-label',`Switch to ${label.toLowerCase()}`);
-    document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#f9fbff' : '#111520';
+    document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#ffd83a' : '#2525c8';
   }
   themeSwitch.onclick = () => {
     theme = theme === 'light' ? 'dark' : 'light';
