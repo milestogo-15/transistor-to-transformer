@@ -16,6 +16,8 @@ window.AbTrivia = [
     ['w:Dark_web',['🌑🕸️','Where are we?'],['The dark web','Night mode','The cloud','Moon OS'],'It needs special software such as Tor to reach.']
   ]},
   {id:'news',icon:'📰',name:'What’s in the news',tagline:'The stories everyone was talking about',reddit:'technology',questions:[]},
+  {id:'desinet',icon:'📱',name:'Desi internet',tagline:'Adverts, apps and memes India grew up on',reddit:'india',questions:[]},
+  {id:'desistart',icon:'🦄',name:'Indian start-ups',tagline:'Who started what, and why',reddit:'StartUpIndia',questions:[]},
   {id:'games',icon:'🕹️',name:'Video games',tagline:'Arcades, cartridges and cheat codes',reddit:'retrogaming',questions:[
     ['w:Pac-Man','What was Pac-Man first called in Japan?',['Puck Man','Pizza Man','Maze Man','Ghost Eater'],'It was changed abroad, partly over fears that vandals would alter the P on the cabinets.'],
     ['w:Tetris','In which city did Alexey Pajitnov create Tetris?',['Moscow','Tokyo','London','Helsinki'],'He was working at a Soviet research centre in the 1980s.'],
@@ -41,6 +43,8 @@ window.AbTrivia = [
     ['w:Private_browsing','Incognito mode hides your browsing from your office network.',['False','True'],'It mainly stops your own browser from keeping the history.'],
     ['lovelace-s-note-g','Someone published a method for a computer before a computer was ever built.',['True','False'],'Ada Lovelace’s 1843 notes described one for Babbage’s unbuilt Analytical Engine.']
   ]},
+  {id:'desimoney',icon:'💸',name:'Start-up money & drama',tagline:'Deals, flops and stock market days',reddit:'StartUpIndia',questions:[]},
+  {id:'desiminds',icon:'🧠',name:'Indian minds',tagline:'People behind the world’s tech',reddit:'india',questions:[]},
   {id:'names',icon:'🏷️',name:'Name origins',tagline:'Why is it called that?',reddit:'etymology',questions:[
     ['w:Java_(programming_language)','What was Java first called?',['Oak','Mocha','Espresso','Pine'],'James Gosling named it after a tree outside his office. The coffee came later.'],
     ['w:Wi-Fi','What does Wi-Fi stand for?',['Nothing, it’s a brand name','Wireless Fidelity','Wide Field','Wired Finder'],'A branding agency coined it. It only sounds like hi-fi.'],
@@ -50,7 +54,7 @@ window.AbTrivia = [
   ]},
   {id:'exits',icon:'💰',name:'Big exits',tagline:'Deals, listings and the ones that got away',reddit:'startups',questions:[]},
   {id:'events',icon:'🚀',name:'Big moments',tagline:'Tech milestones, 1990 to 2026',reddit:'technology',questions:[]},
-  {id:'india',icon:'🇮🇳',name:'India tech',tagline:'From PARAM to UPI',reddit:'developersIndia',questions:[
+  {id:'india',icon:'🇮🇳',name:'India tech',tagline:'IT giants, rockets and UPI',reddit:'developersIndia',questions:[
     ['w:Unified_Payments_Interface','Which organisation runs UPI?',['NPCI','SEBI','ISRO','TRAI'],'The National Payments Corporation of India launched it in 2016.'],
     ['w:Aadhaar','How many digits are in an Aadhaar number?',['12','10','16','8'],'UIDAI issues them.'],
     ['w:Ajay_Bhatt','Ajay Bhatt is best known for helping to create what?',['USB','Bluetooth','The mouse','Email'],'He worked on it at Intel with a wider team.'],

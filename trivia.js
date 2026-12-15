@@ -413,24 +413,37 @@
       <h3 tabindex="-1">${title}</h3>
       <p class="popup-quip result-roast">${esc(roast(top,won,tied))}</p>
       ${players.map(player => `<p class="game-score">${players.length > 1 ? `<strong>${player.name}</strong> · ${stages[player.stage][0]} · ` : ''}${plural(player.points,'point')} · ${player.log.filter(Boolean).length} of ${player.log.length} right</p>`).join('')}
-      <div class="game-actions"><button type="button" class="button primary" data-genre="${retry ? genre.id : suggestion.id}">${retry ? 'Try again' : `Play ${esc(suggestion.name)}`}</button><button type="button" class="button outlined" data-menu>All genres</button><button type="button" class="button outlined" data-share>Share result</button></div><p id="game-share" class="game-hint" aria-live="polite"></p>
+      <div class="game-actions"><button type="button" class="button primary" data-genre="${retry ? genre.id : suggestion.id}">${retry ? 'Try again' : `Play ${esc(suggestion.name)}`}</button><button type="button" class="button outlined" data-menu>All genres</button><button type="button" class="button outlined" data-share>Share result</button></div>
       ${missed.length ? `<details class="game-missed"><summary>Review what was missed (${missed.length})</summary><ul>${missed.map(question => `<li><strong>${question.emoji ? `${question.emoji} ` : ''}${esc(question.prompt)}${question.clues ? ` ${esc(question.clues.join(', '))}` : ''}</strong>${question.choice && !['order','match'].includes(question.kind) ? `<span class="missed-yours">You said: ${esc(question.choice)}</span>` : ''}<span>Right answer: ${esc(question.correct)}. ${esc(question.why)}</span></li>`).join('')}</ul></details>` : ''}
       ${genre.reddit ? `<p class="game-hint">More on this topic: <a class="source-link" href="https://www.reddit.com/r/${genre.reddit}/" target="_blank" rel="noopener noreferrer">r/${genre.reddit} on Reddit</a></p>` : ''}</div>`;
     root.querySelector('h3').focus({preventScroll:true});
     toView();
   }
-  async function share() {
-    const url = location.protocol.startsWith('http') ? `${location.origin}${location.pathname}` : '';
-    const text = `${game.share}${url ? `\n${url}` : ''}`;
-    if (navigator.share) {
-      try { await navigator.share({text}); return; } catch (error) { if (error.name === 'AbortError') return; }
-    }
-    try {
-      await navigator.clipboard.writeText(text);
-      $('#game-share').textContent = 'Result copied. Paste it anywhere.';
-    } catch {
-      $('#game-share').innerText = text;
-    }
+  // The share box works without the phone's own share menu, which some browsers and previews block.
+  const SITE = 'https://transistor-to-transformer.vercel.app/trivia';
+  const shareBox = document.createElement('dialog');
+  shareBox.id = 'share-box';
+  shareBox.setAttribute('aria-labelledby','share-title');
+  document.body.append(shareBox);
+  function share() {
+    const text = `${game.share}\nAre you a tech nerd? ${SITE}`, link = encodeURIComponent(text);
+    shareBox.innerHTML = `<h3 id="share-title">Share your result</h3>
+      <textarea readonly rows="6" aria-label="Your result">${esc(text)}</textarea>
+      <div class="game-actions"><a class="button primary" href="https://wa.me/?text=${link}" target="_blank" rel="noopener noreferrer">WhatsApp</a><a class="button outlined" href="https://twitter.com/intent/tweet?text=${link}" target="_blank" rel="noopener noreferrer">X</a><button type="button" class="button outlined" data-copy>Copy</button>${navigator.share ? '<button type="button" class="button outlined" data-more>More apps</button>' : ''}<button type="button" class="text-btn" data-close>Close</button></div>
+      <p role="status" class="share-status"></p>`;
+    const box = shareBox.querySelector('textarea'), status = shareBox.querySelector('.share-status');
+    const copyBox = () => { box.focus(); box.select(); box.setSelectionRange(0,text.length); try { return document.execCommand('copy'); } catch { return false; } };
+    shareBox.onclick = async event => {
+      const data = event.target.dataset;
+      if (event.target === shareBox || 'close' in data) shareBox.close();
+      if ('copy' in data) {
+        let copied = copyBox();
+        if (!copied) try { await navigator.clipboard.writeText(text); copied = true; } catch {}
+        status.textContent = copied ? 'Copied. Paste it anywhere.' : 'Press and hold the text above to copy it.';
+      }
+      if ('more' in data) try { await navigator.share({text}); } catch (error) { if (error.name !== 'AbortError') status.textContent = 'The share menu is blocked here. Use Copy instead.'; }
+    };
+    shareBox.showModal();
   }
 
   // ---------- ordering, matching, typing and hints ----------
