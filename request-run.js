@@ -250,14 +250,14 @@
     select(0);
   };
 
-  let theme = 'dark';
-  try { if (localStorage.getItem('computing-atlas-theme') === 'light') theme = 'light'; } catch {}
+  let theme = 'light';
+  try { if (localStorage.getItem('computing-atlas-theme') === 'dark') theme = 'dark'; } catch {}
   function showTheme() {
     document.documentElement.dataset.mode = theme;
     const label = theme === 'light' ? 'Dark mode' : 'Light mode';
     themeSwitch.textContent = label;
     themeSwitch.setAttribute('aria-label',`Switch to ${label.toLowerCase()}`);
-    document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#ffd83a' : '#2525c8';
+    document.querySelector('meta[name=theme-color]').content = theme === 'light' ? '#ffffff' : '#0d2b20';
   }
   themeSwitch.onclick = () => {
     theme = theme === 'light' ? 'dark' : 'light';

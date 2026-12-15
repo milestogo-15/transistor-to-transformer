@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en" data-era="early">
+<html lang="en" data-mode="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore the history of computing from mechanical calculators to the Transformer in a searchable interactive atlas.">
-  <meta name="theme-color" content="#2525c8">
+  <meta name="theme-color" content="#ffffff">
   <title>Abstractions: From Transistors to Transformers</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%232525c8'/%3E%3Cpath d='M20 6 34 20 20 34 6 20Z M20 13 27 20 20 27 13 20Z' fill='none' stroke='%23ffe14a'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=abstractions">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='7' fill='%230b5a3c'/%3E%3Cpath d='M20 6 34 20 20 34 6 20Z M20 13 27 20 20 27 13 20Z' fill='none' stroke='%23ffb3d1'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=green">
   <script defer src="catalog.js"></script>
   <script defer src="origins.js"></script>
   <script defer src="land.js"></script>
-  <script defer src="globe.js?v=abstractions"></script>
-  <script defer src="atlas.js?v=abstractions"></script>
+  <script defer src="globe.js?v=green"></script>
+  <script defer src="atlas.js?v=green"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -20,7 +20,7 @@
     <div class="header-inner">
       <a class="brand" href="#top" aria-label="Abstractions: From Transistors to Transformers. Home"><span class="logo-mark" aria-hidden="true"></span>Abstractions<span class="brand-rest">: From Transistors to Transformers</span></a>
       <nav aria-label="Main navigation">
-        <a class="nav-current" href="#geography">Explore</a><a href="#archive">Archive</a><a href="#regions">Regions</a><a class="phone-only" href="trivia.html">Trivia</a>
+        <a class="nav-current" href="#geography">Explore</a><a href="#archive">Archive</a><a href="#trails">Stories</a><a class="phone-only" href="trivia.html">Trivia</a>
       </nav>
       <div class="header-actions"><button class="search-trigger" id="open-search" aria-label="Search atlas"><span aria-hidden="true" class="magnifier"></span><span>Search atlas</span><kbd>/</kbd></button><button class="icon-btn" id="theme-switch" type="button" aria-label="Switch to light mode" title="Switch to light mode">☼</button></div>
     </div>
@@ -40,7 +40,7 @@
             <div class="region-bar" data-areas role="group" aria-label="Show a region on the map"></div>
             <div class="map-command">
               <div class="map-selection"><label for="globe-place" class="globe-label">Find a place</label><select id="globe-place"></select></div>
-              <div class="atlas-lens"><label for="globe-scope">Dates</label><select id="globe-scope"><option value="through">Through this year</option><option value="year">This year only</option><option value="all" selected>All recorded years</option></select></div>
+              <div class="atlas-lens"><label for="globe-scope">Dates</label><select id="globe-scope"><option value="through">Through this year</option><option value="year">This year only</option><option value="all" selected>All years</option></select></div>
               <div class="atlas-lens"><label for="globe-type">Category</label><select id="globe-type"><option value="all">All categories</option></select></div>
               <div id="map-projection" class="projection-switch" aria-label="Map projection"><button type="button" data-projection="globe" aria-pressed="true">Globe</button><button type="button" data-projection="flat" aria-pressed="false">Flat map</button></div>
             </div>
@@ -62,7 +62,7 @@
             <div class="globe-footer"><span id="globe-count" aria-live="polite"></span><span>Approximate locations · <a class="source-link" href="https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/" target="_blank" rel="noopener noreferrer">Natural Earth coastlines</a></span></div>
           </div>
           <div class="time-console" id="timeline" aria-labelledby="time-title">
-            <div class="time-now"><h2 id="time-title" class="sr-only">Timeline</h2><div id="atlas-year" class="atlas-year" aria-label="Selected year">1455</div><p id="atlas-era" class="atlas-era">Instruments and printing</p><p id="atlas-material" class="atlas-material"></p></div>
+            <div class="time-now"><h2 id="time-title" class="sr-only">Timeline</h2><div id="atlas-year" class="atlas-year" aria-label="Selected year">1455</div><p id="atlas-era" class="atlas-era">Instruments and printing</p></div>
             <div class="time-controls">
               <div class="timeline-heading">
                 <div class="playback" aria-label="Step through milestones"><button id="previous" class="icon-btn" aria-label="Previous milestone" title="Previous milestone">‹</button><button id="next" class="icon-btn" aria-label="Next milestone" title="Next milestone">›</button></div>
@@ -78,42 +78,25 @@
           </div>
         </div>
         <section class="place-story" id="place-story" aria-labelledby="place-story-title" hidden></section>
-        <div class="era-story"><div id="time-feature"></div><div id="time-tracks"></div></div>
-        <div class="firsts" id="first-computers">
-          <p class="eyebrow"><span class="signal"></span> THE EARLIEST MACHINES</p><h3 class="subheading">Which was the first computer?</h3>
-          <p class="section-intro">Choose a definition to compare the machines that pioneered different kinds of computing.</p>
-          <div class="filter-bar" id="first-tabs" aria-label="Definitions of the first computer"></div><div class="stage-detail" id="first-detail" aria-live="polite"></div>
-        </div>
+        <div id="time-tracks" class="year-line" aria-live="polite"></div>
       </div>
     </section>
 
     <section id="archive" class="section-edge content-section" aria-labelledby="archive-title">
       <div class="wrap">
-        <p class="eyebrow"><span class="signal"></span> THE HISTORICAL ATLAS</p>
-        <h2 id="archive-title">Explore the archive</h2>
-        <p class="section-intro">Browse 100 pivotal software products alongside machines, programming languages, companies and the infrastructure they built.</p>
+        <h2 id="archive-title">The archive</h2>
         <div class="filter-bar" id="category-tabs" aria-label="Archive categories"></div>
-        <div class="archive-controls"><label class="search-box"><span class="magnifier" aria-hidden="true"></span><span class="sr-only">Search catalogue</span><input id="catalogue-search" type="search" placeholder="Search by name, creator, year or place"></label><label><span class="sr-only">Filter by era</span><select id="era-filter"><option value="all">All eras</option></select></label><label><span class="sr-only">Filter by evidence</span><select id="evidence-filter"><option value="all">Any evidence status</option><option value="verified">Verified</option><option value="reference">Reference linked</option><option value="research">Research pending</option></select></label><label><span class="sr-only">Filter by origin</span><select id="origin-filter"><option value="all">All origins</option></select></label></div>
-        <div class="results-line"><span id="results-count" aria-live="polite"></span><label class="check"><input id="year-filter" type="checkbox"> <span id="year-filter-label">Through 1947</span></label></div>
-        <div class="archive-grid" id="archive-grid"></div>
+        <div class="archive-controls"><label class="search-box"><span class="magnifier" aria-hidden="true"></span><span class="sr-only">Search catalogue</span><input id="catalogue-search" type="search" placeholder="Search by name, year or place"></label><label><span class="sr-only">Filter by era</span><select id="era-filter"><option value="all">All eras</option></select></label><label><span class="sr-only">Filter by country</span><select id="origin-filter"><option value="all">All countries</option></select></label></div>
+        <div class="results-line"><span id="results-count" aria-live="polite"></span></div>
+        <div class="archive-list" id="archive-grid"></div>
         <div class="more-row"><button class="button outlined" id="load-more">Show more entries</button></div>
       </div>
     </section>
 
-    <section id="regions" class="section-edge content-section" aria-labelledby="regional-title">
-      <div class="wrap">
-        <p class="eyebrow"><span class="signal"></span> PLACES OF ORIGIN</p><h2 id="regional-title">Browse by region</h2>
-        <p class="section-intro">Pick a region to filter the map, the archive and the places below.</p>
-        <div class="region-bar" data-areas role="group" aria-label="Filter by region"></div>
-        <div id="geography-grid" class="trails-grid"></div>
-        <p class="geography-note">This is the geography of the selected records. It reflects the collection’s coverage.</p>
-      </div>
-    </section>
-
     <section id="trails" class="section-edge content-section" aria-labelledby="trails-title">
-      <div class="wrap">
-        <p class="eyebrow"><span class="signal"></span> FOLLOW AN IDEA</p><h2 id="trails-title">Historical trails</h2>
-        <div id="trails-grid" class="trails-grid"></div><h3 class="subheading">Myth, fact &amp; folklore</h3><div id="facts-grid" class="facts-grid"></div>
+      <div class="wrap two-up">
+        <div><h2 id="trails-title">Follow a story on the map</h2><div id="trails-grid" class="plain-list"></div></div>
+        <div><h2>Is it true?</h2><div id="facts-grid" class="plain-list"></div></div>
       </div>
     </section>
   </main>

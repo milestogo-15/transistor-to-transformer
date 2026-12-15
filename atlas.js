@@ -6,33 +6,15 @@
   const types = ['Apps','Hardware','Languages','Infrastructure','Organizations','Updates'];
   const evidenceText = {verified:'Verified',reference:'Reference linked',research:'Research pending',illustrative:'Illustrative'};
   const eras = [
-    {id:'early',start:1400,jump:1455,short:'Early instruments',name:'Instruments and printing',color:'#ffe14a'},
-    {id:'mechanical',start:1642,jump:1642,short:'Mechanical origins',name:'Mechanical and relay origins',color:'#ffab5e'},
-    {id:'silicon',start:1947,jump:1947,short:'Silicon age',name:'The silicon age',color:'#b8ff5c'},
-    {id:'personal',start:1977,jump:1984,short:'Personal computing',name:'The personal computing era',color:'#ff9be6'},
-    {id:'web',start:1990,jump:1995,short:'The open web',name:'The open web',color:'#8fd8ff'},
-    {id:'cloud',start:2006,jump:2006,short:'Cloud & mobile',name:'Cloud and mobile',color:'#4ff5d2'},
-    {id:'ai',start:2017,jump:2017,short:'The AI era',name:'The AI era',color:'#ffffff'}
+    {id:'early',start:1400,jump:1455,short:'Early instruments',name:'Instruments and printing'},
+    {id:'mechanical',start:1642,jump:1642,short:'Mechanical origins',name:'Mechanical and relay origins'},
+    {id:'silicon',start:1947,jump:1947,short:'Silicon age',name:'The silicon age'},
+    {id:'personal',start:1977,jump:1984,short:'Personal computing',name:'The personal computing era'},
+    {id:'web',start:1990,jump:1995,short:'The open web',name:'The open web'},
+    {id:'cloud',start:2006,jump:2006,short:'Cloud & mobile',name:'Cloud and mobile'},
+    {id:'ai',start:2017,jump:2017,short:'The AI era',name:'The AI era'}
   ];
   const eraFor = year => eras.findLast(era => year >= era.start) ?? eras[0];
-  // Year, name, colour on the blue page, colour on the yellow page.
-  const centuryColors = [
-    [1400,'Gold and lapis','#ffe14a','#1f1fb8'],[1500,'Mariner’s indigo','#c3ccff','#2f2fa8'],
-    [1600,'Engraver’s copper','#ffb066','#962d00'],[1700,'Machine brass','#ffd21f','#6b4700'],
-    [1800,'Cyanotype blue','#6fe0ff','#0a4a8f'],[1900,'Oxidized copper','#5ff0c0','#00563f'],
-    [1910,'Etched copper','#ffb570','#8f3300'],[1920,'Bakelite pink','#ffb0dc','#a3005c'],
-    [1930,'Relay amber','#ffc933','#7a3f00'],[1940,'Instrument phosphor','#b8ff5c','#2f5a00'],
-    [1950,'Switchboard turquoise','#4df0e6','#005a5a'],[1960,'Mainframe orange','#ffb266','#962a00'],
-    [1970,'Terminal green','#7dff7a','#0b5c12'],[1980,'Arcade magenta','#ffa8ea','#a3006e'],
-    [1990,'Browser cobalt','#8fd8ff','#0b3fae'],[2000,'Candy plastic','#ffaccc','#a8004f'],
-    [2010,'Mobile teal','#4ff5d2','#00594c'],[2020,'Accelerator lime','#d4ff3d','#3f5c00']
-  ];
-  function applyPeriodColor() {
-    const [period,material,dark,light] = centuryColors.findLast(color => year >= color[0]);
-    const root = document.documentElement;
-    root.style.setProperty('--period-color',root.dataset.mode === 'light' ? light : dark);
-    $('atlas-material').textContent = `${period}s · ${material}`;
-  }
   const badge = state => `<span class="evidence ${state}">${evidenceText[state]}</span>`;
   const openButton = (item, label = item.title) => `<button type="button" class="text-btn" data-entry="${item.id}">${esc(label)}</button>`;
   const sourceLink = (url, label) => `<a class="source-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
@@ -52,7 +34,7 @@
   const range = $('year-range');
   const yearJump = $('year-jump');
   const tracks = $('time-tracks');
-  const filters = {$query:$('catalogue-search'),$era:$('era-filter'),$evidence:$('evidence-filter'),$region:$('origin-filter'),$year:$('year-filter')};
+  const filters = {$query:$('catalogue-search'),$era:$('era-filter'),$region:$('origin-filter')};
   const preferred = {
     1427:'key-to-arithmetic',1455:'gutenberg-bible',1494:'summa-de-arithmetica',1614:'napier-s-logarithms',1642:'pascaline',1837:'analytical-engine',1843:'lovelace-s-note-g',1941:'z3',1944:'colossus',1946:'eniac',1947:'the-transistor',1948:'manchester-baby',1964:'ibm-system-360',1969:'arpanet',1970:'relational-model',1971:'intel-4004',1974:'sql',1977:'apple-ii',1979:'visicalc',1984:'macintosh',1990:'worldwideweb-browser',1991:'the-first-website',1995:'javascript',2006:'aws-ec2',2014:'kubernetes',2017:'transformer',2022:'chatgpt',2024:'model-context-protocol'
   };
@@ -86,7 +68,7 @@
   }
   const regions = [...new Set(ordered.map(item => item.region))].sort((a,b) => a.localeCompare(b));
   const regionOption = region => `<option value="${esc(region)}">${esc(region)}</option>`;
-  eraTabs.innerHTML = eras.map(era => `<button type="button" class="era-tab" data-year="${era.jump}" data-era-tab="${era.id}"><span class="era-swatch" style="--swatch:${era.color}" aria-hidden="true"></span>${era.short}</button>`).join('');
+  eraTabs.innerHTML = eras.map(era => `<button type="button" class="era-tab" data-year="${era.jump}" data-era-tab="${era.id}">${era.short}</button>`).join('');
   const fullAxis = [1400,1500,1642,1843,1947,1960,1977,1990,2006,2017,2025];
   const fullPriority = [1947,1642,1990,2006,1843,1977,1500,1960,2017];
   const entriesPerYear = new Map();
@@ -149,8 +131,6 @@
     const recorded = ordered.filter(item => item.year === year);
     const chosenYear = recorded.length ? year : yearList.findLast(value => value < year) ?? yearList[0];
     const featured = byId.get(preferred[year]) ?? recorded.find(item => item.evidence === 'verified') ?? recorded[0] ?? byId.get(preferred[chosenYear]) ?? ordered.find(item => item.year === chosenYear);
-    document.documentElement.dataset.era = era.id;
-    applyPeriodColor();
     document.querySelector('meta[name=theme-color]').content = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
     if (syncRange) range.value = sliderPosition(year);
     range.setAttribute('aria-valuetext', String(year));
@@ -160,17 +140,11 @@
     $('atlas-era').textContent = era.name;
     globe.setYear(year,featured.id);
     if (document.activeElement !== yearJump) yearJump.value = year;
-    $('year-filter-label').textContent = `Through ${year}`;
     eraTabs.querySelectorAll('button').forEach(element => element.setAttribute('aria-pressed', String(element.dataset.eraTab === era.id)));
     $('previous').disabled = year <= yearList[0];
     $('next').disabled = year >= yearList.at(-1);
-    $('time-feature').innerHTML = `<article class="event-card"><p class="event-meta"><span>${featured.year} / ${esc(featured.type.toUpperCase())}</span>${badge(featured.evidence)}</p><h3 class="event-title">${esc(featured.title)}</h3><p>${esc(featured.detail)}</p><p class="card-meta">${esc(featured.location)}</p>${openButton(featured,'Open historical dossier')}${recorded.length ? '' : `<p class="source-info">${year < chosenYear ? 'First archive milestone after' : 'Latest recorded milestone before'} ${year}</p>`}</article>`;
-    const summaries = types.map(type => {
-      const items = recorded.filter(item => item.type === type);
-      return `<div class="track-row"><span>${type}</span><div>${items.length ? items.slice(0,3).map(item => openButton(item)).join(' · ') + (items.length > 3 ? ` · <button class="text-btn" data-year-entry="${type}">See all ${items.length}</button>` : '') : '—'}</div></div>`;
-    });
-    tracks.innerHTML = `<div class="tracks"><h3>RECORDED IN ${year}</h3>${summaries.join('')}</div>`;
-    if (filters.$year.checked) renderArchive();
+    const shown = recorded.length ? recorded : [featured];
+    tracks.innerHTML = `<b>${shown[0].year}</b>${shown.slice(0,5).map(item => openButton(item)).join('')}${shown.length > 5 ? `<button type="button" class="text-btn" data-year-entry="All entries">See all ${shown.length}</button>` : ''}`;
   }
   function stepMilestone(direction) {
     const nextYear = direction < 0 ? yearList.findLast(value => value < year) : yearList.find(value => value > year);
@@ -223,7 +197,6 @@
   });
   function applyTheme(mode) {
     document.documentElement.dataset.mode = mode;
-    applyPeriodColor();
     const button = $('theme-switch');
     const label = mode === 'light' ? 'Switch to dark mode' : 'Switch to light mode';
     button.textContent = mode === 'light' ? '☾' : '☼';
@@ -233,8 +206,8 @@
     const color = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();
     document.querySelector('meta[name=theme-color]').content = color;
   }
-  let theme = 'dark';
-  try { if (localStorage.getItem('computing-atlas-theme') === 'light') theme = 'light'; } catch {}
+  let theme = 'light';
+  try { if (localStorage.getItem('computing-atlas-theme') === 'dark') theme = 'dark'; } catch {}
   applyTheme(theme);
   $('theme-switch').onclick = () => {
     theme = theme === 'light' ? 'dark' : 'light';
@@ -246,7 +219,7 @@
   const searchText = new Map(ordered.map(item => [item.id,normalize([item.title,item.maker,item.year,item.type,item.detail,item.kind,item.location,item.region,...item.tags].join(' '))]));
   const words = value => normalize(value).trim().split(/\s+/).filter(Boolean);
   const match = (item, terms) => terms.every(term => searchText.get(item.id).includes(term));
-  const archiveCard = item => `<button type="button" class="archive-card" data-entry="${item.id}"><span class="card-meta">${item.year} · ${item.type}</span><strong>${esc(item.title)}</strong><span class="maker">${esc(item.location)}</span>${badge(item.evidence)}</button>`;
+  const archiveCard = item => `<button type="button" class="archive-row" data-entry="${item.id}"><span>${item.year}</span><strong>${esc(item.title)}</strong><span>${esc(item.region === 'Distributed' ? 'Several countries' : item.region)}</span></button>`;
   const tabButtons = (values, group, current) => values.map(value => `<button type="button" data-${group}="${esc(value)}" aria-pressed="${value === current}">${esc(value)}</button>`).join('');
   $('category-tabs').innerHTML = tabButtons(['All entries',...types],'category',category);
   const archiveGrid = $('archive-grid');
@@ -254,9 +227,8 @@
     const terms = words(filters.$query.value);
     const results = ordered.filter(item => (category === 'All entries' || item.type === category)
       && (filters.$era.value === 'all' || eraFor(item.year).id === filters.$era.value)
-      && (filters.$evidence.value === 'all' || item.evidence === filters.$evidence.value)
       && inArea(item) && (filters.$region.value === 'all' || item.region === filters.$region.value)
-      && (!filters.$year.checked || item.year <= year) && (exactYear === null || item.year === exactYear) && match(item,terms));
+      && (exactYear === null || item.year === exactYear) && match(item,terms));
     $('category-tabs').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.category === category)));
     $('results-count').textContent = results.length ? `Showing ${Math.min(visible,results.length)} of ${results.length} entries${area.regions ? ` · ${area.name}` : ''}` : '0 entries';
     archiveGrid.innerHTML = results.slice(0,visible).map(archiveCard).join('') || '<p class="empty">No matches. Try a broader place, year or keyword.</p>';
@@ -276,23 +248,14 @@
     exactYear = null;
     filters.$query.value = '';
     filters.$era.value = 'all';
-    filters.$evidence.value = 'all';
     filters.$region.value = 'all';
-    filters.$year.checked = false;
   }
-  const geography = new Map(regions.map(region => [region,ordered.filter(item => item.region === region && item.type !== 'Updates')]));
-  const showRegions = () => { $('geography-grid').innerHTML = [...geography].filter(([,items]) => items.some(item => inArea(item))).sort((a,b) => {
-    if (a[0] === 'Unresolved') return 1;
-    if (b[0] === 'Unresolved') return -1;
-    return b[1].length - a[1].length || a[0].localeCompare(b[0]);
-  }).map(([region,items]) => `<button type="button" class="archive-card geo-card" data-region="${esc(region)}"><span class="card-meta">${items.length} ${items.length === 1 ? 'dossier' : 'dossiers'}</span><strong>${esc(region === 'Distributed' ? 'International and distributed' : region === 'Unresolved' ? 'Origins under research' : region)}</strong><span class="maker">${items.slice(0,3).map(item => esc(item.title)).join(' · ')}</span></button>`).join(''); };
   const areaBars = document.querySelectorAll('[data-areas]');
   for (const bar of areaBars) bar.innerHTML = areas.map(place => `<button type="button" data-area="${place.id}"><span aria-hidden="true">${place.icon}</span> ${place.name} <small>${ordered.filter(item => item.type !== 'Updates' && inArea(item,place)).length}</small></button>`).join('');
   function setArea(id) {
     area = areas.find(place => place.id === id);
     for (const bar of areaBars) bar.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.area === id)));
     globe.setArea(area.regions ? inArea : null,area.center);
-    showRegions();
   }
 
   const dossier = $('dossier-dialog');
@@ -429,7 +392,15 @@
     <p>Trails are editorial paths through related techniques. The 100 software choices include applications, operating systems and developer tools. Product updates cover selected releases.</p>
     <p>For cross-checking early machines and key claims, consult ${sourceLink('https://www.computerhistory.org/timeline/computers/','Computer History Museum')}, ${sourceLink('https://www.ibm.com/history/relational-database','IBM’s relational database history')}, and ${sourceLink('https://arxiv.org/abs/1706.03762','the original Transformer paper')}. Map-first exploration and changing palettes draw inspiration from ${sourceLink('https://palimpsest.world/','Palimpsest')}. Both projections show present-day coastlines from Natural Earth and approximate pins for geocoded origins. The regional index also includes records with broad or distributed locations.</p>`;
   $('open-method').onclick = () => $('method-dialog').showModal();
-  $('trails-grid').innerHTML = trails.map(trail => `<article class="trail-card"><h3>${esc(trail.title)}</h3><p>${esc(trail.intro)}</p><ol>${trail.ids.map(id => byId.has(id) ? `<li>${openButton(byId.get(id))}</li>` : '').join('')}</ol></article>`).join('');
+  $('trails-grid').innerHTML = trails.map((trail,index) => `<button type="button" data-trail="${index}">${esc(trail.title)}<span aria-hidden="true">→</span></button>`).join('');
+  $('trails-grid').onclick = event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    setArea('all');
+    $('trail-picker').value = button.dataset.trail;
+    showTrailStop(0);
+    $('geography').scrollIntoView({block:'start'});
+  };
   $('trail-picker').insertAdjacentHTML('beforeend',trails.map((trail,index) => `<option value="${index}">${esc(trail.title)}</option>`).join(''));
   let trailIndex = 0;
   function showTrailStop(index) {
@@ -450,23 +421,7 @@
   $('trail-picker').onchange = () => showTrailStop(0);
   $('trail-back').onclick = () => showTrailStop(trailIndex-1);
   $('trail-next').onclick = () => showTrailStop(trailIndex+1);
-  $('facts-grid').innerHTML = facts.map(fact => `<details class="fact"><summary>${esc(fact.title)}</summary><p class="card-meta">${esc(fact.verdict)}</p><p>${esc(fact.text)}</p>${openButton(byId.get(fact.id),'Related dossier')} ${fact.url ? sourceLink(fact.url,'Source') : ''}</details>`).join('');
-
-  const machineDefinitions = {
-    'Automatic and programmable':['z3','The Z3 executed instructions automatically using relays and a program supplied on punched film. Relays move mechanically to open or close electrical contacts.'],
-    'Special-purpose electronic':['colossus','Colossus used electronic valves for speed and was configurable for a specific task. The Atanasoff–Berry Computer also used electronics for a specialized numerical task, with a different approach to programmability.'],
-    'General-purpose electronic':['eniac','ENIAC could be reconfigured to solve different types of numerical problems. Programs initially depended on manually set switches and cable connections.'],
-    'Electronic stored program':['manchester-baby','Manchester Baby read program instructions from electronic memory. Changing the stored data could change which instructions the machine executed. EDSAC later made this idea practical for Cambridge researchers.']
-  };
-  function showMachine(definition) {
-    const [id,detail] = machineDefinitions[definition];
-    const item = byId.get(id);
-    $('first-tabs').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.machine === definition)));
-    $('first-detail').innerHTML = `<strong>${item.title} · ${item.year}</strong><p>${detail}</p>${openButton(item,'Read the historical dossier')}`;
-  }
-  $('first-tabs').innerHTML = tabButtons(Object.keys(machineDefinitions),'machine','Automatic and programmable');
-  $('first-tabs').onclick = event => { if (event.target.dataset.machine) showMachine(event.target.dataset.machine); };
-  showMachine('Automatic and programmable');
+  $('facts-grid').innerHTML = facts.map(fact => `<details class="fact"><summary>${esc(fact.title)}</summary><p><b>${esc(fact.verdict)}</b></p><p>${esc(fact.text)}</p>${openButton(byId.get(fact.id),'Related dossier')} ${fact.url ? sourceLink(fact.url,'Source') : ''}</details>`).join('');
 
   renderTime(yearFromUrl >= minYear && yearFromUrl <= maxYear ? yearFromUrl : year);
   setArea('all');
