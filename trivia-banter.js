@@ -17,7 +17,21 @@ window.AbTriviaBanter = {
     'Yes. I’ve cancelled the search party for your brain.',
     'Correct. Try to look humble about it.',
     'Right! That’s going straight to your head, isn’t it?',
-    'Good answer. Who’s whispering to you?'
+    'Good answer. Who’s whispering to you?',
+    'Correct. I had low expectations and you still surprised me.',
+    'Right. Even your browser history is shocked.',
+    'Correct! Quick, quit now while people still think you’re clever.',
+    'Yes. Your two brain cells finally held hands.',
+    'Right answer. I’ll alert the museum of rare events.',
+    'Correct. And to think your Wi-Fi is the weakest signal in the room.',
+    'Well done. That’s one more than anyone predicted.',
+    'Right. Don’t strain anything celebrating.',
+    'Correct. You hid that brain really well.',
+    'Yes! Screenshot this. It may not happen again.',
+    'Right. This is awkward, I’d already written you off.',
+    'Correct. A stunning return to average.',
+    'Right! Your group project teammates would never believe this.',
+    'Correct. Who knew there was something behind that loading screen?'
   ],
   wrong: [
     'Bold choice. Wrong, but bold.',
@@ -35,7 +49,25 @@ window.AbTriviaBanter = {
     'Nope. I’m not angry, just buffering.',
     'A random number generator would like a word.',
     'Wrong, with the energy of someone who skips the manual.',
-    'Ah, the “I’ll just press something” method.'
+    'Ah, the “I’ll just press something” method.',
+    'Wrong. Your brain has performed an illegal operation and will close.',
+    'That answer should come with an apology.',
+    'I’ve met toasters with sharper instincts.',
+    'Wrong. Are you running on dial-up in there?',
+    'Your brain called. It’s still buffering.',
+    'That was so wrong, autocorrect gave up.',
+    'Wrong. Somewhere, your old teacher just felt a chill.',
+    'If confidence were knowledge, you’d be Wikipedia.',
+    'Wrong. Even the free trial of your brain has expired.',
+    'I’d explain it, but I left my crayons at home.',
+    'That’s not an answer, that’s a cry for help.',
+    'Wrong. You have the memory of a goldfish with amnesia.',
+    'Impressive. It takes real talent to be that wrong.',
+    'Wrong. Please return your internet licence at the door.',
+    'Your guess was bold, brave and completely useless.',
+    'Wrong. I’ve seen captchas you would fail honestly.',
+    'Was that your final answer, or did you sneeze?',
+    'Wrong. Low battery, or is this full power?'
   ],
   timeout: [
     'Take your time. Oh wait, you did.',
@@ -43,32 +75,56 @@ window.AbTriviaBanter = {
     'Connection timed out. So did you.',
     'Were you reading the terms and conditions?',
     'I’ve seen software updates finish sooner.',
-    'Silence. A brave strategy.'
+    'Silence. A brave strategy.',
+    'Time’s up. I’ve watched paint dry with more urgency.',
+    'Are you still there, or did your brain go into sleep mode?',
+    'The question has aged. So have I.',
+    'You were outrun by a progress bar.'
   ],
   streak: [
     'A streak! Who are you, and what have you done with the other player?',
     'Still right? Fine. I’m starting to respect you. Slightly.',
     'On fire. Please don’t touch the server.',
-    'Okay, show-off. The rest of us are trying to feel smart too.'
+    'Okay, show-off. The rest of us are trying to feel smart too.',
+    'A streak? Check the player for doping.',
+    'Okay, calm down. It’s trivia, not a Nobel Prize.',
+    'Right again. Your social life must be thrilling.'
   ],
   lastLife: [
     'One life left. No pressure. Well, some pressure.',
     'Last life. Now would be a great time to know things.',
     'One heart left. Have you considered being right?',
-    'Final life. I’ve started drafting your error message.'
+    'Final life. I’ve started drafting your error message.',
+    'One life left. Even cats are judging you.',
+    'Last life. I’d say “trust your gut”, but look where that got us.',
+    'One life left. Shall I call someone?'
   ],
   out: [
     'Fatal error: player ran out of brain cells.',
     'Game over. Have you considered a nice hobby, like staring at walls?',
     'You have crashed. Would you like to send a report to your ego?',
-    'And that’s a blue screen. Thanks for playing.'
+    'And that’s a blue screen. Thanks for playing.',
+    'Game over. Your brain has been uninstalled successfully.',
+    'You’re out. Please recycle yourself responsibly.',
+    'Crashed. Not even tech support can help with this one.'
   ],
   win: [
     'A Transformer! Attention really was all you needed.',
     'You won. I’ve run out of sarcasm. Please hold.',
     'Fully evolved. Remember us when you’re hallucinating facts.',
-    'Transformer unlocked. Now go and be insufferable at parties.'
+    'Transformer unlocked. Now go and be insufferable at parties.',
+    'You won. I hate it, but you won.',
+    'A Transformer! All that power, and you’ll use it to win arguments online.',
+    'You did it. Nobody is more surprised than me.'
   ],
+  result: {
+    perfect: ['Not one mistake. Go outside. Please.','Flawless. Either you’re a genius or you need a hobby. Possibly both.','A perfect run. I’m reporting you to the fun police.'],
+    won: ['You won, with a few scratches on your dignity.','Victory! It wasn’t pretty, but neither is most code that works.','You made it. Your wrong answers will be used against you later.'],
+    close: ['So close. Like a file copy that fails at 99%.','Nearly there. “Nearly” looks great on a CV, I hear.','You almost had it. Almost is the saddest word in computing.'],
+    poor: ['You evolved a little. So does mould.','A modest performance. I’m being very kind with “modest”.','Well, you finished. That’s the nicest true thing I can say.'],
+    zero: ['Zero progress. You’ve been outperformed by a light switch.','Still a transistor: either off, or slightly less off.','Nothing. Not one. A coin would be embarrassed for you.'],
+    tie: ['A tie. Twice the players, half the glory.','Equal scores. You deserve each other.','A draw. Nobody wins, and I get to laugh at both of you.']
+  },
   genres: {
     machines: {right:['Correct. Were you there when they built it?','Right! You have the knowledge of a very old mainframe.'],wrong:['Even the punched cards are embarrassed.','That machine had 5 MB of storage and still remembers more than you.']},
     code: {right:['Compiled on the first try. Deeply suspicious.','Correct. No Stack Overflow tab open? Sure.'],wrong:['Syntax error: line 1, your answer.','It works on your machine, I suppose.']},

@@ -14,4 +14,6 @@ Coastlines use public-domain data from [Natural Earth](https://www.naturalearthd
 
 ## Add trivia questions
 
-Questions live in `trivia-questions.js`, grouped by genre. Each one lists a source (a dossier id from `catalog.js`, or `w:Article_name` for Wikipedia), the question, the options with the correct answer first, and a short explanation. Give each genre at least ten, because one game can use nine plus a skip. The Time machine genre builds its questions from catalogue entries that have a source. The game rules are in `trivia.js`. The sarcastic remarks after each answer are in `trivia-banter.js`.
+Add one line to a genre in `trivia-bank.js`. The notes at the top of that file show the format for each kind of question: multiple choice, true or false, number slider, typed answer, put in order and match the pairs. The last part of each line is the source, either a Wikipedia article name or `@` and a dossier id from `catalog.js`.
+
+`trivia-questions.js` holds the genre names and the first ten questions of each genre. Time machine also builds questions from catalogue entries that have a source. The sarcastic remarks are in `trivia-banter.js`. The rules are in `trivia.js`: five points for a right answer, minus one for a wrong answer or running out of time, and nothing for a skip.

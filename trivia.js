@@ -6,7 +6,8 @@
   const byId = new Map(dataset.map(item => [item.id,item]));
   const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
   const $ = selector => root.querySelector(selector);
-  const SECONDS = 20, LIVES = 3, YEAR_MARGIN = 5;
+  const LIVES = 3, RIGHT = 5, WRONG = -1;
+  const SECONDS = {choice:20,binary:15,number:30,type:35,order:45,match:50};
   const SURPRISE = {id:'surprise',icon:'🎲',name:'Surprise me',tagline:'A bit of everything'};
 
   // Pixel characters: # main colour, + outline, o face.
@@ -37,42 +38,94 @@
   };
   const load = (key,fallback) => { try { return {...fallback,...JSON.parse(localStorage.getItem(key))}; } catch { return {...fallback}; } };
   const save = (key,value) => { try { localStorage.setItem(key,JSON.stringify(value)); } catch {} };
-  const best = load('computing-atlas-trivia-best',{});
+  const best = load('computing-atlas-trivia-scores',{});
+  // For every genre: question key -> 1 once answered correctly, 0 if only seen.
+  const progress = load('computing-atlas-trivia-progress',{});
+  const keyOf = text => { let hash = 7; for (const char of text) hash = (hash*31+char.codePointAt(0))>>>0; return hash.toString(36); };
+  const signed = value => value < 0 ? `−${-value}` : String(value);
+  const plural = (value,word) => `${signed(value)} ${word}${Math.abs(value) === 1 ? '' : 's'}`;
   const settings = load('computing-atlas-trivia-settings',{players:1,timer:true,sound:false});
 
   // ---------- questions ----------
+  const inOrder = list => list.join(' → ');
+  const scramble = list => { let mixed; do mixed = shuffle(list); while (list.length > 1 && mixed.every((item,i) => item === list[i])); return mixed; };
+  const finish = question => ({emoji:'',...question,key:question.key ?? keyOf(`${question.emoji ?? ''}${question.prompt}|${question.correct}`)});
+  const binary = (truth,prompt,why,source,genre) => finish({kind:'binary',swipe:true,prompt,why,source,genre,options:['False','True'],correct:truth ? 'True' : 'False'});
+  const splitEmoji = text => { const [first,...rest] = text.split(' '); return /[a-z0-9]/i.test(first) ? ['',text] : [first,rest.join(' ')]; };
+
+  // Questions written as arrays in trivia-questions.js.
   function unpack([source,prompt,options,why], genre) {
     const [emoji,text] = Array.isArray(prompt) ? prompt : ['',prompt];
-    const binary = options.includes('True');
-    return {source,emoji,prompt:text,why,genre,binary,correct:options[0],options:binary ? ['True','False'] : shuffle(options)};
+    if (options.includes('True')) return binary(options[0] === 'True',text,why,source,genre);
+    return finish({kind:'choice',source,emoji,prompt:text,why,genre,correct:options[0],options:shuffle(options)});
+  }
+  // Questions written as lines in trivia-bank.js.
+  function parseLine(line, genre) {
+    const type = /^([TF#?>=]): /.exec(line)?.[1];
+    const parts = (type ? line.slice(3) : line).split('|').map(part => part.trim());
+    const last = parts.pop();
+    const source = last.startsWith('@') ? last.slice(1) : `w:${last}`;
+    if (genre.id === 'time') return finish({kind:'number',genre,source,prompt:`In which year? ${parts[0]}`,value:Number(parts[1]),min:1940,max:2025,margin:4,unit:'',correct:parts[1],why:`${parts[0]} in ${parts[1]}.`});
+    const why = parts.pop();
+    if (type === 'T' || type === 'F') return binary(type === 'T',parts[0],why,source,genre);
+    const [emoji,prompt] = genre.id === 'emoji' ? splitEmoji(parts[0]) : ['',parts[0]];
+    const base = {genre,source,why,emoji,prompt};
+    if (type === '#') {
+      const [value,min,max,margin] = parts.slice(1,5).map(Number), unit = parts[5];
+      return finish({...base,kind:'number',value,min,max,margin,unit,correct:`${min >= 1900 && !unit ? value : value.toLocaleString('en-US')}${unit ? ` ${unit}` : ''}`});
+    }
+    if (type === '?') { const answers = parts[1].split('/'); return finish({...base,kind:'type',answers,correct:answers[0]}); }
+    if (type === '>') return finish({...base,kind:'order',items:parts.slice(1),options:scramble(parts.slice(1)),correct:inOrder(parts.slice(1))});
+    if (type === '=') {
+      const pairs = parts.slice(1).map(pair => pair.split(' ~ '));
+      return finish({...base,kind:'match',pairs,options:scramble(pairs.map(pair => pair[1])),correct:pairs.map(pair => pair.join(' – ')).join(', ')});
+    }
+    return finish({...base,kind:'choice',correct:parts[1],options:shuffle(parts.slice(1))});
   }
   // These records are dated by a paper or disclosure that came after the system itself.
   const datedLate = new Set(['borg','google-s-search-cluster','google-dapper','bigtable','tensor-processing-unit','mapreduce']);
   const dated = dataset.filter(item => item.evidence !== 'research' && !['Updates','Organizations'].includes(item.type) && !datedLate.has(item.id));
+  // Time machine also builds fresh questions from sourced records in the archive.
   function timeQuestions(genre) {
-    const used = new Set();
     const questions = [];
-    for (const item of shuffle(dated)) {
-      if (questions.length >= 20) break;
-      if (used.has(item.id)) continue;
-      if (questions.length%2 === 0) {
-        if (item.year < 1940) continue;
-        questions.push({year:item.year,source:item.id,genre,prompt:`When did this happen? ${item.title}`,hint:item.kind,why:`${item.title}: ${item.year} (${item.kind}).`,correct:String(item.year),options:[]});
-      } else {
-        const other = shuffle(dated).find(entry => !used.has(entry.id) && Math.abs(entry.year-item.year) >= 4 && Math.abs(entry.year-item.year) <= 30);
-        if (!other) continue;
-        used.add(other.id);
+    for (let round = 0; round < 4; round++) {
+      const [item] = shuffle(dated);
+      const other = shuffle(dated).find(entry => Math.abs(entry.year-item.year) >= 4 && Math.abs(entry.year-item.year) <= 30);
+      if (other) {
         const [first,second] = item.year < other.year ? [item,other] : [other,item];
-        questions.push({source:first.id,genre,prompt:'Which came first?',binary:true,correct:first.title,options:shuffle([first.title,second.title]),why:`${first.title}: ${first.year} (${first.kind}). ${second.title}: ${second.year} (${second.kind}).`});
+        questions.push(finish({kind:'binary',genre,source:first.id,prompt:'Which came first?',key:'',correct:first.title,options:shuffle([first.title,second.title]),why:`${first.title}: ${first.year} (${first.kind}). ${second.title}: ${second.year} (${second.kind}).`}));
       }
-      used.add(item.id);
+      const picked = [];
+      for (const entry of shuffle(dated)) if (picked.length < 4 && picked.every(old => Math.abs(old.year-entry.year) >= 4)) picked.push(entry);
+      picked.sort((a,b) => a.year-b.year);
+      const names = picked.map(entry => entry.title);
+      questions.push(finish({kind:'order',genre,source:picked[0].id,prompt:'Put these in order, oldest first',key:'',items:names,options:scramble(names),correct:inOrder(names),why:picked.map(entry => `${entry.title}: ${entry.year}`).join('. ')+'.'}));
     }
     return questions;
   }
-  const questionsFor = genre => shuffle(genre.generated ? timeQuestions(genre) : genre.questions.map(item => unpack(item,genre)));
+  const banks = new Map(genres.map(genre => [genre,[...(genre.questions ?? []).map(item => () => unpack(item,genre)),...(window.AbTriviaBank?.[genre.id] ?? '').trim().split('\n').filter(Boolean).map(line => () => parseLine(line,genre))]]));
+  const total = genre => banks.get(genre).length;
+  const mastered = genre => Math.min(total(genre),Object.values(progress[genre.id] ?? {}).filter(Boolean).length);
+  // New questions come first, then ones you missed, then ones you know.
+  function questionsFor(genre) {
+    const seen = progress[genre.id] ?? {};
+    const rank = question => seen[question.key] ?? -1;
+    return shuffle(banks.get(genre).map(make => make())).sort((a,b) => rank(a)-rank(b));
+  }
+  // Mix the ways of answering, so the same kind rarely comes twice in a row.
+  function mix(questions) {
+    const rest = [...questions], mixed = [];
+    while (rest.length) {
+      const next = rest.findIndex(question => question.kind !== mixed.at(-1)?.kind);
+      mixed.push(...rest.splice(Math.max(next,0),1));
+    }
+    return mixed;
+  }
   function buildDeck(genre) {
-    const others = shuffle(genres.filter(item => item !== genre).flatMap(questionsFor));
-    return genre === SURPRISE ? others : [...questionsFor(genre),...others];
+    if (genre === SURPRISE) return mix(shuffle(genres.flatMap(item => questionsFor(item).slice(0,4))));
+    const own = questionsFor(genre);
+    const opening = genre.id === 'time' ? [...own.slice(0,8),...timeQuestions(genre)] : own.slice(0,24);
+    return [...mix(shuffle(opening)),...own.slice(genre.id === 'time' ? 8 : 24)];
   }
   const sourceButton = question => question.source.startsWith('w:')
     ? `<a class="source-link" href="https://en.wikipedia.org/wiki/${esc(question.source.slice(2))}" target="_blank" rel="noopener noreferrer">Read more on Wikipedia</a>`
@@ -95,6 +148,12 @@
     if (timedOut) return say('timeout',banter.timeout);
     const special = banter.genres?.[genre]?.[kind];
     return special && Math.random() < .5 ? say(`${genre}-${kind}`,special) : say(kind,banter[kind]);
+  }
+
+  function roast(top, won, tied) {
+    const lines = banter.result ?? {};
+    const level = tied ? 'tie' : won ? top.log.every(Boolean) ? 'perfect' : 'won' : top.stage >= 4 ? 'close' : top.stage ? 'poor' : 'zero';
+    return say(`result-${level}`,lines[level]);
   }
 
   // ---------- sound ----------
@@ -125,14 +184,15 @@
   };
   function renderMenu() {
     game = null;
+    closePopup();
     const won = genres.filter(genre => best[genre.id]?.won).length;
     const card = genre => {
       const record = best[genre.id];
-      return `<button type="button" class="genre" data-genre="${genre.id}"><span class="genre-icon" aria-hidden="true">${genre.icon}</span><span><strong>${esc(genre.name)}</strong><small>${esc(genre.tagline)}</small></span>${record ? `<span class="genre-best">${record.won ? '<span role="img" aria-label="Won">🏆</span> ' : ''}${record.points.toLocaleString()}</span>` : ''}</button>`;
+      return `<button type="button" class="genre" data-genre="${genre.id}"><span class="genre-icon" aria-hidden="true">${genre.icon}</span><span><strong>${esc(genre.name)}</strong><small>${esc(genre.tagline)}</small>${genre === SURPRISE ? '' : `<span class="genre-progress"><i style="width:${100*mastered(genre)/total(genre)}%"></i></span><small>${mastered(genre)} of ${total(genre)} mastered</small>`}</span>${record ? `<span class="genre-best">${record.won ? '<span role="img" aria-label="Won">🏆</span> ' : ''}Best ${signed(record.points)}</span>` : ''}</button>`;
     };
     const toggle = (name,label,options) => `<div class="game-setting" role="group" aria-label="${label}"><span aria-hidden="true">${label}</span>${options.map(([value,text]) => `<button type="button" data-setting="${name}" data-value="${value}" aria-pressed="${String(settings[name]) === value}">${text}</button>`).join('')}</div>`;
     root.innerHTML = `<div class="game-intro"><div class="game-evolve" aria-hidden="true">${sprite(0)}<span>›</span>${sprite(3)}<span>›</span>${sprite(last,'px-live')}</div>
-        <p>You start as a transistor. Each right answer evolves you one step. Get seven right before you lose three lives, and you become a Transformer.</p></div>
+        <p>You start as a transistor. Each right answer evolves you one step. Get seven right before you lose three lives, and you become a Transformer. <b>+${RIGHT} for a right answer, −1 for a wrong one.</b></p></div>
       <div class="game-settings">${toggle('players','Players',[['1','1'],['2','2']])}${toggle('timer','Timer',[['true','On'],['false','Off']])}${toggle('sound','Sound',[['true','On'],['false','Off']])}</div>
       <h3 class="game-heading" tabindex="-1">Choose a genre <small>${won} of ${genres.length} won</small></h3>
       <div class="genre-grid">${genres.map(card).join('')}${card(SURPRISE)}</div>`;
@@ -141,48 +201,88 @@
   // ---------- play ----------
   function start(id) {
     const genre = id === SURPRISE.id ? SURPRISE : genres.find(item => item.id === id);
-    const players = Array.from({length:settings.players},(_,i) => ({name:settings.players > 1 ? `Player ${i+1}` : 'You',stage:0,lives:LIVES,points:0,streak:0,log:[],fifty:true,skip:true}));
-    game = {genre,players,turn:0,deck:buildDeck(genre),missed:[],question:null,left:0,open:false};
+    const players = Array.from({length:settings.players},(_,i) => ({name:settings.players > 1 ? `Player ${i+1}` : 'You',stage:0,lives:LIVES,points:0,streak:0,log:[],help:true,skip:true}));
+    game = {genre,players,turn:0,deck:buildDeck(genre),missed:[],question:null,left:0,total:1,open:false,picked:[],pairs:[],active:null};
     nextQuestion();
     focusQuestion();
   }
   const current = () => game.players[game.turn];
-  const multiplier = player => player.streak >= 5 ? 3 : player.streak >= 3 ? 2 : 1;
   const hearts = player => `<span class="hearts" role="img" aria-label="${player.lives} of ${LIVES} lives left">${'♥'.repeat(player.lives)}<i>${'♥'.repeat(LIVES-player.lives)}</i></span>`;
   function hud() {
-    return `<div class="game-hud">${game.players.map((player,i) => `<div class="game-player${i === game.turn ? ' active' : ''}${player.lives ? '' : ' out'}"><strong>${player.name}</strong>${hearts(player)}<span>${player.points.toLocaleString()} pts</span>${multiplier(player) > 1 ? `<span class="streak">×${multiplier(player)} streak</span>` : ''}</div>`).join('')}</div>`;
+    return `<div class="game-hud">${game.players.map((player,i) => `<div class="game-player${i === game.turn ? ' active' : ''}${player.lives ? '' : ' out'}"><strong>${player.name}</strong>${hearts(player)}<span class="game-points">${plural(player.points,'point')}</span>${player.streak > 1 ? `<span class="streak">🔥 ${player.streak} in a row</span>` : ''}</div>`).join('')}</div>`;
   }
   function track() {
     const player = current();
     return `<ol class="game-track" aria-label="Your progress">${stages.map(([name],i) => `<li class="${i < player.stage ? 'done' : i === player.stage ? 'now' : ''}"${i === player.stage ? ' aria-current="step"' : ''} title="${name}"><span class="sr-only">${name}</span></li>`).join('')}</ol>`;
   }
+  const KINDS = {choice:'Pick one',binary:'Pick one',number:'Slide to guess',type:'Type the answer',order:'Tap in order',match:'Match the pairs'};
+  const step = question => { const span = question.max-question.min; return span > 20000 ? 500 : span > 2000 ? 24 : 1; };
+  const showNumber = (question,value) => `${question.min >= 1900 && !question.unit ? value : Number(value).toLocaleString('en-US')}${question.unit ? ` ${question.unit}` : ''}`;
+  function answerArea(question) {
+    if (question.kind === 'number') {
+      const middle = question.min+Math.round((question.max-question.min)/2/step(question))*step(question);
+      return `<div class="game-year"><output id="game-year-out" for="game-year">${esc(showNumber(question,middle))}</output><input id="game-year" type="range" min="${question.min}" max="${question.max}" step="${step(question)}" value="${middle}" aria-label="Your guess"><div><span id="game-low">${esc(showNumber(question,question.min))}</span><span id="game-high">${esc(showNumber(question,question.max))}</span></div><button type="button" class="button primary" data-lock>Lock it in</button></div>`;
+    }
+    if (question.kind === 'type') return `<form class="game-type" id="game-type"><input id="game-typed" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="60" placeholder="Type your answer" aria-label="Your answer"><button type="submit" class="button primary">Check</button></form>`;
+    if (question.kind === 'order') return `<div class="game-options stack">${question.options.map((option,i) => `<button type="button" class="game-option" data-pick="${i}" aria-label="${esc(option)}"><b class="game-place" aria-hidden="true"></b><span>${esc(option)}</span></button>`).join('')}</div><div class="game-check"><button type="button" class="button primary" data-check disabled>Check order</button></div>`;
+    if (question.kind === 'match') return `<div class="game-match"><div>${question.pairs.map(([left],i) => `<button type="button" class="game-option" data-left="${i}"><span>${esc(left)}</span></button>`).join('')}</div><div>${question.options.map((right,i) => `<button type="button" class="game-option" data-right="${i}"><span>${esc(right)}</span></button>`).join('')}</div></div><div class="game-check"><button type="button" class="button primary" data-check disabled>Check pairs</button></div>`;
+    return `<div class="game-options${question.kind === 'binary' ? ' two' : ''}">${question.options.map((option,i) => `<button type="button" class="game-option" data-answer="${i}">${question.swipe ? `<b aria-hidden="true">${i ? '👍' : '👎'}</b>` : `<kbd aria-hidden="true">${i+1}</kbd>`}<span>${esc(option)}</span></button>`).join('')}</div>`;
+  }
+  function hintFor(question) {
+    if (question.kind === 'number') return question.margin ? `Get within ${showNumber({...question,min:0},question.margin)}${question.unit ? '' : question.margin === 1 ? ' year' : ' years'}.` : 'This one has to be exact.';
+    if (question.kind === 'order') return 'Tap them one by one. Tap again to undo.';
+    if (question.kind === 'match') return 'Tap one on the left, then its partner on the right.';
+    return question.swipe ? 'Tap an answer, or swipe this card: left for false, right for true.' : '';
+  }
   function nextQuestion() {
+    closePopup();
     if (!game.deck.length) game.deck = buildDeck(game.genre);
     const question = game.question = game.deck.shift();
     const player = current();
-    game.left = SECONDS;
-    game.open = true;
-    const isYear = question.year !== undefined;
-    const canFifty = player.fifty && !isYear && !question.binary;
+    Object.assign(game,{left:SECONDS[question.kind],total:SECONDS[question.kind],open:true,picked:[],pairs:[],active:null});
+    const hint = hintFor(question);
     root.innerHTML = `<div class="game-board"><div class="game-top"><span>${question.genre.icon} ${esc(question.genre.name)}</span><button type="button" class="text-btn" data-menu>Quit</button></div>
       <div id="game-hud">${hud()}</div><div id="game-track">${track()}</div>
-      <div class="game-stage"><div id="game-hero" class="game-hero">${sprite(player.stage,'px-live')}<span>${stages[player.stage][0]}</span></div>
-        <div><h3 id="game-question" tabindex="-1">${question.emoji ? `<span class="game-emoji">${question.emoji}</span>` : ''}${esc(question.prompt)}</h3>${question.hint ? `<p class="game-hint">${esc(question.hint)}. Get within ${YEAR_MARGIN} years.</p>` : ''}</div></div>
+      <div class="game-stage${question.swipe ? ' swipe' : ''}"><div id="game-hero" class="game-hero">${sprite(player.stage,'px-live')}<span>${stages[player.stage][0]}</span></div>
+        <div><span class="game-kind">${question.swipe ? 'True or false' : KINDS[question.kind]}</span><h3 id="game-question" tabindex="-1">${question.emoji ? `<span class="game-emoji">${question.emoji}</span>` : ''}${esc(question.prompt)}</h3>${hint ? `<p class="game-hint">${hint}</p>` : ''}</div></div>
       ${settings.timer ? '<div class="game-timer" aria-hidden="true"><span id="game-time"></span></div>' : ''}
-      ${isYear ? `<div class="game-year"><output id="game-year-out" for="game-year">1985</output><input id="game-year" type="range" min="1940" max="2025" value="1985" aria-label="Your guess for the year"><div><span>1940</span><span>2025</span></div><button type="button" class="button primary" data-lock>Lock in 1985</button></div>`
-        : `<div class="game-options${question.binary ? ' two' : ''}">${question.options.map((option,i) => `<button type="button" class="game-option" data-answer="${i}"><kbd aria-hidden="true">${i+1}</kbd><span>${esc(option)}</span></button>`).join('')}</div>`}
-      <div class="game-lifelines"><button type="button" class="node" data-fifty${canFifty ? '' : ' disabled'}>50:50</button><button type="button" class="node" data-skip${player.skip ? '' : ' disabled'}>Skip</button></div>
-      <div id="game-feedback" class="game-feedback" aria-live="polite"></div></div>`;
+      ${answerArea(question)}
+      <div class="game-lifelines"><button type="button" class="node" data-help${player.help && question.kind !== 'binary' ? '' : ' disabled'}>${question.kind === 'choice' ? '50:50' : 'Hint'}</button><button type="button" class="node" data-skip${player.skip ? '' : ' disabled'}>Skip</button></div><p id="game-clue" class="game-hint" aria-live="polite"></p></div>`;
+    if (question.swipe) enableSwipe($('.game-stage'));
     tick();
   }
+  // Drag the question card left for false, right for true.
+  function enableSwipe(card) {
+    let from = null, moved = 0;
+    card.addEventListener('pointerdown',event => { if (game.open) { from = event.clientX; moved = 0; } });
+    card.addEventListener('pointermove',event => {
+      if (from === null || !game.open) return;
+      moved = event.clientX-from;
+      if (Math.abs(moved) > 8 && !card.hasPointerCapture(event.pointerId)) card.setPointerCapture(event.pointerId);
+      card.style.transform = `translateX(${moved}px) rotate(${moved/28}deg)`;
+      card.dataset.lean = moved > 70 ? 'True' : moved < -70 ? 'False' : '';
+    });
+    const release = event => {
+      if (from === null) return;
+      from = null;
+      card.style.transform = '';
+      const choice = event.type === 'pointerup' ? card.dataset.lean : '';
+      card.dataset.lean = '';
+      if (choice) settle(game.question.correct === choice,choice);
+    };
+    card.addEventListener('pointerup',release);
+    card.addEventListener('pointercancel',release);
+  }
   function focusQuestion() {
-    $('#game-question')?.focus({preventScroll:true});
+    const typed = $('#game-typed');
+    if (typed && matchMedia('(hover:hover)').matches) typed.focus({preventScroll:true});
+    else $('#game-question')?.focus({preventScroll:true});
     toView();
   }
   function tick() {
     const bar = $('#game-time');
     if (!bar) return;
-    bar.style.width = `${100*game.left/SECONDS}%`;
+    bar.style.width = `${100*game.left/game.total}%`;
     bar.classList.toggle('low',game.left <= 5);
   }
   setInterval(() => {
@@ -194,46 +294,80 @@
     if (game.left === 0) settle(false,null);
   },100);
 
+  // choice is what the player answered, as text, or null when time ran out.
   function settle(right, choice) {
     if (!game.open) return;
     game.open = false;
     const player = current(), {question} = game;
-    let gained = 0;
+    const gained = right ? RIGHT : WRONG;
+    player.points += gained;
     if (right) {
       player.streak++;
-      gained = (100+(settings.timer ? Math.round(game.left*5) : 0))*multiplier(player);
-      player.points += gained;
       player.stage++;
       play(player.stage === last ? [523,659,784,1047,1319] : [523,784]);
     } else {
       player.streak = 0;
       player.lives--;
-      game.missed.push(question);
+      game.missed.push({...question,choice});
       play([196,147],.14);
+      navigator.vibrate?.(80);
     }
     player.log.push(right);
-    root.querySelectorAll('.game-option').forEach((button,i) => {
-      button.disabled = true;
-      const mark = question.options[i] === question.correct ? 'right' : i === choice ? 'wrong' : '';
-      if (!mark) return;
-      button.classList.add(mark);
-      button.insertAdjacentHTML('beforeend',`<b>${mark === 'right' ? '✓<span class="sr-only"> Correct answer</span>' : '✕<span class="sr-only"> Your answer</span>'}</b>`);
+    if (question.key) {
+      const seen = progress[question.genre.id] ??= {};
+      seen[question.key] = right || seen[question.key] ? 1 : 0;
+      save('computing-atlas-trivia-progress',progress);
+    }
+    const mark = (button,good) => {
+      button.classList.add(good ? 'right' : 'wrong');
+      button.insertAdjacentHTML('beforeend',`<b>${good ? '✓<span class="sr-only"> Correct</span>' : '✕<span class="sr-only"> Wrong</span>'}</b>`);
+    };
+    root.querySelectorAll('[data-answer]').forEach((button,i) => {
+      if (question.options[i] === question.correct) mark(button,true);
+      else if (question.options[i] === choice) mark(button,false);
     });
-    root.querySelectorAll('.game-lifelines button,#game-year,[data-lock]').forEach(control => { control.disabled = true; });
+    root.querySelectorAll('[data-pick]').forEach((button,i) => mark(button,game.picked.indexOf(i) === question.items.indexOf(question.options[i])));
+    root.querySelectorAll('[data-left]').forEach((button,i) => mark(button,question.options[game.pairs[i]] === question.pairs[i][1]));
+    root.querySelectorAll('.game-option,.game-lifelines button,#game-year,[data-lock],[data-check],.game-type input,.game-type button').forEach(control => { control.disabled = true; });
     $('#game-hud').innerHTML = hud();
     $('#game-track').innerHTML = track();
-    const hero = $('#game-hero');
-    hero.innerHTML = `${sprite(player.stage,right ? 'px-evolve' : 'px-hurt')}<span>${stages[player.stage][0]}</span>${right ? burst() : ''}`;
+    $('.game-board').classList.add(right ? 'cheer' : 'shake');
+    $('#game-hero').innerHTML = `${sprite(player.stage,right ? 'px-evolve' : 'px-hurt')}<span>${stages[player.stage][0]}</span><b class="game-float" aria-hidden="true">${right ? '+' : ''}${signed(gained)}</b>`;
+    openPopup(right,choice,player,gained);
+  }
+
+  // ---------- the message after each answer ----------
+  const popup = document.createElement('dialog');
+  popup.id = 'game-popup';
+  popup.setAttribute('aria-labelledby','game-verdict');
+  document.body.append(popup);
+  function closePopup() { if (popup.open) popup.close(); }
+  function openPopup(right, choice, player, gained) {
+    const {question} = game;
     const finished = player.stage === last || game.players.every(item => !item.lives);
     const others = game.players.filter(item => item !== player && item.lives);
     const label = finished ? 'See result' : others.length ? `Pass to ${others[0].name}` : 'Next question';
-    const verdict = right ? `+${gained} points. You evolved into a ${stages[player.stage][0]}!` : `${choice === null ? 'Time’s up. ' : ''}${question.binary && question.options.includes('True') ? `It’s ${question.correct.toLowerCase()}.` : `Answer: ${question.correct}.`}`;
+    const long = ['order','match'].includes(question.kind);
+    const list = items => `<ol class="game-answer-list">${items.map(item => `<li>${esc(item)}</li>`).join('')}</ol>`;
+    const answer = question.kind === 'order' ? list(question.items) : question.kind === 'match' ? list(question.pairs.map(pair => pair.join(' – '))) : `<strong>${esc(question.correct)}</strong>`;
     const quip = remark(right,player,choice === null);
-    $('#game-feedback').innerHTML = `${quip ? `<div class="game-quip ${right ? 'good' : 'bad'}">${sprite(player.stage)}<p>${esc(quip)}</p></div>` : ''}<p><strong>${esc(verdict)}</strong> ${esc(question.why)}</p><div class="game-actions"><button type="button" class="button primary" data-next="${finished ? 'end' : ''}">${label}</button>${sourceButton(question)}</div>`;
-    const next = $('[data-next]');
-    next.focus({preventScroll:true});
-    next.scrollIntoView({block:'nearest'});
+    popup.className = right ? 'good' : 'bad';
+    popup.innerHTML = `<div class="popup-head"><div class="popup-hero">${sprite(player.stage,right ? 'px-evolve' : 'px-hurt')}${right ? burst() : ''}</div><div><h3 id="game-verdict" tabindex="-1">${right ? 'Correct!' : choice === null ? 'Time’s up!' : 'Wrong answer!'}</h3><span class="popup-score">${right ? '+' : ''}${plural(gained,'point')}</span></div></div>
+      ${quip ? `<p class="popup-quip">${esc(quip)}</p>` : ''}
+      ${right ? `<p class="popup-note">You evolved into a <strong>${stages[player.stage][0]}</strong>.</p>` : `<dl class="popup-answer">${choice && !long ? `<div class="yours"><dt>You said</dt><dd>${esc(choice)}</dd></div>` : ''}<div class="correct"><dt>${question.kind === 'order' ? 'Right order' : question.kind === 'match' ? 'Right pairs' : 'Right answer'}</dt><dd>${answer}</dd></div></dl>`}
+      <p class="popup-why">${right && question.kind === 'number' ? `It’s ${esc(question.correct)}. ` : ''}${esc(question.why)}</p>
+      <div class="game-actions"><button type="button" class="button primary" data-next="${finished ? 'end' : ''}">${label}</button>${sourceButton(question)}</div>
+      ${right || finished ? '' : `<p class="popup-note">${player.lives} ${player.lives === 1 ? 'life' : 'lives'} left</p>`}`;
+    popup.showModal();
+    popup.querySelector('[data-next]').focus({preventScroll:true});
   }
+  popup.addEventListener('cancel',event => { event.preventDefault(); popup.querySelector('[data-next]')?.click(); });
+  popup.addEventListener('click',event => {
+    const next = event.target.closest('[data-next]');
+    if (!next) return;
+    closePopup();
+    if (next.dataset.next) renderResult(); else advance();
+  });
   const burst = () => `<i class="burst" aria-hidden="true">${Array.from({length:14},(_,i) => `<i style="--a:${i*360/14}deg;--d:${34+(i%3)*13}px"></i>`).join('')}</i>`;
   function advance() {
     if (game.players.length > 1) {
@@ -246,25 +380,27 @@
 
   // ---------- result ----------
   function renderResult() {
+    closePopup();
     const {players,genre,missed} = game;
     const ranked = [...players].sort((a,b) => b.stage-a.stage || b.points-a.points);
     const top = ranked[0], won = top.stage === last;
     const tied = players.length > 1 && ranked[0].stage === ranked[1].stage && ranked[0].points === ranked[1].points;
     if (players.length === 1) {
       const old = best[genre.id];
-      best[genre.id] = {points:Math.max(old?.points ?? 0,top.points),won:Boolean(old?.won || won)};
-      save('computing-atlas-trivia-best',best);
+      best[genre.id] = {points:Math.max(old?.points ?? -Infinity,top.points),won:Boolean(old?.won || won)};
+      save('computing-atlas-trivia-scores',best);
     }
     const title = players.length > 1 ? tied ? 'It’s a tie!' : `${top.name} wins!` : won ? 'You became a Transformer!' : top.stage ? `You made it to ${stages[top.stage][0]}` : 'Still a transistor';
     const others = shuffle(genres.filter(item => item !== genre && !best[item.id]?.won));
     const suggestion = others[0] ?? SURPRISE;
     const retry = genre !== SURPRISE && players.length === 1 && !won;
-    game.share = `${title.replace('You became','I became').replace('You made','I made').replace('Still a','I’m still a')}\n${genre.icon} ${genre.name}\n${players.map(player => `${players.length > 1 ? `${player.name}: ` : ''}${player.log.map(ok => ok ? '🟩' : '🟥').join('')} ${player.points.toLocaleString()} pts`).join('\n')}`;
+    game.share = `${title.replace('You became','I became').replace('You made','I made').replace('Still a','I’m still a')}\n${genre.icon} ${genre.name}\n${players.map(player => `${players.length > 1 ? `${player.name}: ` : ''}${player.log.map(ok => ok ? '🟩' : '🟥').join('')} ${plural(player.points,'point')}`).join('\n')}`;
     root.innerHTML = `<div class="game-board game-result"><div class="game-hero big">${sprite(top.stage,won ? 'px-evolve' : 'px-live')}${won ? burst() : ''}</div>
       <h3 tabindex="-1">${title}</h3>
-      ${players.map(player => `<p class="game-score">${players.length > 1 ? `<strong>${player.name}</strong> · ${stages[player.stage][0]} · ` : ''}${player.points.toLocaleString()} points · ${player.log.filter(Boolean).length} of ${player.log.length} right</p>`).join('')}
+      <p class="popup-quip result-roast">${esc(roast(top,won,tied))}</p>
+      ${players.map(player => `<p class="game-score">${players.length > 1 ? `<strong>${player.name}</strong> · ${stages[player.stage][0]} · ` : ''}${plural(player.points,'point')} · ${player.log.filter(Boolean).length} of ${player.log.length} right</p>`).join('')}
       <div class="game-actions"><button type="button" class="button primary" data-genre="${retry ? genre.id : suggestion.id}">${retry ? 'Try again' : `Play ${esc(suggestion.name)}`}</button><button type="button" class="button outlined" data-menu>All genres</button><button type="button" class="button outlined" data-share>Share result</button></div><p id="game-share" class="game-hint" aria-live="polite"></p>
-      ${missed.length ? `<details class="game-missed"><summary>Review what was missed (${missed.length})</summary><ul>${missed.map(question => `<li><strong>${question.emoji ? `${question.emoji} ` : ''}${esc(question.prompt)}</strong><span>${esc(question.correct)}. ${esc(question.why)}</span></li>`).join('')}</ul></details>` : ''}
+      ${missed.length ? `<details class="game-missed"><summary>Review what was missed (${missed.length})</summary><ul>${missed.map(question => `<li><strong>${question.emoji ? `${question.emoji} ` : ''}${esc(question.prompt)}</strong>${question.choice && !['order','match'].includes(question.kind) ? `<span class="missed-yours">You said: ${esc(question.choice)}</span>` : ''}<span>Right answer: ${esc(question.correct)}. ${esc(question.why)}</span></li>`).join('')}</ul></details>` : ''}
       ${genre.reddit ? `<p class="game-hint">More on this topic: <a class="source-link" href="https://www.reddit.com/r/${genre.reddit}/" target="_blank" rel="noopener noreferrer">r/${genre.reddit} on Reddit</a></p>` : ''}</div>`;
     root.querySelector('h3').focus({preventScroll:true});
     toView();
@@ -283,6 +419,64 @@
     }
   }
 
+  // ---------- ordering, matching, typing and hints ----------
+  function pick(option) {
+    const {picked,question} = game, at = picked.indexOf(option);
+    if (at >= 0) picked.splice(at,1); else picked.push(option);
+    root.querySelectorAll('[data-pick]').forEach((button,i) => {
+      const place = picked.indexOf(i);
+      button.classList.toggle('chosen',place >= 0);
+      button.querySelector('.game-place').textContent = place >= 0 ? place+1 : '';
+      button.setAttribute('aria-label',`${question.options[i]}${place >= 0 ? `, number ${place+1}` : ''}`);
+    });
+    $('[data-check]').disabled = picked.length < question.options.length;
+    play([330+60*picked.length],.05);
+  }
+  function pair(side, index) {
+    const {pairs,question} = game;
+    if (game.active && game.active.side !== side) {
+      const left = side === 'left' ? index : game.active.index, right = side === 'right' ? index : game.active.index;
+      pairs.forEach((value,i) => { if (value === right) pairs[i] = undefined; });
+      pairs[left] = right;
+      game.active = null;
+      play([523],.05);
+    } else game.active = game.active?.index === index ? null : {side,index};
+    const paint = (button,number,active) => {
+      button.classList.toggle('active',active);
+      if (number === undefined) delete button.dataset.pair; else button.dataset.pair = number;
+      button.setAttribute('aria-pressed',String(active || number !== undefined));
+    };
+    root.querySelectorAll('[data-left]').forEach((button,i) => paint(button,pairs[i] === undefined ? undefined : i+1,game.active?.side === 'left' && game.active.index === i));
+    root.querySelectorAll('[data-right]').forEach((button,i) => { const left = pairs.indexOf(i); paint(button,left < 0 ? undefined : left+1,game.active?.side === 'right' && game.active.index === i); });
+    $('[data-check]').disabled = question.pairs.some((_,i) => pairs[i] === undefined);
+  }
+  const plain = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/^(the|a|an)\s+/,'').replace(/[\s.,'’"!-]+/g,'');
+  // Forgives one slip in longer words, but never in numbers.
+  function sameAnswer(typed, answer) {
+    const a = plain(typed), b = plain(answer);
+    if (a === b) return true;
+    if (b.length < 5 || /\d/.test(b) || Math.abs(a.length-b.length) > 1) return false;
+    let i = 0;
+    while (i < a.length && a[i] === b[i]) i++;
+    if (a.slice(i+1) === b.slice(i+1) || a.slice(i+1) === b.slice(i) || a.slice(i) === b.slice(i+1)) return true;
+    return a.length === b.length && a[i] === b[i+1] && a[i+1] === b[i] && a.slice(i+2) === b.slice(i+2);
+  }
+  function help() {
+    const {question} = game, clue = $('#game-clue');
+    if (question.kind === 'choice') {
+      const wrong = [...root.querySelectorAll('[data-answer]')].filter((_,i) => question.options[i] !== question.correct);
+      shuffle(wrong).slice(0,2).forEach(item => { item.disabled = true; item.classList.add('gone'); });
+    } else if (question.kind === 'number') {
+      const quarter = (question.max-question.min)/4, size = step(question), snap = value => question.min+Math.round((value-question.min)/size)*size;
+      const low = Math.max(question.min,snap(question.value-quarter*(.5+Math.random()))), high = Math.min(question.max,snap(low+quarter*2));
+      clue.textContent = `It’s between ${showNumber(question,low)} and ${showNumber(question,Math.max(high,question.value))}.`;
+    } else if (question.kind === 'type') {
+      const [answer] = question.answers;
+      clue.textContent = answer.length > 1 ? `It starts with “${answer[0]}” and has ${answer.length} characters.` : 'It’s a single character.';
+    } else if (question.kind === 'order') clue.textContent = `“${question.items[0]}” goes first.`;
+    else clue.textContent = `“${question.pairs[0][0]}” goes with “${question.pairs[0][1]}”.`;
+  }
+
   // ---------- input ----------
   root.addEventListener('click',event => {
     const button = event.target.closest('button');
@@ -296,25 +490,34 @@
       if (data.setting === 'sound') play([523,784]);
     } else if ('menu' in data) { renderMenu(); $('.game-heading').focus({preventScroll:true}); toView(); }
     else if ('share' in data) share();
-    else if ('next' in data) { if (data.next) renderResult(); else advance(); }
-    else if (data.answer !== undefined) settle(game.question.options[data.answer] === game.question.correct,Number(data.answer));
+    else if (data.answer !== undefined) settle(game.question.options[data.answer] === game.question.correct,game.question.options[data.answer]);
     else if ('lock' in data) {
-      const guess = Number($('#game-year').value);
-      settle(Math.abs(guess-game.question.year) <= YEAR_MARGIN,guess);
-    } else if ('fifty' in data) {
-      current().fifty = false;
+      const guess = Number($('#game-year').value), {question} = game;
+      settle(Math.abs(guess-question.value) <= question.margin,showNumber(question,guess));
+    } else if (data.pick !== undefined) pick(Number(data.pick));
+    else if (data.left !== undefined || data.right !== undefined) pair(data.left !== undefined ? 'left' : 'right',Number(data.left ?? data.right));
+    else if ('check' in data) {
+      const {question,picked,pairs} = game;
+      if (question.kind === 'order') settle(picked.every((option,i) => question.options[option] === question.items[i]),inOrder(picked.map(option => question.options[option])));
+      else settle(question.pairs.every(([,right],i) => question.options[pairs[i]] === right),'pairs');
+    } else if ('help' in data) {
+      current().help = false;
       button.disabled = true;
-      const wrong = [...root.querySelectorAll('.game-option')].filter((_,i) => game.question.options[i] !== game.question.correct);
-      shuffle(wrong).slice(0,2).forEach(item => { item.disabled = true; item.classList.add('gone'); });
+      help();
     } else if ('skip' in data) { current().skip = false; nextQuestion(); focusQuestion(); }
+  });
+  root.addEventListener('submit',event => {
+    event.preventDefault();
+    const typed = $('#game-typed').value.trim();
+    if (!typed) { $('#game-typed').focus(); return; }
+    settle(game.question.answers.some(answer => sameAnswer(typed,answer)),typed);
   });
   root.addEventListener('input',event => {
     if (event.target.id !== 'game-year') return;
-    $('#game-year-out').textContent = event.target.value;
-    $('[data-lock]').textContent = `Lock in ${event.target.value}`;
+    $('#game-year-out').textContent = showNumber(game.question,event.target.value);
   });
   root.addEventListener('keydown',event => {
-    if (game?.open && /^[1-4]$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey) root.querySelectorAll('.game-option')[event.key-1]?.click();
+    if (game?.open && event.target.tagName !== 'INPUT' && /^[1-4]$/.test(event.key) && !event.ctrlKey && !event.metaKey && !event.altKey) root.querySelectorAll('.game-option')[event.key-1]?.click();
   });
   renderMenu();
 })();
