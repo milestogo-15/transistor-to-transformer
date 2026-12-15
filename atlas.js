@@ -144,7 +144,6 @@
     range.setAttribute('aria-valuetext', String(year));
     $('year-float').textContent = year;
     range.parentElement.style.setProperty('--position', `${percent(year)}%`);
-    $('era-label').textContent = era.name.toUpperCase();
     $('atlas-year').textContent = year;
     $('atlas-era').textContent = era.name;
     globe.setYear(year,featured.id);
@@ -163,7 +162,12 @@
   }
   function stepMilestone(direction) {
     const nextYear = direction < 0 ? yearList.findLast(value => value < year) : yearList.find(value => value > year);
-    if (nextYear !== undefined) renderTime(nextYear);
+    if (nextYear !== undefined) chooseTimelineYear(nextYear);
+  }
+  function chooseTimelineYear(nextYear) {
+    renderTime(nextYear);
+    globe.focusTimeline();
+    $('globe-stage').scrollIntoView({block:'start'});
   }
   $('next').onclick = () => stepMilestone(1);
   $('previous').onclick = () => stepMilestone(-1);
@@ -194,16 +198,16 @@
     chapter.scrollIntoView({block:'start'});
   }
   range.addEventListener('input', () => renderTime(sliderYear(Number(range.value)), false));
-  range.addEventListener('change', () => renderTime(year));
+  range.addEventListener('change', () => chooseTimelineYear(year));
   range.addEventListener('keydown', event => {
     const steps = {ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10};
     if (!(event.key in steps)) return;
     event.preventDefault();
-    renderTime(year + steps[event.key]);
+    chooseTimelineYear(year + steps[event.key]);
   });
   $('year-form').addEventListener('submit', event => {
     event.preventDefault();
-    renderTime(Number(yearJump.value));
+    chooseTimelineYear(Number(yearJump.value));
   });
   function applyTheme(mode) {
     document.documentElement.dataset.mode = mode;
@@ -343,7 +347,8 @@
   function followHash() {
     if (location.hash.startsWith('#entry/')) showDossier(location.hash.slice(7),true);
     else if (dossier.open) dossier.close();
-    document.querySelectorAll('nav a').forEach(link => link.classList.toggle('nav-current',link.hash === location.hash || (link.hash === '#timeline' && !location.hash)));
+    const atlasSections = ['', '#top', '#geography', '#timeline'];
+    document.querySelectorAll('nav a').forEach(link => link.classList.toggle('nav-current',link.hash === location.hash || (link.hash === '#geography' && atlasSections.includes(location.hash))));
   }
   window.addEventListener('hashchange',followHash);
   function renderSearch() {
@@ -372,7 +377,7 @@
     const action = button.dataset;
     if (action.close) $(action.close).close();
     if (action.entry) showDossier(action.entry);
-    if (action.year) renderTime(Number(action.year));
+    if (action.year) chooseTimelineYear(Number(action.year));
     if (action.category) { category = action.category; exactYear = null; refreshArchive(); }
     if (action.showYear) {
       avoidRestore = true;
@@ -406,11 +411,13 @@
   function showTrailStop(index) {
     const chosen = $('trail-picker').value;
     $('trail-nav').hidden = chosen === '';
-    if (chosen === '') return;
+    $('trail-note').hidden = chosen === '';
+    if (chosen === '') { globe.setTrail([]); return; }
     const stops = trails[Number(chosen)].ids.map(id => byId.get(id)).filter(Boolean);
     trailIndex = Math.min(stops.length-1,Math.max(0,index));
     const stop = stops[trailIndex];
     renderTime(stop.year);
+    globe.setTrail(stops.map(entry => entry.id));
     globe.focusEntry(stop.id);
     $('trail-position').innerHTML = `Stop ${trailIndex+1} of ${stops.length} · ${openButton(stop)}`;
     $('trail-back').disabled = trailIndex === 0;

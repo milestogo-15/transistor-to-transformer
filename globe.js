@@ -31,7 +31,21 @@
     ['Los Angeles',34.05,-118.24,/Los Angeles/],['Irvine',33.68,-117.83,/Irvine/]
   ];
   const clamp = (value, min, max) => Math.max(min, Math.min(max, value));
+  const wrapLongitude = value => ((value+180)%360+360)%360-180;
   const radians = Math.PI / 180;
+  function arcPoints(from,to) {
+    const unit = ({lat,lon}) => [Math.cos(lat*radians)*Math.cos(lon*radians),Math.cos(lat*radians)*Math.sin(lon*radians),Math.sin(lat*radians)];
+    const a = unit(from), b = unit(to);
+    const angle = Math.acos(clamp(a.reduce((sum,part,index) => sum+part*b[index],0),-1,1));
+    if (angle < .0001 || Math.PI-angle < .0001) return [];
+    const steps = Math.max(8,Math.ceil(angle*24));
+    return Array.from({length:steps+1},(_,index) => {
+      const weightA = Math.sin(angle*(1-index/steps));
+      const weightB = Math.sin(angle*index/steps);
+      const [x,y,z] = a.map((part,axis) => part*weightA+b[axis]*weightB);
+      return {lon:Math.atan2(y,x)/radians,lat:Math.atan2(z,Math.hypot(x,y))/radians};
+    });
+  }
   const rgb = text => text.trim().match(/[a-f\d]{2}/gi).map(part => Number.parseInt(part,16));
   const mix = (a,b,amount) => a.map((part,i) => Math.round(part + (b[i]-part)*amount));
   const escape = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
@@ -70,6 +84,7 @@
     const placeSelect = ac('globe-place');
     const scope = ac('globe-scope');
     const type = ac('globe-type');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
     const mask = drawLandMask();
     const places = locate.map(([name,lat,lon,matcher],key) => ({name,lat,lon,matcher,key,entries:[]}));
     for (const entry of entries) {
@@ -82,10 +97,14 @@
     let camera = {...home};
     let projection = 'globe';
     let selected = null, activeYear, featuredId, customPlace = false;
+    let selectedEntryId, flight, releaseMotion;
+    let trailStops = new Map();
+    let trailArcs = [];
     let currentPoints = [];
     let pendingFrame = false;
     let renderPalette;
     let width = 1, height = 1, viewWidth = 1, viewHeight = 1;
+    let floatingStory = false;
     const gestures = new Map();
 
     function refreshPalette() {
@@ -98,7 +117,7 @@
         land:light ? mix(surface,accent,.16) : mix(surface,accent,.26),
         coast:mix(surface,accent,light ? .63 : .60),
         lines:mix(surface,accent,light ? .32 : .29),
-        glow:mix(surface,accent,.72),light
+        glow:mix(surface,accent,.72),accent,light
       };
     }
     function filterPoints() {
@@ -109,6 +128,7 @@
         const featured = currentPoints.find(point => point.results.some(entry => entry.id === featuredId));
         selected = featured?.key ?? null;
         customPlace = false;
+        selectedEntryId = undefined;
       }
       const mapped = currentPoints.reduce((count,point) => count+point.results.length,0);
       const timeframe = scope.value === 'all' ? 'in all years' : scope.value === 'year' ? `in ${activeYear}` : `through ${activeYear}`;
@@ -116,24 +136,19 @@
       placeSelect.innerHTML = '<option value="">Choose a mapped place</option>'+currentPoints.slice().sort((a,b) => a.name.localeCompare(b.name)).map(point => `<option value="${point.key}">${point.name} (${point.results.length})</option>`).join('');
       pins.replaceChildren();
       for (const point of currentPoints) {
-        const [lead] = nearbyEntries(point);
         const pin = document.createElement('button');
         pin.type = 'button';
         pin.className = 'map-pin';
         pin.classList.toggle('map-historic',!point.results.some(entry => entry.year === activeYear));
-        pin.setAttribute('aria-label',`Explore ${point.name}: ${lead.title}, ${lead.year}, ${lead.maker}`);
-        const hint = document.createElement('span');
-        hint.className = 'pin-preview';
-        hint.setAttribute('aria-hidden','true');
-        hint.innerHTML = `<strong>${escape(point.name)} · ${lead.year}</strong><b>${escape(lead.title)}</b><small>${escape(lead.maker)}</small><em>Read below</em>`;
-        pin.append(hint);
         pin.onclick = () => {
-          select(point.key,false);
+          const [lead] = nearbyEntries(point);
+          select(point.key,false,lead.id);
           onDiscover(lead,point);
         };
         pins.append(pin);
         point.pin = pin;
       }
+      refreshPins();
       readout();
       schedule();
     }
@@ -142,34 +157,45 @@
         && (scope.value === 'all' || (scope.value === 'year' ? entry.year === activeYear : entry.year <= activeYear));
     }
     function nearbyEntries(point) {
-      return point.results.slice().sort((a,b) => Number(b.id === featuredId)-Number(a.id === featuredId)
+      const preferred = point.key === selected && selectedEntryId ? selectedEntryId : featuredId;
+      return point.results.slice().sort((a,b) => Number(b.id === preferred)-Number(a.id === preferred)
         || Math.abs(a.year-activeYear)-Math.abs(b.year-activeYear));
     }
     function readout() {
       const point = currentPoints.find(place => place.key === selected);
+      ac('globe-center').disabled = !point;
       placeSelect.value = point?.key ?? '';
       const nearby = point ? nearbyEntries(point) : [];
       const lead = nearby[0];
       ac('globe-readout').innerHTML = point
-        ? `<h4>${point.name}</h4><p class="card-meta">${point.results.length} ${point.results.length === 1 ? 'milestone' : 'milestones'}</p><div class="map-exhibit"><time class="card-meta">${lead.year}</time><strong>${escape(lead.title)}</strong><p class="map-maker">${escape(lead.maker)}</p><p>${escape(lead.detail)}</p><button class="text-btn" type="button" data-discovery="${escape(lead.id)}">Read the discovery below</button></div><ul>${nearby.slice(1).map(entry => `<li><time>${entry.year}</time><button type="button" class="text-btn" data-discovery="${escape(entry.id)}">${escape(entry.title)}</button></li>`).join('')}</ul>`
+        ? `<h3>${point.name}</h3><div class="map-exhibit"><time class="card-meta">${lead.year}</time><strong>${escape(lead.title)}</strong><p class="map-maker">${escape(lead.maker)}</p><p>${escape(lead.detail)}</p><button class="text-btn" type="button" data-discovery="${escape(lead.id)}">Read the discovery below</button></div>${nearby.length > 1 ? `<details class="nearby-discoveries"><summary>${nearby.length-1} more from this place</summary><ul>${nearby.slice(1).map(entry => `<li><time>${entry.year}</time><button type="button" class="text-btn" data-discovery="${escape(entry.id)}">${escape(entry.title)}</button></li>`).join('')}</ul></details>` : ''}`
         : currentPoints.length
           ? '<p class="source-info">Select a pin or choose a place to open its historical dossiers.</p>'
           : '<p class="source-info">There are no mapped milestones for these filters. Try a different year or category.</p>';
     }
-    function select(key, recenter) {
+    function refreshPins() {
+      for (const point of currentPoints) {
+        const [lead] = nearbyEntries(point);
+        point.pin.setAttribute('aria-label',`Explore ${point.name}: ${lead.title}, ${lead.year}, ${lead.maker}`);
+        point.pin.innerHTML = `<span class="pin-preview" aria-hidden="true"><strong>${escape(point.name)} · ${lead.year}</strong><b>${escape(lead.title)}</b><small>${escape(lead.maker)}</small><em>Read below</em></span>`;
+        if (trailStops.has(point.key)) point.pin.dataset.trail = trailStops.get(point.key);
+        else delete point.pin.dataset.trail;
+      }
+    }
+    function select(key, recenter, entryId) {
       selected = key;
       customPlace = key !== null;
+      selectedEntryId = entryId;
       const point = currentPoints.find(place => place.key === key);
-      if (recenter && point) {
-        camera.lon = point.lon;
-        camera.lat = point.lat;
-      }
+      if (recenter && point) flyTo(point);
       readout();
+      refreshPins();
       schedule();
     }
     function resize() {
       viewWidth = stage.clientWidth || 1;
       viewHeight = stage.clientHeight || 1;
+      floatingStory = getComputedStyle(document.querySelector('.globe-sidebar')).position === 'absolute';
       const rasterScale = Math.min(1.15, 700/viewWidth, 540/viewHeight);
       width = Math.max(1,Math.round(viewWidth * rasterScale));
       height = Math.max(1,Math.round(viewHeight * rasterScale));
@@ -183,20 +209,36 @@
         requestAnimationFrame(draw);
       }
     }
-    function draw() {
+    function framing() {
+      const flat = projection === 'flat';
+      const dockSpace = flat || !floatingStory ? 0 : Math.min(270,viewWidth*.25);
+      return {
+        x:(viewWidth-dockSpace)/2,
+        y:viewHeight/2,
+        sphere:Math.min(viewWidth-dockSpace,viewHeight)*.445*camera.zoom,
+        pxPerDegree:Math.min(viewWidth/350,viewHeight/170)*camera.zoom,
+        flat
+      };
+    }
+    function draw(now) {
       pendingFrame = false;
       if (!ctx || !renderPalette) return;
+      if (flight) {
+        const progress = clamp((now-flight.start)/flight.duration,0,1);
+        const eased = 1-Math.pow(1-progress,3);
+        camera.lon = wrapLongitude(flight.from.lon+flight.dx*eased);
+        camera.lat = flight.from.lat+(flight.lat-flight.from.lat)*eased;
+        if (progress === 1) flight = null;
+      }
       const {lon,lat,zoom} = camera;
       const sl = Math.sin(lon*radians), cl = Math.cos(lon*radians);
       const sf = Math.sin(lat*radians), cf = Math.cos(lat*radians);
-      const sphere = Math.min(viewWidth,viewHeight)*.455*zoom;
+      const {x:viewX,y:viewY,sphere,pxPerDegree,flat} = framing();
       const rx = sphere*width/viewWidth, ry = sphere*height/viewHeight;
-      const centerX = width/2, centerY = height/2;
+      const centerX = viewX*width/viewWidth, centerY = viewY*height/viewHeight;
       const image = ctx.createImageData(width,height);
       const target = image.data;
       const colors = renderPalette;
-      const flat = projection === 'flat';
-      const pxPerDegree = Math.min(viewWidth/350,viewHeight/170)*zoom*1.015;
       const flatLat = clamp(lat,-50,50);
       const xMin = flat ? 0 : Math.max(0,Math.floor(centerX-rx-1));
       const xMax = flat ? width-1 : Math.min(width-1,Math.ceil(centerX+rx+1));
@@ -239,7 +281,7 @@
         ctx.save();
         ctx.scale(width/viewWidth,height/viewHeight);
         ctx.beginPath();
-        ctx.arc(viewWidth/2,viewHeight/2,sphere,0,2*Math.PI);
+        ctx.arc(viewX,viewY,sphere,0,2*Math.PI);
         ctx.shadowColor = `rgb(${colors.glow.join(',')})`;
         ctx.shadowBlur = colors.light ? 6 : 15;
         ctx.strokeStyle = `rgb(${colors.glow.join(',')})`;
@@ -247,18 +289,44 @@
         ctx.stroke();
         ctx.restore();
       }
+      function project(point) {
+        const offset = wrapLongitude(point.lon-lon);
+        const delta = offset*radians;
+        const latitudeCosine = Math.cos(point.lat*radians);
+        const vertical = Math.sin(point.lat*radians);
+        return {
+          front:flat ? 1 : sf*vertical+cf*latitudeCosine*Math.cos(delta),
+          x:viewX+(flat ? pxPerDegree*offset : sphere*latitudeCosine*Math.sin(delta)),
+          y:viewY-(flat ? pxPerDegree*(point.lat-flatLat) : sphere*(cf*vertical-sf*latitudeCosine*Math.cos(delta)))
+        };
+      }
+      if (trailArcs.length) {
+        ctx.save();
+        ctx.scale(width/viewWidth,height/viewHeight);
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5,4]);
+        ctx.strokeStyle = `rgb(${colors.accent.join(',')})`;
+        for (const arc of trailArcs) {
+          ctx.beginPath();
+          let previous;
+          for (const coordinate of arc) {
+            const point = project(coordinate);
+            if (point.front < 0) { previous = undefined; continue; }
+            if (!previous || (flat && Math.abs(point.x-previous.x) > 180*pxPerDegree)) ctx.moveTo(point.x,point.y);
+            else ctx.lineTo(point.x,point.y);
+            previous = point;
+          }
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
       const prioritized = currentPoints.slice().sort((a,b) => Number(b.key===selected)-Number(a.key===selected)
+        || Number(trailStops.has(b.key))-Number(trailStops.has(a.key))
         || Number(b.results.some(item => item.year === activeYear))-Number(a.results.some(item => item.year === activeYear))
         || b.results.length-a.results.length);
       const occupied = [];
       for (const point of prioritized) {
-        const longitudeOffset = (point.lon-lon+540)%360-180;
-        const delta = longitudeOffset*radians;
-        const latitudeCosine = Math.cos(point.lat*radians);
-        const vertical = Math.sin(point.lat*radians);
-        const front = flat ? 1 : sf*vertical+cf*latitudeCosine*Math.cos(delta);
-        const x = viewWidth/2+(flat ? pxPerDegree*longitudeOffset : sphere*latitudeCosine*Math.sin(delta));
-        const y = viewHeight/2-(flat ? pxPerDegree*(point.lat-flatLat) : sphere*(cf*vertical-sf*latitudeCosine*Math.cos(delta)));
+        const {x,y,front} = project(point);
         const hidden = front < .16 || x < 13 || y < 13 || x > viewWidth-13 || y > viewHeight-13
           || occupied.some(position => Math.hypot(x-position.x,y-position.y) < 17);
         point.pin.hidden = hidden;
@@ -271,6 +339,8 @@
         point.pin.classList.toggle('pin-label-below',y < 74);
         point.pin.setAttribute('aria-pressed',String(point.key === selected));
       }
+      ac('globe-coordinates').textContent = `${Math.abs(lat).toFixed(0)}°${lat >= 0 ? 'N' : 'S'} · ${Math.abs(lon).toFixed(0)}°${lon >= 0 ? 'E' : 'W'} · ${zoom.toFixed(1)}×`;
+      if (flight) schedule();
     }
     function zoomBy(factor) {
       camera.zoom = clamp(camera.zoom*factor,.75,2.15);
@@ -279,16 +349,31 @@
       schedule();
     }
     function rotate(dx,dy) {
-      camera.lon = (camera.lon+dx+540)%360-180;
+      flight = null;
+      camera.lon = wrapLongitude(camera.lon+dx);
       camera.lat = clamp(camera.lat+dy,-80,80);
       schedule();
     }
+    function flyTo(point,duration=420) {
+      const dx = wrapLongitude(point.lon-camera.lon);
+      const lat = clamp(point.lat,-80,80);
+      if (motion.matches) {
+        rotate(dx,lat-camera.lat);
+        return;
+      }
+      flight = {from:{...camera},dx,lat,duration,start:performance.now()};
+      schedule();
+    }
     function reset() {
+      flight = null;
+      releaseMotion = null;
       camera = projection === 'flat' ? {lon:0,lat:0,zoom:1} : {...home};
       zoomBy(1);
     }
     stage.addEventListener('pointerdown',event => {
       if (event.target.closest('button') || event.button !== 0) return;
+      flight = null;
+      releaseMotion = null;
       stage.setPointerCapture(event.pointerId);
       gestures.set(event.pointerId,{x:event.clientX,y:event.clientY});
       stage.classList.add('dragging');
@@ -299,17 +384,45 @@
       const now = {x:event.clientX,y:event.clientY};
       gestures.set(event.pointerId,now);
       if (gestures.size === 2) {
+        releaseMotion = null;
         const second = [...gestures].find(([id]) => id !== event.pointerId)[1];
         const original = Math.hypot(second.x-before.x,second.y-before.y);
         if (original > 5) zoomBy(Math.hypot(second.x-now.x,second.y-now.y)/original);
       } else {
         const sensitivity = .38/camera.zoom;
-        rotate((before.x-now.x)*sensitivity,(now.y-before.y)*sensitivity);
+        const dx = (before.x-now.x)*sensitivity;
+        const dy = (now.y-before.y)*sensitivity;
+        releaseMotion = {dx,dy,time:performance.now()};
+        rotate(dx,dy);
       }
     });
     for (const kind of ['pointercancel','pointerup','lostpointercapture']) stage.addEventListener(kind,event => {
-      gestures.delete(event.pointerId);
-      if (!gestures.size) stage.classList.remove('dragging');
+      if (!gestures.delete(event.pointerId) || gestures.size) return;
+      stage.classList.remove('dragging');
+      if (kind === 'pointerup' && releaseMotion && performance.now()-releaseMotion.time < 70) {
+        flyTo({lon:camera.lon+clamp(releaseMotion.dx*2.3,-24,24),lat:camera.lat+clamp(releaseMotion.dy*2.3,-16,16)},200);
+      }
+      releaseMotion = null;
+    });
+    stage.addEventListener('dblclick',event => {
+      if (event.target.closest('button')) return;
+      const frame = framing();
+      const bounds = stage.getBoundingClientRect();
+      const x = event.clientX-bounds.left-frame.x;
+      const y = frame.y-(event.clientY-bounds.top);
+      if (frame.flat) {
+        flyTo({lon:camera.lon+x/frame.pxPerDegree,lat:clamp(camera.lat,-50,50)+y/frame.pxPerDegree});
+      } else {
+        const east = x/frame.sphere, north = y/frame.sphere;
+        const disk = 1-east*east-north*north;
+        if (disk <= 0) return;
+        const depth = Math.sqrt(disk);
+        const basis = camera.lat*radians;
+        flyTo({
+          lon:camera.lon+Math.atan2(east,depth*Math.cos(basis)-north*Math.sin(basis))/radians,
+          lat:Math.asin(clamp(north*Math.cos(basis)+depth*Math.sin(basis),-1,1))/radians
+        });
+      }
     });
     stage.addEventListener('wheel',event => {
       if (!event.ctrlKey && !event.metaKey) return;
@@ -325,13 +438,19 @@
     });
     ac('globe-plus').onclick = () => zoomBy(1.25);
     ac('globe-minus').onclick = () => zoomBy(.8);
+    ac('globe-west').onclick = () => flyTo({lon:camera.lon-28,lat:camera.lat});
+    ac('globe-east').onclick = () => flyTo({lon:camera.lon+28,lat:camera.lat});
+    ac('globe-center').onclick = () => {
+      const point = currentPoints.find(place => place.key === selected);
+      if (point) flyTo(point);
+    };
     ac('globe-reset').onclick = reset;
     ac('map-projection').onclick = event => {
       if (!event.target.dataset.projection || event.target.dataset.projection === projection) return;
       projection = event.target.dataset.projection;
       ac('map-projection').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.projection === projection)));
       stage.setAttribute('aria-label',projection === 'flat' ? 'Interactive flat map. Drag or use the arrow keys to pan.' : 'Interactive globe. Drag or use the arrow keys to rotate.');
-      ac('map-instruction').textContent = projection === 'flat' ? 'DRAG TO PAN' : 'DRAG TO ROTATE';
+      ac('map-instruction').textContent = projection === 'flat' ? 'Drag to pan · double-click to center' : 'Drag to rotate · double-click to center';
       reset();
     };
     scope.onchange = filterPoints;
@@ -355,9 +474,31 @@
         }
       },
       refreshTheme() { refreshPalette(); schedule(); },
+      focusTimeline() {
+        const preferred = currentPoints.find(place => place.results.some(entry => entry.id === featuredId && entry.year === activeYear));
+        if (preferred) {
+          select(preferred.key,true,featuredId);
+          return;
+        }
+        const candidates = currentPoints.flatMap(place => place.results.map(entry => ({place,entry})));
+        candidates.sort((a,b) => Math.abs(a.entry.year-activeYear)-Math.abs(b.entry.year-activeYear)
+          || a.entry.year-b.entry.year);
+        const nearest = candidates[0];
+        if (nearest) select(nearest.place.key,true,nearest.entry.id);
+      },
       focusEntry(id) {
         const point = currentPoints.find(place => place.results.some(entry => entry.id === id));
-        if (point) select(point.key,true);
+        if (point) select(point.key,true,id);
+      },
+      setTrail(ids) {
+        const route = ids.map(id => places.find(place => place.entries.some(entry => entry.id === id)));
+        trailStops = new Map();
+        route.forEach((place,index) => {
+          if (place && !trailStops.has(place.key)) trailStops.set(place.key,index+1);
+        });
+        trailArcs = route.slice(1).flatMap((place,index) => place && route[index] ? [arcPoints(route[index],place)] : []);
+        refreshPins();
+        schedule();
       }
     };
   }
