@@ -445,46 +445,289 @@
   showMachine('Automatic and programmable');
 
   /* Experiences */
-  const stages = {
-    'Browser':['Parses the URL, checks local caches, sends a request and renders the result. Downloaded scripts can request additional data.','the-first-website','javascript','css'],
-    'DNS':['A resolver finds an address for the hostname. Cached answers can avoid a fresh lookup.','dns','tcp-ip'],
-    'TLS / HTTP':['The client establishes an authenticated and encrypted connection, then exchanges HTTP requests and responses.','tls','http-3'],
-    'CDN / edge':['A nearby edge can serve cached files directly. Misses and personalized requests continue to an origin. An edge can also filter unwanted traffic.','content-delivery-networks','http-3'],
-    'Load balancer':['Routes traffic to healthy application instances and can stop using a failing instance. Health checks and capacity signals guide routing.','aws-ec2','kubernetes'],
-    'Application API':['Validates input, checks what the requesting identity is authorized to do, and calls application services. APIs may use REST, GraphQL or another contract.','rest','graphql','oauth-2-0'],
-    'Cache':['Stores reusable data under short-lived keys to reduce work. A cache miss typically triggers a database read or a service call.','redis','content-delivery-networks'],
-    'Database':['Executes indexed queries and transactions, such as reading a cart or committing an order. Replicas and backups serve different recovery needs.','relational-model','postgresql','cap-theorem'],
-    'Object storage':['Keeps blobs such as images or video segments outside a transactional database, commonly behind a CDN.','aws-s3','ibm-ramac'],
-    'Event queue':['Publishes an event so an independent worker can send a receipt, update search or recompute a feed without blocking the main response.','apache-kafka','aws-lambda'],
-    'Observability':['Logs, metrics and traces travel alongside the request path. Operators watch latency and failures, set service objectives and investigate incidents.','google-dapper','opentelemetry'],
-    'Retrieval':['Looks up potentially relevant documents for the current query. Results may be ranked and passed to the model as context.','retrieval-augmented-generation','relational-model'],
-    'Model inference':['An inference service schedules accelerator work and generates output tokens. Streaming can return tokens as they become available.','transformer','vllm-pagedattention','cuda'],
-    'Tool integration':['An authorized tool can fetch extra context or carry out work on the user’s behalf. The application decides which operations require confirmation.','model-context-protocol','oauth-2-0'],
-    'Deployment':['CI runs checks and builds an artifact. Rollouts can move traffic gradually while operators watch errors, capacity and policy. Configuration and secrets are managed at runtime.','git','terraform','docker','kubernetes']
-  };
   const scenarios = {
-    'Retail checkout':['Browser','DNS','TLS / HTTP','CDN / edge','Load balancer','Application API','Cache','Database','Event queue','Observability','Deployment'],
-    'Video streaming':['Browser','DNS','TLS / HTTP','CDN / edge','Load balancer','Application API','Object storage','Cache','Event queue','Observability','Deployment'],
-    'AI assistant':['Browser','DNS','TLS / HTTP','CDN / edge','Load balancer','Application API','Retrieval','Model inference','Tool integration','Observability','Deployment']
+    'Retail checkout': {
+      summary:'You click View order after checkout. Follow order #8421 until its status appears on screen.',
+      action:'View order', host:'shop.example.com', request:'GET /api/orders/8421',
+      payload:'{"id":8421,"status":"confirmed"}', result:'Order #8421 · Confirmed',
+      input:'The order ID and the session already on your device.',
+      ui:'The click handler shows a loading state and asks for order #8421. The API must check that the signed-in user can view it.',
+      edge:'The order status is personalized. The edge forwards this request to the origin using a route that bypasses the shared CDN cache.',
+      api:'The service validates the order ID, checks the session and verifies that the account can read this order. It passes the order ID to its data layer.',
+      bytes:'The database page containing the row for order #8421.',
+      physical:'Decoded text bytes for confirmed: 63 6F 6E 66 69 72 6D 65 64',
+      render:'The app parses the JSON and replaces the loading state with an order status. The browser lays out and paints the new text.',
+      service:['Cache','Database'], side:'Event queue'
+    },
+    'Video streaming': {
+      summary:'You click Play. Follow one media segment on an edge cache miss, from the player to storage and back.',
+      action:'Play', host:'video.example.com', request:'GET /media/film-12/seg-0042.m4s',
+      payload:'HTTP 200 · video/mp4 · compressed segment bytes', result:'Decoded video frames and audio',
+      input:'A viewer selects film #12 and presses Play.',
+      ui:'The player loads a manifest listing media segments. It requests the next segment of a supported quality and buffers incoming data.',
+      edge:'The edge looks up this segment by its cache key. A hit returns its bytes from the edge. In this walkthrough the segment is missing, so the edge requests it from the origin.',
+      api:'The origin checks any access rules for this media and maps the segment URL to an object key its media service can read.',
+      bytes:'The blocks holding the requested media segment.',
+      physical:'Example segment header bytes: 00 00 00 18 73 74 79 70',
+      render:'The player passes compressed bytes to audio and video decoders. The compositor presents the decoded frames on screen and the player sends audio samples to the audio device.',
+      service:['Object storage'], side:'Event queue'
+    },
+    'AI assistant': {
+      summary:'You click Send and follow a prompt to the model’s accelerator memory, then watch a reply stream back.',
+      action:'Send', host:'assistant.example.com', request:'POST /api/chat',
+      payload:'event: delta\ndata: {"text":"A transistor"}',
+      result:'A transistor…',
+      input:'The typed message “How does a transistor work?” and the current conversation.',
+      ui:'The click handler submits the message and adds an empty answer area. The app will fill it as partial text arrives.',
+      edge:'The edge routes the personalized streaming request to the service. The shared CDN cache can still serve public assets such as scripts.',
+      api:'The API checks the session and request limits, validates the message and sends the prompt to the model service. This example also includes document retrieval.',
+      bytes:'A block of model weights already in accelerator memory, plus intermediate values created during inference.',
+      physical:'Example weight encoding · FP16 value 0.5 → bit pattern 0x3800',
+      render:'The browser parses each streamed update and appends its text to the answer. The rendering engine lays out the changed text and paints it for the next frame.',
+      service:['Retrieval','Model inference'], side:'Tool integration'
+    }
   };
+  const stages = {
+    'UI click': {
+      description:example => `You press “${example.action}”. The page turns a human action into a request.`,
+      handoff:example => [example.input,example.ui,'The browser receives a request to fetch data from the service.'],
+      sample:example => example.request, history:['javascript','the-first-website']
+    },
+    Browser: {
+      description:() => 'The browser works out what to fetch and whether it can use anything it already has.',
+      handoff:example => [`An HTTPS request addressed to ${example.host}.`,'The browser parses the URL and checks for a reusable response or connection. The example needs a fresh connection, so it asks for an address.','The hostname goes to the browser or operating system’s DNS resolver. The HTTP method, path and payload stay with the request.'],
+      sample:example => `Hostname  ${example.host}\nRequest   ${example.request}`,
+      sources:[['WHATWG Fetch Standard','https://fetch.spec.whatwg.org/']], history:['the-first-website','javascript','css']
+    },
+    DNS: {
+      description:() => 'The Domain Name System turns the hostname into an IP address the browser can connect to.',
+      handoff:example => [`The hostname ${example.host}. The example asks for IPv4 (A) and IPv6 (AAAA) records.`,'The client checks for a cached answer. When needed, a recursive resolver follows referrals to the DNS server responsible for the name.','One or more candidate IP addresses. The browser can now open an HTTPS connection to a reachable address.'],
+      interaction:'dns', sources:[['IETF DNS specification','https://www.rfc-editor.org/rfc/rfc1034']], history:['dns','tcp-ip']
+    },
+    'TLS / HTTP': {
+      description:() => 'The browser connects to an address from DNS while keeping the original hostname for HTTPS.',
+      handoff:example => [`A candidate address and the name ${example.host}.`,'The browser checks the server certificate against the hostname and establishes encryption with TLS. It sends the HTTP request inside the protected connection.','The edge receives the method, path, headers and any body by reading the HTTP request after TLS termination.'],
+      sample:example => `Connect to 192.0.2.24:443 (example IPv4)\nHost: ${example.host}\n${example.request}`,
+      sources:[['TLS 1.3 specification','https://www.rfc-editor.org/rfc/rfc8446'],['HTTP semantics','https://www.rfc-editor.org/rfc/rfc9110']], history:['tls','http-3']
+    },
+    'CDN / edge': {
+      description:() => 'A network entry point near the viewer can handle connection security, traffic rules and cached content.',
+      handoff:example => [example.request,example.edge,'This example proceeds to the origin. A usable edge cache hit can return the response directly to the browser.'],
+      sample:example => example.action === 'Play' ? 'Edge cache: MISS → fetch media segment from origin' : 'Shared edge cache: bypass → forward personalized request',
+      history:['content-delivery-networks','http-3']
+    },
+    'Load balancer': {
+      description:() => 'The origin has multiple instances that can process requests.',
+      handoff:example => [`An origin-bound request for ${example.host}.`,'The router considers its upstreams and sends the request to an available instance. Health checks help it avoid instances that cannot serve traffic.','A selected service instance receives the request.'],
+      sample:() => 'Instance 01 · unhealthy\nInstance 02 · healthy → selected', history:['aws-ec2','kubernetes']
+    },
+    'Application API': {
+      description:() => 'Application code applies the service’s rules and decides which work to do.',
+      handoff:example => [example.request,example.api,`A call into the next service in this example: ${example.service[0].toLowerCase()}.`],
+      history:['rest','graphql','oauth-2-0']
+    },
+    Cache: {
+      description:() => 'An application cache can answer repeated reads quickly after access has been checked.',
+      handoff:() => ['A key for the previously authorized order.','The service checks for a fresh cached status. This example follows a miss, so the order service queries the database.','A database read for order #8421. On a hit, the cached status is available immediately.'],
+      sample:() => 'GET order:8421:status\n→ MISS', history:['redis','content-delivery-networks']
+    },
+    Database: {
+      description:() => 'The request narrows down to one row and one field.',
+      handoff:() => ['An order ID, an account ID and a query for the status field.','An index can locate the matching row. PostgreSQL stores table data in pages. The database can use a page in memory or request it from storage.','The value confirmed from the status field of the matching row.'],
+      sample:() => 'SELECT status FROM orders\nWHERE id = 8421 AND account_id = $1;\n→ confirmed',
+      sources:[['PostgreSQL page layout','https://www.postgresql.org/docs/current/storage-page-layout.html']], history:['relational-model','postgresql','cap-theorem']
+    },
+    'Object storage': {
+      description:() => 'The video segment is stored as an object, with a key that identifies its bytes.',
+      handoff:() => ['The object key film-12/seg-0042.m4s.','The storage service finds the object and reads the requested data. Depending on its caches, it can use memory or read from persistent storage.','Compressed bytes travel back through the edge. A cacheable response can be reused at the edge on later requests.'],
+      sample:() => 'Object key  film-12/seg-0042.m4s\nResult      compressed media bytes',
+      sources:[['Amazon S3 GetObject reference','https://docs.aws.amazon.com/AmazonS3/latest/API/API_GetObject.html']], history:['aws-s3','ibm-ramac']
+    },
+    Retrieval: {
+      description:() => 'Some assistants retrieve documents to give the model relevant context.',
+      handoff:() => ['The question “How does a transistor work?”','A retrieval service searches an index for relevant passages. The application can add excerpts to the text supplied to the model.','A prompt with the user’s question and optional document excerpts.'],
+      sample:() => 'Question: How does a transistor work?\nRetrieved passage: A transistor can act as a switch…',
+      history:['retrieval-augmented-generation','relational-model']
+    },
+    'Model inference': {
+      description:() => 'A trained model predicts tokens using the prompt, weights and intermediate state.',
+      handoff:() => ['The combined prompt, split into token IDs.','An accelerator reads blocks of model weights from memory and performs matrix operations. The model and decoding logic produce output tokens in sequence.','New tokens that the service decodes to text and can stream as updates.'],
+      sample:() => 'Prompt tokens → accelerator operations → new token → text update',
+      sources:[['CUDA programming guide','https://docs.nvidia.com/cuda/cuda-c-programming-guide/']], history:['transformer','vllm-pagedattention','cuda']
+    },
+    'Memory & device I/O': {
+      description:() => 'A logical record, media segment or model parameter becomes a set of bytes accessed by hardware.',
+      handoff:example => [example.bytes,'A processor can get bytes from on-chip caches or ask a memory controller for RAM. A storage read can use an SSD controller to fetch blocks and transfer them into RAM. Accelerators have their own memory hierarchy.','The responsible controller accesses memory or storage and makes the bytes available to the processor or accelerator.'],
+      sample:example => example.action === 'Send' ? 'Accelerator cache → HBM on a cache miss' : 'CPU cache → RAM; if requested data must be fetched from disk, SSD → RAM',
+      history:['virtual-memory','ibm-ramac','cuda']
+    },
+    'Physical cells': {
+      description:() => 'Zoom all the way in. An electrical state inside a cell represents one or more bits.',
+      handoff:example => [example.bytes,'A memory or storage chip selects a group of cells, senses their electrical states and turns those signals into digital values.','A group of bits becomes bytes. Controllers and software assemble and interpret them as records, media or model data.'],
+      sample:example => example.physical, interaction:'cells',
+      sources:[['Micron DRAM read diagram','https://www.micron.com/content/dam/micron/educatorhub/intro-to-memory/micron-intro-to-memory-presentation.pdf#page=53'],['Micron SSD overview','https://www.micron.com/about/micron-glossary/solid-state-drives']], history:['the-transistor','virtual-memory','ibm-ramac']
+    },
+    'Response on the wire': {
+      description:() => 'The service sends data back over the HTTPS connection. An edge or proxy can relay it.',
+      handoff:example => ['Bytes ready to return to the viewer.','The service encodes its output as an HTTP response. It can send a complete message, a media segment or successive stream updates.','The browser receives response headers and a body or stream, then hands them to the page or player.'],
+      sample:example => example.payload,
+      sources:[['HTTP semantics','https://www.rfc-editor.org/rfc/rfc9110']], history:['tcp-ip','http-3']
+    },
+    'Back on screen': {
+      description:() => 'The data becomes something you can see or hear.',
+      handoff:example => [example.payload,example.render,'The compositor submits a frame for display. Display electronics drive the pixels you see.'],
+      sample:example => example.result,
+      sources:[['Chromium browser rendering walkthrough','https://developer.chrome.com/blog/inside-browser-part3']], history:['css','javascript']
+    },
+    'Event queue': {
+      description:() => 'Some related work can happen independently of the user-facing response.',
+      handoff:example => [example.action === 'Play' ? 'A playback-started event.' : 'An order-viewed event.','A producer submits the event to a queue or log. A separate worker can consume it later and update analytics or another system.','An event available to background workers.'],
+      history:['apache-kafka','aws-lambda']
+    },
+    'Tool integration': {
+      description:() => 'An assistant may use a tool if the task calls for it and the integration permits it.',
+      handoff:() => ['A proposed tool call with structured arguments.','The application checks access, asks for confirmation when required and invokes the tool. A simple question can be answered without a tool.','A tool result the assistant may use as additional context.'],
+      history:['model-context-protocol','oauth-2-0']
+    },
+    Observability: {
+      description:() => 'The system can record timings and errors while the request is being handled.',
+      handoff:() => ['A trace identifier and signals from individual services.','Telemetry can link service spans and capture durations, response codes and errors. An operator can see which stage took longest.','Trace, metric or log entries for an operator’s tools.'],
+      history:['google-dapper','opentelemetry']
+    },
+    Deployment: {
+      description:() => 'The service version is shipped before the browser sends its request.',
+      handoff:() => ['A change to the application source code.','Continuous integration runs checks and builds a release. A rollout puts that release on service instances.','Running instances a load balancer can route to.'],
+      history:['git','terraform','docker','kubernetes']
+    }
+  };
+  const dnsModes = ['Cold lookup','Resolver cache hit','Device cache hit'];
+  const cellModes = ['RAM (DRAM)','SSD (NAND flash)'];
   let scenario = 'Retail checkout';
-  let stage = 'Browser';
-  function renderStage() {
-    $('request-path').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.stage === stage)));
-    const [detail,...ids] = stages[stage];
-    $('stage-detail').innerHTML = `<strong>${esc(stage)}</strong><p>${esc(detail)}</p><div>${ids.map(id => openButton(byId.get(id))).join(' · ')}</div>`;
+  let stage = 'UI click';
+
+  function journeyPhases() {
+    const example = scenarios[scenario];
+    return [
+      ['Your device',['UI click','Browser']],
+      ['Across the network',['DNS','TLS / HTTP','CDN / edge','Load balancer']],
+      ['Inside the service',['Application API',...example.service]],
+      ['Down to the hardware',['Memory & device I/O','Physical cells']],
+      ['The way back',['Response on the wire','Back on screen']],
+      ['Related processes',[example.side,'Observability','Deployment']]
+    ];
   }
+
+  function renderDns(mode) {
+    const host = scenarios[scenario].host;
+    const coldTrace = [
+      ['Browser / device','The device has no fresh address and asks its recursive resolver.'],
+      ['Root name server','The resolver starts here. The root refers it to name servers for .com.'],
+      ['.com name server','The resolver asks a .com server, which refers it to the authoritative name servers for example.com.'],
+      ['Authoritative name server',`The resolver asks for ${host}. The authoritative server returns example A and AAAA records with a 300-second time to live.`],
+      ['Recursive resolver','It sends the records back to the device and caches them for reuse.'],
+      ['Browser','It now has candidate IP addresses and can open an HTTPS connection. The original hostname is still used for HTTPS.']
+    ];
+    const traces = {
+      'Cold lookup':coldTrace,
+      'Resolver cache hit':[coldTrace[0],['Recursive resolver','A previous lookup left a fresh copy. The resolver returns it with an example 240 seconds remaining without contacting the root, .com or authoritative servers.'],coldTrace.at(-1)],
+      'Device cache hit':[['Browser / device','A fresh answer is already on the device with an example 180 seconds remaining. No query leaves the device.'],coldTrace.at(-1)]
+    };
+    const ttl = {'Cold lookup':300,'Resolver cache hit':240,'Device cache hit':180}[mode];
+    $('journey-variant').innerHTML = `<ol class="journey-trace">${traces[mode].map(([actor,detail],i) =>
+      `<li><span class="journey-trace-num" aria-hidden="true">${i+1}</span><div><strong>${esc(actor)}</strong><p>${esc(detail)}</p></div></li>`
+    ).join('')}</ol>
+      <div class="journey-sample"><h4>Address records returned to the browser</h4><pre>${esc(`${host}  A     192.0.2.24\n${host}  AAAA  2001:db8::24\nRemaining TTL: ${ttl} seconds`)}</pre></div>
+      <p class="journey-note">Sample host and addresses for documentation. This simulation uses no live DNS lookups.</p>`;
+  }
+
+  function renderCells(mode) {
+    const ram = scenario === 'AI assistant'
+      ? 'High Bandwidth Memory (HBM) is a form of DRAM used by some accelerators. When a block of weights is needed from HBM, row circuitry senses the tiny charge changes in many cells and the controller sends the resulting bits to the accelerator’s memory hierarchy.'
+      : 'A DRAM cell uses a transistor and capacitor. Activating a row connects its cells to bit lines. Sense amplifiers turn tiny voltage changes into bits, and the memory controller delivers the requested bytes.';
+    const flash = scenario === 'AI assistant'
+      ? 'When model weights have to be loaded from an SSD, its controller reads NAND pages by sensing the cells’ threshold voltages. The model’s data is loaded into working memory for inference.'
+      : 'If the data must be read from an SSD, its controller maps the logical block to flash pages. It senses NAND cells’ threshold voltages and uses error correction to recover the data before returning bytes to the host.';
+    $('journey-variant').innerHTML = `<strong>${mode === cellModes[0] ? 'Charge in a capacitor' : 'Charge shifts a transistor’s threshold voltage'}</strong><p>${esc(mode === cellModes[0] ? ram : flash)}</p>`;
+  }
+
+  function renderStage() {
+    const example = scenarios[scenario];
+    const steps = journeyPhases().slice(0,-1).flatMap(([,names]) => names);
+    const stepIndex = steps.indexOf(stage);
+    const current = stages[stage];
+    const modes = current.interaction === 'dns' ? dnsModes : cellModes;
+    $('request-path').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.stage === stage)));
+    $('journey-position').textContent = stepIndex < 0 ? 'Related process' : `Step ${stepIndex+1} of ${steps.length}`;
+    $('journey-prev').disabled = stepIndex <= 0;
+    $('journey-next').disabled = stepIndex === steps.length-1;
+    $('journey-prev').dataset.stage = steps[stepIndex-1] || '';
+    $('journey-next').dataset.stage = steps[stepIndex+1] || '';
+    $('journey-next').textContent = stepIndex < 0 ? 'Start journey →' : 'Next →';
+    const labels = ['Receives','Does','Hands off'];
+    const links = [
+      ...(current.sources || []).map(([label,url]) => sourceLink(url,label)),
+      ...current.history.map(id => byId.get(id)).filter(Boolean).map(entry => openButton(entry))
+    ];
+    $('stage-detail').innerHTML = `
+      <h3 id="journey-stage-title" tabindex="-1">${esc(stage)}</h3>
+      <p class="journey-description">${esc(current.description(example))}</p>
+      <dl class="journey-handoff">${current.handoff(example).map((part,i) =>
+        `<div><dt>${labels[i]}</dt><dd>${esc(part)}</dd></div>`
+      ).join('')}</dl>
+      ${current.sample ? `<div class="journey-sample"><h4>Example data</h4><pre>${esc(current.sample(example))}</pre></div>` : ''}
+      ${current.interaction ? `<div class="journey-extras">
+        <h4 id="journey-options-label">${current.interaction === 'dns' ? 'Try a DNS lookup' : 'Compare memory and storage cells'}</h4>
+        <div class="filter-bar" id="journey-options" role="group" aria-labelledby="journey-options-label">${tabButtons(modes,'variant',modes[0])}</div>
+        <div id="journey-variant" class="journey-variant" aria-live="polite"></div>
+      </div>` : ''}
+      <div class="journey-links" aria-label="Sources and historical dossiers">${links.join('')}</div>`;
+    if (current.interaction) {
+      const renderVariant = current.interaction === 'dns' ? renderDns : renderCells;
+      const options = $('journey-options');
+      renderVariant(modes[0]);
+      options.onclick = event => {
+        const mode = event.target.closest('button')?.dataset.variant;
+        if (!mode) return;
+        options.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.variant === mode)));
+        renderVariant(mode);
+      };
+    }
+  }
+
   function renderScenario() {
     $('scenario-tabs').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.scenario === scenario)));
-    $('request-path').innerHTML = scenarios[scenario].map(name => `<button class="node" type="button" data-stage="${esc(name)}">${esc(name)}</button>`).join('<span aria-hidden="true" class="path-dot">·</span>');
+    $('journey-summary').textContent = scenarios[scenario].summary;
+    let number = 0;
+    const phases = journeyPhases();
+    $('request-path').innerHTML = phases.map(([phase,names],phaseIndex) => `<div class="journey-phase">
+      <h3>${esc(phase)}</h3><ol>${names.map(name => `<li><button type="button" class="journey-step" data-stage="${esc(name)}"><span class="journey-step-num" aria-hidden="true">${phaseIndex === phases.length-1 ? '·' : String(++number).padStart(2,'0')}</span><span>${esc(name)}</span></button></li>`).join('')}</ol>
+    </div>`).join('');
     renderStage();
+  }
+
+  function selectStage(button, fromPath = false) {
+    if (!button?.dataset.stage) return;
+    stage = button.dataset.stage;
+    renderStage();
+    const panel = $('stage-detail').parentElement;
+    if (fromPath && (matchMedia('(max-width: 760px)').matches || panel.getBoundingClientRect().top < 76)) {
+      panel.scrollIntoView({block:'start'});
+    }
+    if (button.disabled) $('journey-stage-title').focus({preventScroll:true});
   }
   $('scenario-tabs').innerHTML = tabButtons(Object.keys(scenarios),'scenario',scenario);
   $('scenario-tabs').onclick = event => {
-    const selected = event.target.dataset.scenario;
-    if (selected) { scenario = selected; stage = scenarios[scenario][0]; renderScenario(); }
+    const selected = event.target.closest('button')?.dataset.scenario;
+    if (selected) { scenario = selected; stage = 'UI click'; renderScenario(); }
   };
-  $('request-path').onclick = event => { if (event.target.dataset.stage) { stage = event.target.dataset.stage; renderStage(); } };
+  $('request-path').onclick = event => selectStage(event.target.closest('button'),true);
+  $('journey-choose').onclick = () => {
+    const active = $('request-path').querySelector('[aria-pressed=true]');
+    active.focus({preventScroll:true});
+    active.scrollIntoView({block:'center'});
+  };
+  $('journey-prev').onclick = event => selectStage(event.currentTarget);
+  $('journey-next').onclick = event => selectStage(event.currentTarget);
   const layers = {'Compute':'the-transistor','Operating systems':'unix','Memory':'virtual-memory','Storage':'ibm-ramac','Databases':'relational-model','Networking':'tcp-ip','Security':'tls','Virtualization':'vmware','Distributed systems':'cap-theorem','Cloud':'aws-ec2','Data engineering':'mapreduce','Observability':'opentelemetry','AI infrastructure':'cuda','Agent infrastructure':'model-context-protocol'};
   $('infra-list').innerHTML = Object.entries(layers).map(([name,id]) => `<button type="button" class="node" data-entry="${id}">${name}</button>`).join('');
 
