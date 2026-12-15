@@ -96,7 +96,7 @@
     const home = {lon:-18,lat:34,zoom:1};
     let camera = {...home};
     let projection = 'globe';
-    let selected = null, activeYear, featuredId, customPlace = false;
+    let selected = null, activeYear, featuredId, customPlace = false, allMapped = false;
     let selectedEntryId, flight, releaseMotion;
     let trailStops = new Map();
     let trailArcs = [];
@@ -124,7 +124,7 @@
       let totalRecords = 0;
       for (const entry of entries) if (matches(entry)) totalRecords++;
       currentPoints = places.map(place => ({...place,results:place.entries.filter(matches)})).filter(place => place.results.length);
-      if (!customPlace || !currentPoints.some(point => point.key === selected)) {
+      if (!allMapped && (!customPlace || !currentPoints.some(point => point.key === selected))) {
         const featured = currentPoints.find(point => point.results.some(entry => entry.id === featuredId));
         selected = featured?.key ?? null;
         customPlace = false;
@@ -133,7 +133,7 @@
       const mapped = currentPoints.reduce((count,point) => count+point.results.length,0);
       const timeframe = scope.value === 'all' ? 'in all years' : scope.value === 'year' ? `in ${activeYear}` : `through ${activeYear}`;
       ac('globe-count').textContent = `${mapped} mapped of ${totalRecords} milestones ${timeframe} · ${currentPoints.length} places`;
-      placeSelect.innerHTML = '<option value="">Choose a mapped place</option>'+currentPoints.slice().sort((a,b) => a.name.localeCompare(b.name)).map(point => `<option value="${point.key}">${point.name} (${point.results.length})</option>`).join('');
+      placeSelect.innerHTML = '<option value="">Choose a mapped place</option><option value="mapped">All mapped</option>'+currentPoints.slice().sort((a,b) => a.name.localeCompare(b.name)).map(point => `<option value="${point.key}">${point.name} (${point.results.length})</option>`).join('');
       pins.replaceChildren();
       for (const point of currentPoints) {
         const pin = document.createElement('button');
@@ -164,14 +164,14 @@
     function readout() {
       const point = currentPoints.find(place => place.key === selected);
       ac('globe-center').disabled = !point;
-      placeSelect.value = point?.key ?? '';
+      placeSelect.value = allMapped ? 'mapped' : point?.key ?? '';
       const nearby = point ? nearbyEntries(point) : [];
       const lead = nearby[0];
       ac('globe-readout').innerHTML = point
         ? `<h3>${point.name}</h3><div class="map-exhibit"><time class="card-meta">${lead.year}</time><strong>${escape(lead.title)}</strong><p class="map-maker">${escape(lead.maker)}</p><p>${escape(lead.detail)}</p><button class="text-btn" type="button" data-discovery="${escape(lead.id)}">Read the discovery below</button></div>${nearby.length > 1 ? `<details class="nearby-discoveries"><summary>${nearby.length-1} more from this place</summary><ul>${nearby.slice(1).map(entry => `<li><time>${entry.year}</time><button type="button" class="text-btn" data-discovery="${escape(entry.id)}">${escape(entry.title)}</button></li>`).join('')}</ul></details>` : ''}`
-        : currentPoints.length
-          ? '<p class="source-info">Select a pin or choose a place to open its historical dossiers.</p>'
-          : '<p class="source-info">There are no mapped milestones for these filters. Try a different year or category.</p>';
+        : `${allMapped ? '<h3>All mapped places</h3>' : ''}<p class="source-info">${currentPoints.length
+          ? 'Select a pin or choose a place to open its historical dossiers.'
+          : 'There are no mapped milestones for these filters. Try a different year or category.'}</p>`;
     }
     function refreshPins() {
       for (const point of currentPoints) {
@@ -183,6 +183,7 @@
       }
     }
     function select(key, recenter, entryId) {
+      allMapped = false;
       selected = key;
       customPlace = key !== null;
       selectedEntryId = entryId;
@@ -445,17 +446,29 @@
       if (point) flyTo(point);
     };
     ac('globe-reset').onclick = reset;
-    ac('map-projection').onclick = event => {
-      if (!event.target.dataset.projection || event.target.dataset.projection === projection) return;
-      projection = event.target.dataset.projection;
+    function setProjection(next) {
+      projection = next;
       ac('map-projection').querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.projection === projection)));
       stage.setAttribute('aria-label',projection === 'flat' ? 'Interactive flat map. Drag or use the arrow keys to pan.' : 'Interactive globe. Drag or use the arrow keys to rotate.');
       ac('map-instruction').textContent = projection === 'flat' ? 'Drag to pan · double-click to center' : 'Drag to rotate · double-click to center';
       reset();
+    }
+    ac('map-projection').onclick = event => {
+      const next = event.target.closest('button')?.dataset.projection;
+      if (next && next !== projection) setProjection(next);
     };
     scope.onchange = filterPoints;
     type.onchange = filterPoints;
-    placeSelect.onchange = () => select(placeSelect.value === '' ? null : Number(placeSelect.value),true);
+    placeSelect.onchange = () => {
+      if (placeSelect.value !== 'mapped') {
+        select(placeSelect.value === '' ? null : Number(placeSelect.value),true);
+        return;
+      }
+      select(null,false);
+      allMapped = true;
+      setProjection('flat');
+      readout();
+    };
     ac('globe-readout').onclick = event => {
       const id = event.target.closest('button[data-discovery]')?.dataset.discovery;
       const point = currentPoints.find(place => place.key === selected);
