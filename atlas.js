@@ -46,12 +46,12 @@
   let exactYear = null;
   // Regions group the countries in the catalogue. The centre is where the map turns to.
   const areas = [
-    {id:'all',icon:'🌍',name:'Everywhere'},
-    {id:'america',icon:'🌎',name:'North America',regions:['United States','Canada'],center:{lon:-98,lat:38}},
-    {id:'europe',icon:'🏰',name:'Europe',regions:['United Kingdom','France','Germany','Switzerland','Italy','Netherlands','Sweden','Finland','Norway','Belgium','Nordic region'],center:{lon:9,lat:50}},
-    {id:'asia',icon:'🌏',name:'Asia',regions:['Japan','China','South Korea','Taiwan','Uzbekistan','Israel'],center:{lon:105,lat:32}},
-    {id:'australia',icon:'🦘',name:'Australia',regions:['Australia'],center:{lon:140,lat:-27}},
-    {id:'worldwide',icon:'🤝',name:'Teams across countries',regions:['Distributed','Unresolved']}
+    {id:'all',name:'Everywhere'},
+    {id:'america',name:'North America',regions:['United States','Canada'],center:{lon:-98,lat:38}},
+    {id:'europe',name:'Europe',regions:['United Kingdom','France','Germany','Switzerland','Italy','Netherlands','Sweden','Finland','Norway','Belgium','Nordic region'],center:{lon:9,lat:50}},
+    {id:'asia',name:'Asia',regions:['Japan','China','South Korea','Taiwan','Uzbekistan','Israel'],center:{lon:105,lat:32}},
+    {id:'australia',name:'Australia',regions:['Australia'],center:{lon:140,lat:-27}},
+    {id:'worldwide',name:'Teams across countries',regions:['Distributed','Unresolved']}
   ];
   let area = areas[0];
   const inArea = (item,place = area) => !place.regions || item.region.split(' / ').some(part => place.regions.includes(part));
@@ -250,7 +250,7 @@
     filters.$region.value = 'all';
   }
   const areaBars = document.querySelectorAll('[data-areas]');
-  for (const bar of areaBars) bar.innerHTML = areas.map(place => `<button type="button" data-area="${place.id}"><span aria-hidden="true">${place.icon}</span> ${place.name} <small>${ordered.filter(item => item.type !== 'Updates' && inArea(item,place)).length}</small></button>`).join('');
+  for (const bar of areaBars) bar.innerHTML = areas.map(place => `<button type="button" data-area="${place.id}">${place.name} <small>${ordered.filter(item => item.type !== 'Updates' && inArea(item,place)).length}</small></button>`).join('');
   function setArea(id) {
     area = areas.find(place => place.id === id);
     for (const bar of areaBars) bar.querySelectorAll('button').forEach(button => button.setAttribute('aria-pressed',String(button.dataset.area === id)));
